@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>14 Carbon spec · Pamigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--c:#151515;--c2:#1E1E1E;--w:#F2F2F0;--m:#9C9C9C;--l:#3A3A3A;--o:#FF6A13}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0C0C0C}
+body{font-family:Inter,system-ui,sans-serif;color:var(--w);padding:36px 24px 56px;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:var(--o);color:#111}
+.r{font-family:Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.twill{background-color:var(--c);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 6px)}
+
+.head{max-width:2050px;margin:0 auto 36px;display:grid;grid-template-columns:auto 1fr auto;gap:10px 48px;align-items:center;padding:22px 30px;border:1px solid var(--l);position:relative}
+.head::before,.head::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--o)}
+.head::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.head::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.head h1{font-family:Rajdhani;font-weight:700;font-size:50px;text-transform:uppercase;letter-spacing:.04em;line-height:.9}
+.head h1 span{color:var(--o);margin-right:12px}
+.head .t{font-size:15.5px;line-height:1.45;max-width:64ch;color:#D8D8D6}
+.chips{display:flex;gap:18px;margin-top:8px}
+.chips span{font-family:Rajdhani;font-weight:600;font-size:14px;letter-spacing:.08em;color:var(--m);display:flex;align-items:center;gap:7px}
+.chips i{width:16px;height:16px;display:block;border:1px solid #555}
+.head .meta{font-family:Rajdhani;font-weight:600;font-size:14.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--m);text-align:right;line-height:1.5}
+.head .meta b{color:var(--w)}
+
+.row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;max-width:2100px;margin:0 auto}
+figure{display:flex;flex-direction:column;align-items:center;gap:16px}
+figcaption{font-family:Rajdhani;font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--m)}
+.ph{width:390px;height:844px;border-radius:54px;position:relative;overflow:hidden;box-shadow:0 0 0 1px #2E2E2E,0 30px 60px -24px rgba(0,0,0,.8)}
+.sb{position:absolute;inset:0 0 auto 0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 36px;font-size:16px;font-weight:600;z-index:5;color:var(--w)}
+.sb .rr{display:flex;gap:6px;align-items:center}
+.hi{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--w);z-index:6}
+.scr{position:absolute;inset:44px 0 0 0;padding:0 22px}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.m{color:var(--m)}
+
+.btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:6px;font-family:Rajdhani;font-weight:700;font-size:19px;letter-spacing:.1em;text-transform:uppercase}
+.btn.p{background:var(--w);color:#111}
+.btn.o{background:var(--o);color:#111}
+.btn.s{color:var(--w);box-shadow:inset 0 0 0 1px #5A5A5A}
+.wm{font-family:Rajdhani;font-weight:700;font-size:30px;letter-spacing:.14em;line-height:1;display:flex;align-items:center;gap:10px}
+.wm svg{width:22px;height:28px}
+
+/* spec label */
+.lab{font-family:Rajdhani;font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.val{font-family:Rajdhani;font-weight:700;font-size:20px;letter-spacing:.03em}
+
+.tabs{position:absolute;left:0;right:0;bottom:0;height:83px;background:rgba(12,12,12,.94);border-top:1px solid var(--l);display:flex;justify-content:space-around;padding-top:9px}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:Rajdhani;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--m);width:90px}
+.tabs a.on{color:var(--w)}
+.tabs a.on .ic{color:var(--o)}
+.tabs .ic{width:24px;height:24px}
+
+/* onboarding */
+.ob .wm{margin-top:22px}
+.ob .tag{font-size:14px;color:var(--m);margin-top:6px}
+.ob h2{font-family:Rajdhani;font-weight:700;font-size:40px;line-height:.98;text-transform:uppercase;letter-spacing:.01em;margin-top:22px}
+.spec{position:relative;height:350px;margin-top:14px}
+.spec svg.rk{position:absolute;left:-6px;top:6px}
+.co{position:absolute;left:154px;width:192px}
+.co b{display:block;font-family:Rajdhani;font-weight:700;font-size:16px;letter-spacing:.05em;text-transform:uppercase;line-height:1.1}
+.co span{display:block;font-size:12.5px;line-height:1.38;color:#B4B4B2;margin-top:3px}
+.acts{position:absolute;left:22px;right:22px;bottom:40px;display:flex;flex-direction:column;gap:10px}
+
+/* home */
+.top{display:flex;justify-content:space-between;align-items:center;height:62px}
+.av{position:relative;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px #5A5A5A;display:grid;place-items:center;font-family:Rajdhani;font-weight:700;font-size:16px;letter-spacing:.06em}
+.av .bd{position:absolute;top:-4px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--w);color:#111;font-size:11px;font-family:Inter;font-weight:600;display:grid;place-items:center}
+.card{border:1px solid var(--l);background:rgba(255,255,255,.02);padding:12px 14px;margin-top:12px;position:relative}
+.card .d{font-family:Rajdhani;font-weight:700;font-size:24px;letter-spacing:.02em;line-height:1.1;margin-top:2px}
+.card .l{font-size:13px;color:var(--m);margin-top:2px}
+.lst .it{display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid var(--l);font-size:14.5px}
+.lst .it .g{flex:1}
+.lst .it small{display:block;color:var(--m);font-size:12px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-bottom:6px;border-bottom:1px solid var(--l)}
+.sec h3{font-family:Rajdhani;font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase}
+.lead{display:flex;align-items:baseline;gap:8px;height:30px;font-size:14.5px}
+.lead .n{font-family:Rajdhani;font-weight:700;color:var(--m);width:14px}
+.lead .f{flex:1;border-bottom:1.5px dotted #555;transform:translateY(-4px)}
+.lead .v{font-family:Rajdhani;font-weight:700;font-size:17px;letter-spacing:.04em}
+.lead.on .v,.lead.on .n{color:var(--o)}
+.lead.on .f{border-color:var(--o)}
+.mt .it{display:grid;grid-template-columns:1fr auto;align-items:center;height:42px;border-bottom:1px solid var(--l);font-size:14px}
+.mt .it small{display:block;color:var(--m);font-size:11.5px}
+.mt .sc{font-family:Rajdhani;font-weight:700;font-size:19px;text-align:right;line-height:1}
+.mt .sc small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+
+/* live */
+.lv{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:44px}
+.lbar{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--l)}
+.lbar .mid{display:flex;gap:10px;align-items:center;font-family:Rajdhani;font-weight:700;font-size:17px;letter-spacing:.12em;text-transform:uppercase}
+.lbar .mid span{color:var(--m)}
+.lbar .rec{width:8px;height:8px;border-radius:50%;background:var(--w)}
+.lbar .k{font-family:Rajdhani;font-weight:700;font-size:17px;letter-spacing:.1em;text-transform:uppercase}
+.hf{flex:1;position:relative;padding:18px 22px}
+.hf + .hf{border-top:1px solid #444}
+.hf .who{font-family:Rajdhani;font-weight:700;font-size:22px;letter-spacing:.08em;text-transform:uppercase}
+.hf .big{position:absolute;left:14px;bottom:-6px;font-family:Rajdhani;font-weight:700;font-size:250px;line-height:.82;letter-spacing:-.02em}
+.ticks{position:absolute;right:0;top:0;bottom:0;width:14px;background:repeating-linear-gradient(180deg,#555 0 1px,transparent 1px 10px);opacity:.7}
+.callout{position:absolute;display:flex;align-items:flex-end;gap:0}
+.callout .tx{padding:0 0 4px 6px}
+.callout .tx b{display:block;font-family:Rajdhani;font-weight:700;font-size:26px;letter-spacing:.04em;line-height:1}
+.srv .lab,.srv .tx b{color:var(--o)}
+.lfoot{height:80px;border-top:1px solid var(--l);display:flex;gap:28px;padding:12px 22px 0}
+.lfoot div{display:flex;flex-direction:column;gap:1px}
+
+/* poll */
+.nav{height:50px;display:flex;align-items:center;gap:2px;margin:0 -10px;font-size:16px;font-weight:500}
+.nav .ic{width:26px;height:26px;stroke-width:2}
+.pl h2{font-family:Rajdhani;font-weight:700;font-size:40px;text-transform:uppercase;letter-spacing:.01em;line-height:1;margin-top:14px}
+.pl .sub{font-size:14.5px;color:var(--m);margin-top:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:18px;padding:12px 0;border-top:1px solid var(--l);border-bottom:1px solid var(--l);font-size:14px;align-items:baseline}
+.opt{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--l)}
+.cb{width:26px;height:26px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #777;display:grid;place-items:center}
+.cb.on{background:var(--w);box-shadow:none;color:#111}
+.cb .ic{width:18px;height:18px;stroke-width:2.4}
+.opt .w{font-family:Rajdhani;font-weight:700;font-size:22px;letter-spacing:.03em;line-height:1.05}
+.opt .p{font-size:12.5px;color:var(--m);margin-top:2px}
+.opt .c{display:flex;align-items:center;gap:6px}
+.opt .c b{font-family:Rajdhani;font-weight:700;font-size:30px;width:22px;text-align:right}
+.opt .c i{width:28px;border-top:1px solid #666}
+.opt.on .c b{color:var(--o)}
+.opt.on .c i{border-color:var(--o)}
+.pl .acts{bottom:40px}
+
+/* comp */
+.cp h2{font-family:Rajdhani;font-weight:700;font-size:38px;text-transform:uppercase;letter-spacing:.01em;line-height:1;margin-top:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
+.grid4 div{padding:8px 0 8px 8px;border-left:1px solid var(--l)}
+.grid4 div:first-child{border-left:0;padding-left:0}
+.grid4 .val{font-size:17px;display:block;line-height:1.1}
+.bars{margin-top:12px;position:relative}
+.bar{position:relative;height:58px}
+.bar .nm{font-size:14px;font-weight:500;display:flex;gap:8px;align-items:baseline}
+.bar .nm .n{font-family:Rajdhani;font-weight:700;color:var(--m)}
+.bar .tr{position:absolute;left:0;top:24px;height:10px;width:170px;background:repeating-linear-gradient(90deg,#3A3A3A 0 1px,transparent 1px 20px);border:1px solid #3A3A3A}
+.bar .fl{height:100%;background:#D9D9D6}
+.bar.on .fl{background:var(--o)}
+.bar .cl{position:absolute;left:180px;top:12px;display:flex;align-items:center;gap:8px}
+.bar .cl i{display:block;width:16px;border-top:1px solid #777}
+.bar .cl b{font-family:Rajdhani;font-weight:700;font-size:26px;line-height:1;width:52px}
+.bar .cl small{font-size:11.5px;color:var(--m);line-height:1.3;white-space:nowrap}
+.bar.on .cl b{color:var(--o)}
+.bar.on .cl i{border-color:var(--o)}
+.prz .it{display:flex;align-items:baseline;gap:8px;height:28px;font-size:14px}
+.prz .it .f{flex:1;border-bottom:1.5px dotted #555;transform:translateY(-4px)}
+.prz .it .k{font-family:Rajdhani;font-weight:600;font-size:13px;letter-spacing:.12em;color:var(--m);text-transform:uppercase}
+.note{font-size:12.5px;color:var(--m);margin-top:4px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="sig" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></symbol>
+  <symbol id="wifi" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z" fill="currentColor"/><path d="M2.8 6.3a7.4 7.4 0 0 1 10.4 0M.6 3.9a10.6 10.6 0 0 1 14.8 0" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" opacity=".45"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></symbol>
+  <symbol id="cup" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1.5A3.5 3.5 0 0 0 8.5 11M16 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 13v4M8.5 20h7"/></symbol>
+  <symbol id="ppl" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 5.2a3.5 3.5 0 0 1 0 6.6M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="mark" viewBox="0 0 22 28"><path d="M11 1.5c5.2 0 9 3.6 9 8.4 0 4.9-3.8 8.6-9 8.6H7.5V26.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="10" r="2.2" fill="#FF6A13"/></symbol>
+</svg>
+
+<header class="head twill">
+  <h1><span>14</span>Carbon spec</h1>
+  <div>
+    <p class="t">Quiet/bold 3. Pamigo als de specsheet van een carbon racket: koel, precies, elk getal krijgt een lijntje naar wat het betekent.</p>
+    <div class="chips">
+      <span><i style="background:#151515"></i>#151515</span>
+      <span><i style="background:#F2F2F0"></i>#F2F2F0</span>
+      <span><i style="background:#9C9C9C"></i>#9C9C9C</span>
+      <span><i style="background:#FF6A13"></i>#FF6A13</span>
+    </div>
+  </div>
+  <div class="meta">Rajdhani 500–700 · Inter 400–600<br><b>Signature:</b> stats als spec-callouts met hulplijnen</div>
+</header>
+
+<div class="row">
+
+<!-- Onboarding -->
+<figure>
+<div class="ph twill">
+  <div class="sb"><span>9:41</span><span class="rr"><svg width="18" height="12"><use href="#sig"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bat"/></svg></span></div>
+  <div class="scr ob">
+    <div class="wm"><svg><use href="#mark"/></svg>PAMIGO</div>
+    <div class="tag">Padel met je amigo's</div>
+    <h2>Samen op de baan.<br>Samen voor de winst.</h2>
+    <div class="spec">
+      <svg class="rk" width="350" height="340" viewBox="0 0 350 340" fill="none">
+        <!-- racket -->
+        <g stroke="#F2F2F0" stroke-width="1.6">
+          <path d="M70 8c38 0 62 26 62 70 0 40-20 76-44 92l-6 34h-24l-6-34C28 154 8 118 8 78 8 34 32 8 70 8z"/>
+          <path d="M70 22c28 0 47 21 47 56 0 32-16 62-36 75H59C39 140 23 110 23 78c0-35 19-56 47-56z" stroke="#5A5A5A" stroke-width="1"/>
+          <rect x="58" y="204" width="24" height="104" rx="4"/>
+          <path d="M58 220h24M58 236h24M58 252h24M58 268h24M58 284h24" stroke="#5A5A5A" stroke-width="1"/>
+        </g>
+        <g fill="#5A5A5A">
+          <circle cx="56" cy="58" r="3"/><circle cx="70" cy="50" r="3"/><circle cx="84" cy="58" r="3"/>
+          <circle cx="48" cy="78" r="3"/><circle cx="62" cy="72" r="3"/><circle cx="78" cy="72" r="3"/><circle cx="92" cy="78" r="3"/>
+          <circle cx="56" cy="96" r="3"/><circle cx="70" cy="90" r="3"/><circle cx="84" cy="96" r="3"/>
+          <circle cx="62" cy="114" r="3"/><circle cx="78" cy="114" r="3"/><circle cx="70" cy="130" r="3"/>
+        </g>
+        <!-- leader lines -->
+        <g stroke="#9C9C9C" stroke-width="1">
+          <path d="M106 40 L130 18 H156"/><circle cx="106" cy="40" r="3" fill="#151515"/>
+          <path d="M118 112 L136 128 H156"/><circle cx="118" cy="112" r="3" fill="#151515"/>
+          <path d="M82 260 L136 246 H156"/><circle cx="82" cy="260" r="3" fill="#151515"/>
+        </g>
+        <circle cx="70" cy="78" r="6" fill="#FF6A13"/>
+      </svg>
+      <div class="co" style="top:10px"><b>Speel met je amigo's</b><span>Hou je sets bij en ontdek met wie je het sterkste team vormt.</span></div>
+      <div class="co" style="top:120px"><b>Jullie competitie, jullie prijs</b><span>Start een competitie, nodig vrienden uit en speel voor een prijs die je samen kiest.</span></div>
+      <div class="co" style="top:238px"><b>Zie je voortgang</b><span>Speeltijd, afstand en calorieën, en deel je avond.</span></div>
+    </div>
+  </div>
+  <div class="acts"><a class="btn o">Account maken</a><a class="btn s">Inloggen</a></div>
+  <div class="hi"></div>
+</div>
+<figcaption>Onboarding</figcaption>
+</figure>
+
+<!-- Home -->
+<figure>
+<div class="ph twill">
+  <div class="sb"><span>9:41</span><span class="rr"><svg width="18" height="12"><use href="#sig"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bat"/></svg></span></div>
+  <div class="scr">
+    <div class="top"><div class="wm" style="font-size:26px"><svg><use href="#mark"/></svg>PAMIGO</div><div class="av">BD<span class="bd">1</span></div></div>
+    <a class="btn p">Match starten</a>
+    <div class="card"><div class="d">Za 17 okt, 20:00</div><div class="l">Padel Steensel, baan 2 · uit de prikker</div></div>
+    <div class="lst">
+      <div class="it"><div class="g">Sessie starten<small>Meerdere matches op één avond</small></div><svg class="ic m"><use href="#chev"/></svg></div>
+      <div class="it"><div class="g">1 melding</div><svg class="ic m"><use href="#chev"/></svg></div>
+    </div>
+    <div class="sec"><h3>Steensel najaar</h3><span class="lab">nog 30 dagen</span></div>
+    <div style="margin-top:4px">
+      <div class="lead on"><span class="n">1</span>Martin<span class="f"></span><span class="v">6/7 sets</span></div>
+      <div class="lead"><span class="n">2</span>Bas<span class="f"></span><span class="v">4/7 sets</span></div>
+      <div class="lead"><span class="n">3</span>Jordy<span class="f"></span><span class="v">1/7 sets</span></div>
+    </div>
+    <div class="sec"><h3>Laatste matches</h3></div>
+    <div class="mt">
+      <div class="it"><div>Dinsdagavond Steensel<small>14 okt</small></div><div class="sc">2–1<br><small class="m">gewonnen</small></div></div>
+      <div class="it"><div>Padel met Martin, Jordy, Kees<small>12 okt</small></div><div class="sc">1–1<br><small class="m">gelijk</small></div></div>
+      <div class="it" style="border:0"><div>Padel met Martin, Jordy, Kees<small>6 okt</small></div><div class="sc">1–1<br><small class="m">gelijk</small></div></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <a class="on"><svg class="ic"><use href="#home"/></svg>Home</a>
+    <a><svg class="ic"><use href="#cup"/></svg>Competitie</a>
+    <a><svg class="ic"><use href="#ppl"/></svg>Amigo's</a>
+  </nav>
+  <div class="hi"></div>
+</div>
+<figcaption>Home</figcaption>
+</figure>
+
+<!-- Live -->
+<figure>
+<div class="ph twill">
+  <div class="sb"><span>9:41</span><span class="rr"><svg width="18" height="12"><use href="#sig"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bat"/></svg></span></div>
+  <div class="lv">
+    <div class="lbar">
+      <svg class="ic" viewBox="0 0 24 24" aria-label="Ongedaan maken"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+      <span class="mid"><i class="rec"></i>Live <span>34 min</span></span>
+      <span class="k">Klaar</span>
+    </div>
+    <div class="hf">
+      <div class="who">Bas &amp; Martin</div>
+      <div class="big">30</div>
+      <div class="ticks"></div>
+      <svg style="position:absolute;left:0;top:0" width="390" height="320" fill="none" stroke="#8A8A8A" stroke-width="1"><circle cx="200" cy="150" r="3"/><path d="M203 147 L240 96 H266"/></svg>
+      <div class="callout" style="left:266px;top:62px"><div class="tx" style="padding-left:2px"><span class="lab">Games</span><b>2</b></div></div>
+    </div>
+    <div class="hf srv">
+      <div class="who">Jordy &amp; Kees</div>
+      <div class="big">15</div>
+      <div class="ticks"></div>
+      <svg style="position:absolute;left:0;top:0" width="390" height="320" fill="none" stroke-width="1">
+        <path d="M228 150 L246 104 H266" stroke="#8A8A8A"/><circle cx="225" cy="153" r="3" stroke="#8A8A8A"/>
+        <path d="M262 216 L270 200 H276" stroke="#FF6A13"/>
+        <circle cx="246" cy="230" r="17" stroke="#FF6A13" stroke-width="2"/>
+        <path d="M232 222c7 1 12 6 13 14M260 238c-7-1-12-6-13-14" stroke="#FF6A13" stroke-width="1.6"/>
+      </svg>
+      <div class="callout" style="left:266px;top:70px"><div class="tx" style="padding-left:2px"><span class="lab">Games</span><b style="color:var(--w)">1</b></div></div>
+      <div class="callout" style="left:274px;top:166px"><div class="tx" style="padding-left:2px"><span class="lab">Service</span><b style="font-size:22px">Serveert</b></div></div>
+    </div>
+    <div class="lfoot">
+      <div><span class="lab">Vorige set</span><span class="val">6–0</span></div>
+      <div><span class="lab">Golden point</span><span class="val">Aan</span></div>
+    </div>
+  </div>
+  <div class="hi"></div>
+</div>
+<figcaption>Live bijhouden</figcaption>
+</figure>
+
+<!-- Poll -->
+<figure>
+<div class="ph twill">
+  <div class="sb"><span>9:41</span><span class="rr"><svg width="18" height="12"><use href="#sig"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bat"/></svg></span></div>
+  <div class="scr pl">
+    <div class="nav"><svg class="ic" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>Steensel najaar</div>
+    <h2>Wanneer kun je?</h2>
+    <p class="sub">Vink elk moment aan dat je kunt.</p>
+    <div class="kv">
+      <span class="lab">Locatie</span><span>Padel Steensel, baan 2</span>
+      <span class="lab">Notitie</span><span>Wie neemt ballen mee?</span>
+    </div>
+    <div>
+      <div class="opt on"><span class="cb on"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><div class="w">Za 17 okt, 20:00</div><div class="p">Jij, Kees, Martin Jansen</div></div><span class="c"><i></i><b>3</b></span></div>
+      <div class="opt"><span class="cb"></span><div><div class="w">Di 20 okt, 19:30</div><div class="p">Nog niemand</div></div><span class="c"><i></i><b class="m">0</b></span></div>
+      <div class="opt"><span class="cb"></span><div><div class="w">Do 22 okt, 20:00</div><div class="p">Martin Jansen</div></div><span class="c"><i></i><b>1</b></span></div>
+    </div>
+    <div class="kv" style="border-top:0;margin-top:4px"><span class="lab">Kan niet</span><span>Jordy Peters</span></div>
+  </div>
+  <div class="acts" style="left:22px;right:22px"><a class="btn p">Opslaan</a></div>
+  <div class="hi"></div>
+</div>
+<figcaption>Datumprikker</figcaption>
+</figure>
+
+<!-- Comp -->
+<figure>
+<div class="ph twill">
+  <div class="sb"><span>9:41</span><span class="rr"><svg width="18" height="12"><use href="#sig"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="13"><use href="#bat"/></svg></span></div>
+  <div class="scr cp">
+    <h2>Steensel najaar</h2>
+    <div class="grid4">
+      <div><span class="lab">Looptijd</span><span class="val">5/9–14/11</span></div>
+      <div><span class="lab">Hoofd</span><span class="val">Jij</span></div>
+      <div><span class="lab">Amigo's</span><span class="val">3</span></div>
+      <div><span class="lab">Nog</span><span class="val">30 dagen</span></div>
+    </div>
+    <div class="sec"><h3>Ranglijst</h3><span class="lab">winst per set</span></div>
+    <div class="bars">
+      <div class="bar on"><div class="nm"><span class="n">1</span>Martin Jansen</div><div class="tr"><div class="fl" style="width:86%"></div></div><div class="cl"><i></i><b>86%</b><small>7 sets<br>6 gewonnen</small></div></div>
+      <div class="bar"><div class="nm"><span class="n">2</span>Bas de Vaan</div><div class="tr"><div class="fl" style="width:57%"></div></div><div class="cl"><i></i><b>57%</b><small>7 sets<br>4 gewonnen</small></div></div>
+      <div class="bar"><div class="nm"><span class="n">3</span>Jordy Peters</div><div class="tr"><div class="fl" style="width:14%"></div></div><div class="cl"><i></i><b>14%</b><small>7 sets<br>1 gewonnen</small></div></div>
+    </div>
+    <div class="sec" style="margin-top:8px"><h3>Hier speel je voor</h3></div>
+    <div class="prz" style="margin-top:4px">
+      <div class="it"><span class="k">1e</span>Broodje bij Two B<span class="f"></span></div>
+      <div class="it"><span class="k">2e</span>Biertje<span class="f"></span></div>
+      <div class="it"><span class="k">Loting</span>Padelballen, Grip<span class="f"></span></div>
+      <p class="note">Elke match is een lot. Jij hebt er nu 3.</p>
+    </div>
+    <div class="sec"><h3>Prijzenpot</h3></div>
+    <div class="prz" style="margin-top:4px">
+      <div class="it">Inleg<span class="f"></span><span class="val" style="font-size:18px">€ 9,00 p.p.</span></div>
+      <div class="it">Betaald<span class="f"></span><span class="val" style="font-size:18px">1 van 3</span></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <a><svg class="ic"><use href="#home"/></svg>Home</a>
+    <a class="on"><svg class="ic"><use href="#cup"/></svg>Competitie</a>
+    <a><svg class="ic"><use href="#ppl"/></svg>Amigo's</a>
+  </nav>
+  <div class="hi"></div>
+</div>
+<figcaption>Competitie</figcaption>
+</figure>
+
+</div>
+</body>
+</html>

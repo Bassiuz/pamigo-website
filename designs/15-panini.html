@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>15 Panini · Pamigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F1E3; --paper2:#ECE4CF; --ink:#1D2440; --ink2:#4F5570; --blue:#2456C9; --red:#C9342A; --gold:#D4AF37;
+  --foil:linear-gradient(125deg,#A9801F 0%,#E9CF73 22%,#D4AF37 40%,#FFF1B8 52%,#C99B2B 68%,#EBD27E 86%,#B08A26 100%);
+  --d:'Bowlby One',Impact,sans-serif; --b:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:var(--gold);color:var(--ink)}
+body{background:#E7DFC8;color:var(--ink);font-family:var(--b);padding:30px 30px 44px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.head{display:grid;grid-template-columns:auto 1fr;column-gap:36px;row-gap:8px;margin-bottom:28px;align-items:start}
+.head h1{font:400 34px/1 var(--d);grid-row:span 3;text-transform:uppercase}
+.head h1 small{display:block;font:800 13px var(--b);letter-spacing:.06em;text-transform:uppercase;margin-top:10px;color:var(--ink2)}
+.head p{font-size:15px;line-height:1.5;max-width:92ch;font-weight:600}
+.head .meta{font-size:13px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:8px}
+.chip i{width:22px;height:16px;border-radius:3px;display:inline-block;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.cell{width:390px}
+.label{margin-top:14px;font:400 15px var(--d);text-align:center;text-transform:uppercase;letter-spacing:.02em}
+
+.phone{width:390px;height:844px;position:relative;overflow:hidden;border-radius:46px;background:var(--paper);box-shadow:0 2px 0 rgba(0,0,0,.05),0 20px 40px -20px rgba(29,36,64,.45);display:flex;flex-direction:column}
+.sb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:2px 26px 0 34px;font:600 15px/1 -apple-system,'SF Pro Text',system-ui,sans-serif;position:relative;z-index:3}
+.sb .r{display:flex;gap:6px;align-items:center}
+.hi{position:absolute;left:50%;bottom:8px;width:134px;height:5px;border-radius:3px;background:var(--ink);transform:translateX(-50%);z-index:9}
+.scroll{flex:1;padding:0 20px;overflow:hidden;position:relative}
+
+.wm{font:400 26px/1 var(--d);text-transform:uppercase;letter-spacing:.01em}
+.stripes{height:8px;background:linear-gradient(var(--blue) 0 50%,var(--red) 50% 100%);border-radius:2px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:14px;font:900 16px var(--b);width:100%}
+.btn.p{background:var(--ink);color:#fff}
+.btn.s{border:2.5px solid var(--ink);color:var(--ink)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 9px}
+.sec .h{font:400 15px var(--d);text-transform:uppercase;letter-spacing:.02em}
+.sec .x{font-size:13px;font-weight:800;color:var(--ink2)}
+
+/* sticker: the signature */
+.stk{background:#fff;border-radius:10px;padding:5px;box-shadow:0 1px 1px rgba(0,0,0,.12),0 8px 14px -8px rgba(29,36,64,.5);position:relative}
+.stk .pt{border-radius:6px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.pt.a{background:repeating-linear-gradient(135deg,#DCE6FB 0 7px,#C9D8F7 7px 14px)}
+.pt.r{background:repeating-linear-gradient(135deg,#F9DEDA 0 7px,#F3CBC6 7px 14px)}
+.pt.n{background:repeating-linear-gradient(135deg,#E2E3EA 0 7px,#D4D6E0 7px 14px)}
+.stk .nr{position:absolute;top:7px;left:7px;font:400 13px/1 var(--d);background:var(--ink);color:#fff;border-radius:5px;padding:4px 6px 3px;z-index:2}
+.stk .nm{font:400 12.5px/1.1 var(--d);text-transform:uppercase;text-align:center;margin-top:6px;letter-spacing:.01em}
+.stk .st{font-size:11.5px;font-weight:800;text-align:center;color:var(--ink2);line-height:1.25}
+.stk.foil{background:var(--foil)}
+.stk.foil .st{color:var(--ink)}
+.stk.foil .pt{background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 7px,rgba(255,255,255,.25) 7px 14px)}
+.slot{border:2px dashed #B9AE90;border-radius:10px}
+
+.tabs{height:83px;flex:none;display:flex;justify-content:space-around;padding-top:9px;background:var(--paper);box-shadow:0 -1px 0 #DCD2B8}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:800;width:96px;color:var(--ink2)}
+.tab.on{color:var(--red)}
+
+.rowi{display:flex;align-items:center;gap:13px;padding:10px 0;border-bottom:2px dotted #D3C8AC}
+.badge{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+
+.opt{display:grid;grid-template-columns:28px 1fr auto;gap:13px;align-items:center;padding:14px 14px;margin-bottom:10px}
+.box{width:28px;height:28px;border-radius:7px;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;background:#fff}
+.box.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt .dt{font-weight:900;font-size:16px}
+.opt .who{font-size:13.5px;font-weight:700;color:var(--ink2);margin-top:1px}
+.cnt{font:400 22px/1 var(--d);width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="chl" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="chr" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H15v-6H9v6H4z"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4"/><path d="M12 13v4M8.5 20h7"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.2a6.5 6.5 0 013.5 5.8"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5z"/><path d="M3 14l9 5 9-5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></symbol>
+  <symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M5.5 6.5c3.5 2.5 3.5 8.5 0 11M18.5 6.5c-3.5 2.5-3.5 8.5 0 11"/></symbol>
+  <symbol id="amigo" viewBox="0 0 80 72"><circle cx="40" cy="25" r="14"/><path d="M10 72c0-18 13-30 30-30s30 12 30 30z"/></symbol>
+  <symbol id="sig" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></symbol>
+  <symbol id="wifi" viewBox="0 0 16 12"><path d="M8 11.5l2.3-2.6a3.2 3.2 0 00-4.6 0z"/><path d="M3.6 6.6a6.2 6.2 0 018.8 0l1.4-1.6a8.4 8.4 0 00-11.6 0z"/><path d="M1.2 4a9.6 9.6 0 0113.6 0L16 2.6A11.4 11.4 0 000 2.6z"/></symbol>
+  <symbol id="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><path d="M25 4.5v4a2 2 0 000-4z" opacity=".5"/></symbol>
+</svg>
+
+<header class="head">
+  <h1>15 Panini <small>Luid: 4 van 5</small></h1>
+  <p>Een plakalbum van je amigo's. Iedere speler en ieder team is een verzamelplaatje met nummer en statistiek; wie bovenaan staat krijgt het glimmende goudfolie-plaatje.</p>
+  <div class="meta">
+    <span class="chip"><i style="background:#F6F1E3"></i>Albumpapier #F6F1E3</span>
+    <span class="chip"><i style="background:#1D2440"></i>Inkt #1D2440</span>
+    <span class="chip"><i style="background:#2456C9"></i>Team blauw #2456C9</span>
+    <span class="chip"><i style="background:#C9342A"></i>Team rood #C9342A</span>
+    <span class="chip"><i style="background:var(--foil)"></i>Folie #D4AF37</span>
+    <span><span style="font-family:var(--d);font-weight:400">BOWLBY ONE</span> · Nunito</span>
+  </div>
+  <div class="meta"><span>Signatuur: spelers en teams als verzamelplaatjes; de leider (en wie serveert) is het goudfolie-plaatje; je stem plak je in een leeg vak.</span></div>
+</header>
+
+<div class="row">
+
+<!-- 1 ONBOARDING -->
+<div class="cell">
+<div class="phone">
+  <div class="sb"><span>9:41</span><span class="r"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="27" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+  <div class="scroll" style="padding-top:10px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between">
+      <div><div class="wm" style="font-size:30px">Pamigo</div><div class="stripes" style="margin-top:6px;width:150px"></div></div>
+      <div style="font-weight:800;font-size:14px;padding-bottom:2px">Padel met je amigo's</div>
+    </div>
+    <!-- fan of stickers -->
+    <div style="position:relative;height:208px;margin-top:20px">
+      <div class="stk" style="position:absolute;left:2px;top:30px;width:104px;transform:rotate(-7deg)"><span class="nr">07</span><div class="pt a" style="height:104px"><svg width="72" height="66" fill="#2456C9"><use href="#amigo"/></svg></div><div class="nm">Jordy</div><div class="st">1 gewonnen</div></div>
+      <div class="stk" style="position:absolute;right:2px;top:30px;width:104px;transform:rotate(6deg)"><span class="nr">12</span><div class="pt r" style="height:104px"><svg width="72" height="66" fill="#C9342A"><use href="#amigo"/></svg></div><div class="nm">Kees</div><div class="st">3 gewonnen</div></div>
+      <div class="stk foil" style="position:absolute;left:50%;top:0;width:122px;transform:translateX(-50%) rotate(-1deg);z-index:2"><span class="nr">01</span><div class="pt" style="height:126px"><svg width="86" height="78" fill="#1D2440"><use href="#amigo"/></svg></div><div class="nm" style="font-size:14px">Martin</div><div class="st">6 gewonnen</div></div>
+    </div>
+    <h2 style="font:400 25px/1.1 var(--d);text-transform:uppercase;margin-top:16px">Samen op de baan. Samen voor de winst.</h2>
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:11px">
+      <div style="display:grid;grid-template-columns:36px 1fr;gap:12px"><span class="badge" style="background:var(--blue)"><svg class="i" style="width:19px;height:19px"><use href="#users"/></svg></span><div><div style="font-weight:900;font-size:15.5px">Speel met je amigo's</div><div style="font-size:14px;font-weight:600;line-height:1.35;color:var(--ink2)">Hou je sets bij en ontdek met wie je het sterkste team vormt</div></div></div>
+      <div style="display:grid;grid-template-columns:36px 1fr;gap:12px"><span class="badge" style="background:var(--red)"><svg class="i" style="width:19px;height:19px"><use href="#trophy"/></svg></span><div><div style="font-weight:900;font-size:15.5px">Jullie competitie, jullie prijs</div><div style="font-size:14px;font-weight:600;line-height:1.35;color:var(--ink2)">Start een competitie, nodig vrienden uit en speel voor een prijs die je samen kiest</div></div></div>
+      <div style="display:grid;grid-template-columns:36px 1fr;gap:12px"><span class="badge" style="background:var(--ink)"><svg class="i" style="width:19px;height:19px"><use href="#chart"/></svg></span><div><div style="font-weight:900;font-size:15.5px">Zie je voortgang</div><div style="font-size:14px;font-weight:600;line-height:1.35;color:var(--ink2)">Speeltijd, afstand en calorieën, en deel je avond</div></div></div>
+    </div>
+  </div>
+  <div style="padding:10px 20px 42px;display:flex;flex-direction:column;gap:10px;flex:none">
+    <div class="btn p">Account maken</div>
+    <div class="btn s">Inloggen</div>
+  </div>
+  <div class="hi"></div>
+</div>
+<div class="label">Onboarding</div>
+</div>
+
+<!-- 2 HOME -->
+<div class="cell">
+<div class="phone">
+  <div class="sb"><span>9:41</span><span class="r"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="27" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+  <div class="scroll" style="padding-top:6px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><div class="wm">Pamigo</div><div class="stripes" style="margin-top:5px;width:128px;height:6px"></div></div>
+      <div style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px">Bas
+        <div style="position:relative;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.12),0 5px 10px -5px rgba(29,36,64,.5);display:flex;align-items:center;justify-content:center;padding:3px">
+          <span style="width:100%;height:100%;border-radius:50%;background:var(--blue);color:#fff;font:400 14px var(--d);display:flex;align-items:center;justify-content:center">BD</span>
+          <span style="position:absolute;top:-4px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font:900 11px var(--b);display:flex;align-items:center;justify-content:center;border:2px solid var(--paper)">1</span>
+        </div>
+      </div>
+    </div>
+    <div class="btn p" style="margin-top:14px"><svg class="i" style="width:18px;height:18px;fill:currentColor;stroke:none"><use href="#play"/></svg>Match starten</div>
+
+    <div class="stk" style="margin-top:12px;padding:0;overflow:hidden">
+      <div class="stripes" style="border-radius:0;height:6px"></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:11px 14px">
+        <svg class="i" style="color:var(--blue)"><use href="#cal"/></svg>
+        <div style="flex:1"><div style="font-weight:900;font-size:16px">Za 17 okt, 20:00</div><div style="font-size:13.5px;font-weight:700;color:var(--ink2)">Padel Steensel, baan 2</div></div>
+        <svg class="i" style="color:var(--ink2)"><use href="#chr"/></svg>
+      </div>
+    </div>
+
+    <div class="rowi" style="margin-top:4px"><svg class="i"><use href="#layers"/></svg><div style="flex:1"><div style="font-weight:900;font-size:15px">Sessie starten</div><div style="font-size:13px;font-weight:600;color:var(--ink2)">meerdere matches op één avond</div></div><svg class="i" style="color:var(--ink2)"><use href="#chr"/></svg></div>
+    <div class="rowi" style="border:0"><svg class="i"><use href="#bell"/></svg><div style="flex:1;font-weight:900;font-size:15px">1 melding</div><svg class="i" style="color:var(--ink2)"><use href="#chr"/></svg></div>
+
+    <div class="sec" style="margin-top:6px"><span class="h">Steensel najaar</span><span class="x">nog 30 dagen</span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end">
+      <div class="stk foil"><span class="nr">1</span><div class="pt" style="height:62px"><svg width="50" height="46" fill="#1D2440"><use href="#amigo"/></svg></div><div class="nm">Martin</div><div class="st">6/7 sets</div></div>
+      <div class="stk"><span class="nr">2</span><div class="pt a" style="height:62px"><svg width="50" height="46" fill="#2456C9"><use href="#amigo"/></svg></div><div class="nm">Bas</div><div class="st">4/7 sets</div></div>
+      <div class="stk"><span class="nr">3</span><div class="pt r" style="height:62px"><svg width="50" height="46" fill="#C9342A"><use href="#amigo"/></svg></div><div class="nm">Jordy</div><div class="st">1/7 sets</div></div>
+    </div>
+
+    <div class="sec" style="margin-top:14px;margin-bottom:4px"><span class="h">Laatste matches</span></div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:2px dotted #D3C8AC"><div><div style="font-weight:900;font-size:14.5px">Dinsdagavond Steensel</div><div style="font-size:12.5px;font-weight:700;color:var(--ink2)">14 okt · gewonnen</div></div><span style="font:400 18px var(--d)">2–1</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:2px dotted #D3C8AC"><div><div style="font-weight:900;font-size:14.5px">Padel met Martin, Jordy, Kees</div><div style="font-size:12.5px;font-weight:700;color:var(--ink2)">12 okt · gelijk</div></div><span style="font:400 18px var(--d)">1–1</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0"><div><div style="font-weight:900;font-size:14.5px">Padel met Martin, Jordy, Kees</div><div style="font-size:12.5px;font-weight:700;color:var(--ink2)">6 okt · gelijk</div></div><span style="font:400 18px var(--d)">1–1</span></div>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab on"><svg class="i"><use href="#home"/></svg>Home</div>
+    <div class="tab"><svg class="i"><use href="#trophy"/></svg>Competitie</div>
+    <div class="tab"><svg class="i"><use href="#users"/></svg>Amigo's</div>
+  </div>
+  <div class="hi"></div>
+</div>
+<div class="label">Home</div>
+</div>
+
+<!-- 3 LIVE -->
+<div class="cell">
+<div class="phone" style="background:var(--paper2)">
+  <div class="sb"><span>9:41</span><span class="r"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="27" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+  <div style="height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex:none">
+    <div style="width:44px;height:44px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 1px rgba(0,0,0,.12),0 4px 8px -4px rgba(29,36,64,.4)"><svg class="i" style="width:20px;height:20px"><use href="#undo"/></svg></div>
+    <div style="display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px"><span style="width:9px;height:9px;border-radius:50%;background:var(--red)"></span>Live <span style="font-weight:700;color:var(--ink2)">34 min</span></div>
+    <div style="height:40px;padding:0 16px;border-radius:12px;background:var(--ink);color:#fff;display:flex;align-items:center;font-weight:900;font-size:15px">Klaar</div>
+  </div>
+
+  <!-- Team A sticker = top half -->
+  <div style="flex:1;padding:6px 16px 6px;display:flex">
+    <div class="stk" style="flex:1;transform:rotate(-1.2deg);padding:6px;display:flex;flex-direction:column">
+      <div style="background:var(--blue);color:#fff;border-radius:6px 6px 0 0;display:flex;justify-content:space-between;align-items:center;padding:9px 12px">
+        <span style="font:400 19px var(--d);text-transform:uppercase">Bas &amp; Martin</span><span style="font:400 13px var(--d);background:#fff;color:var(--blue);border-radius:5px;padding:4px 7px 3px">A</span>
+      </div>
+      <div class="pt a" style="flex:1;border-radius:0 0 6px 6px;align-items:center;justify-content:space-between;padding:0 16px">
+        <span style="font:400 150px/1 var(--d);color:var(--ink);letter-spacing:-.02em">30</span>
+        <span style="text-align:center;background:#fff;border-radius:8px;padding:8px 10px;box-shadow:0 2px 6px -2px rgba(0,0,0,.25)"><span style="display:block;font:400 30px/1 var(--d)">2</span><span style="font-weight:900;font-size:12px">games</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex:none;display:flex;justify-content:center;gap:10px;font-weight:900;font-size:13px;padding:4px 0">
+    <span style="background:#fff;border-radius:8px;padding:5px 10px">Set 1 · 6–0</span>
+    <span style="background:#fff;border-radius:8px;padding:5px 10px">Golden point aan</span>
+  </div>
+
+  <!-- Team B sticker = bottom half, serving -->
+  <div style="flex:1;padding:6px 16px 40px;display:flex">
+    <div class="stk" style="flex:1;transform:rotate(1deg);padding:6px;display:flex;flex-direction:column">
+      <div style="background:var(--red);color:#fff;border-radius:6px 6px 0 0;display:flex;justify-content:space-between;align-items:center;padding:9px 12px">
+        <span style="font:400 19px var(--d);text-transform:uppercase">Jordy &amp; Kees</span><span style="font:400 13px var(--d);background:#fff;color:var(--red);border-radius:5px;padding:4px 7px 3px">B</span>
+      </div>
+      <div class="pt r" style="flex:1;border-radius:0 0 6px 6px;align-items:center;justify-content:space-between;padding:0 16px">
+        <span style="font:400 150px/1 var(--d);color:var(--ink);letter-spacing:-.02em">15</span>
+        <span style="text-align:center;background:#fff;border-radius:8px;padding:8px 10px;box-shadow:0 2px 6px -2px rgba(0,0,0,.25)"><span style="display:block;font:400 30px/1 var(--d)">1</span><span style="font-weight:900;font-size:12px">game</span></span>
+      </div>
+    </div>
+    <!-- foil serve sticker -->
+    <div style="position:absolute;right:30px;bottom:300px;width:86px;height:86px;border-radius:50%;background:var(--foil);border:4px solid #fff;box-shadow:0 8px 14px -6px rgba(29,36,64,.6);transform:rotate(-10deg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:4">
+      <svg class="i" style="width:26px;height:26px;color:var(--ink)"><use href="#ball"/></svg>
+      <span style="font:400 11px var(--d);text-transform:uppercase;margin-top:3px">Serveert</span>
+    </div>
+  </div>
+  <div class="hi"></div>
+</div>
+<div class="label">Live bijhouden</div>
+</div>
+
+<!-- 4 DATUMPRIKKER -->
+<div class="cell">
+<div class="phone">
+  <div class="sb"><span>9:41</span><span class="r"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="27" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+  <div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 8px;flex:none">
+    <svg class="i" style="width:28px;height:28px;color:var(--blue)"><use href="#chl"/></svg>
+    <span style="font-weight:900;font-size:16px">Steensel najaar</span><span style="width:28px"></span>
+  </div>
+  <div class="scroll" style="padding-top:10px">
+    <h2 style="font:400 28px/1.05 var(--d);text-transform:uppercase">Wanneer kun je?</h2>
+    <p style="font-size:15.5px;font-weight:700;margin-top:6px;color:var(--ink2)">Vink elk moment aan dat je kunt.</p>
+    <div style="display:flex;gap:11px;align-items:flex-start;margin:18px 0 18px;padding:12px 14px;background:var(--paper2);border-radius:12px">
+      <svg class="i" style="color:var(--red)"><use href="#pin"/></svg>
+      <div><div style="font-weight:900;font-size:15.5px">Padel Steensel, baan 2</div><div style="font-size:14px;font-weight:700;color:var(--ink2);margin-top:1px">Wie neemt ballen mee?</div></div>
+    </div>
+    <div class="stk opt" style="transform:rotate(-.8deg)">
+      <div class="box on"><svg class="i" style="width:18px;height:18px;stroke-width:3"><use href="#check"/></svg></div>
+      <div><div class="dt">Za 17 okt, 20:00</div><div class="who" style="color:var(--ink)">Bas, Kees, Martin Jansen</div></div>
+      <div class="cnt" style="background:var(--foil);border:3px solid #fff;box-shadow:0 3px 6px -2px rgba(0,0,0,.35)">3</div>
+    </div>
+    <div class="slot opt">
+      <div class="box"></div>
+      <div><div class="dt">Di 20 okt, 19:30</div><div class="who">nog niemand</div></div>
+      <div class="cnt" style="color:var(--ink2);border:2px dashed #B9AE90">0</div>
+    </div>
+    <div class="slot opt">
+      <div class="box"></div>
+      <div><div class="dt">Do 22 okt, 20:00</div><div class="who">Martin Jansen</div></div>
+      <div class="cnt" style="background:var(--paper2)">1</div>
+    </div>
+    <div style="margin-top:6px;font-size:14px;font-weight:700;padding-left:2px"><span style="font-weight:900">Kan niet:</span> Jordy Peters</div>
+  </div>
+  <div style="padding:0 20px 42px;flex:none"><div class="btn p">Opslaan</div></div>
+  <div class="hi"></div>
+</div>
+<div class="label">Datumprikker</div>
+</div>
+
+<!-- 5 COMPETITIE -->
+<div class="cell">
+<div class="phone">
+  <div class="sb"><span>9:41</span><span class="r"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="27" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+  <div class="scroll" style="padding-top:8px">
+    <h2 style="font:400 28px/1.05 var(--d);text-transform:uppercase">Steensel najaar</h2>
+    <div class="stripes" style="margin-top:7px;width:170px;height:6px"></div>
+    <div style="font-size:14px;font-weight:700;margin-top:9px">5 sep – 14 nov · Hoofd: jij · 3 amigo's · <span style="font-weight:900;color:var(--red)">nog 30 dagen</span></div>
+
+    <div class="sec"><span class="h">Ranglijst</span><span class="x">gewonnen sets</span></div>
+    <div style="display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:10px;align-items:end">
+      <div class="stk foil" style="transform:rotate(-1.5deg)"><span class="nr">1</span><div class="pt" style="height:96px"><svg width="70" height="64" fill="#1D2440"><use href="#amigo"/></svg></div><div class="nm" style="font-size:13px">Martin Jansen</div><div style="font:400 28px/1.1 var(--d);text-align:center">86%</div><div class="st">7 sets<br>6 gewonnen</div></div>
+      <div class="stk"><span class="nr">2</span><div class="pt a" style="height:76px"><svg width="58" height="52" fill="#2456C9"><use href="#amigo"/></svg></div><div class="nm">Bas de Vaan</div><div style="font:400 22px/1.1 var(--d);text-align:center">57%</div><div class="st">7 sets<br>4 gewonnen</div></div>
+      <div class="stk"><span class="nr">3</span><div class="pt r" style="height:76px"><svg width="58" height="52" fill="#C9342A"><use href="#amigo"/></svg></div><div class="nm">Jordy Peters</div><div style="font:400 22px/1.1 var(--d);text-align:center">14%</div><div class="st">7 sets<br>1 gewonnen</div></div>
+    </div>
+
+    <div class="sec" style="margin-top:20px"><span class="h">Hier speel je voor</span></div>
+    <div style="display:flex;flex-direction:column;gap:7px">
+      <div style="display:flex;align-items:center;gap:11px;font-weight:900;font-size:15px"><span style="font:400 13px var(--d);background:var(--ink);color:#fff;border-radius:5px;padding:4px 7px 3px">1</span>Broodje bij Two B</div>
+      <div style="display:flex;align-items:center;gap:11px;font-weight:900;font-size:15px"><span style="font:400 13px var(--d);background:var(--ink);color:#fff;border-radius:5px;padding:4px 7px 3px">2</span>Biertje</div>
+    </div>
+    <div style="margin-top:12px;padding:11px 14px;background:var(--paper2);border-radius:12px;font-size:14px;font-weight:700;line-height:1.4"><span style="font-weight:900">Loting: Padelballen, Grip</span><br>Elke match is een lot. Jij hebt er nu 3.</div>
+
+    <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font:400 15px var(--d);text-transform:uppercase">Prijzenpot</div><div style="font-size:14px;font-weight:700">€ 9,00 p.p. · 1 van 3 betaald</div></div>
+      <div style="display:flex;gap:6px"><i style="width:22px;height:16px;border-radius:3px;background:var(--blue)"></i><i style="width:22px;height:16px;border-radius:3px;border:2px dashed #B9AE90"></i><i style="width:22px;height:16px;border-radius:3px;border:2px dashed #B9AE90"></i></div>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Home</div>
+    <div class="tab on"><svg class="i"><use href="#trophy"/></svg>Competitie</div>
+    <div class="tab"><svg class="i"><use href="#users"/></svg>Amigo's</div>
+  </div>
+  <div class="hi"></div>
+</div>
+<div class="label">Competitie</div>
+</div>
+
+</div>
+</body>
+</html>

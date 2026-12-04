@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>16 Risograph zine · Pamigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Space+Mono:wght@400;700&family=Karla:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F0E4; --pink:#FF48B0; --blue:#3255A4; --purple:#321871;
+  --blue-soft:#4B66A8; --line:rgba(50,85,164,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:var(--pink);color:var(--purple)}
+body{background:#ECE5D4;color:var(--blue);font-family:Karla,system-ui,sans-serif;padding:36px 18px 48px}
+.mono{font-family:"Space Mono",monospace;font-variant-numeric:tabular-nums}
+.disp{font-family:"Rubik Mono One",sans-serif;font-weight:400;text-transform:uppercase}
+.mis{text-shadow:-2.5px 1.5px 0 var(--pink)}
+
+.hd{display:grid;grid-template-columns:auto 1fr;gap:8px 26px;margin:0 0 34px 6px;align-items:center}
+.hd .n{font-family:"Rubik Mono One";font-size:84px;line-height:.85;color:var(--blue);text-shadow:-5px 3px 0 var(--pink);grid-row:span 4}
+.hd h1{font-family:"Rubik Mono One";font-weight:400;font-size:36px;line-height:1;text-transform:uppercase;text-shadow:-3px 2px 0 var(--pink)}
+.hd h1 small{font-family:"Space Mono";font-size:14px;margin-left:16px;vertical-align:middle;text-shadow:none}
+.hd p{font-size:16.5px;max-width:80ch;line-height:1.45;font-weight:500}
+.meta{display:flex;gap:22px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:8px;font-family:"Space Mono";font-weight:400}
+.chip i{width:24px;height:24px;display:inline-block;border:1px solid var(--line)}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots b{width:10px;height:10px;background:var(--pink);mix-blend-mode:multiply}
+
+.row{display:flex;flex-wrap:wrap;gap:26px 22px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:14px}
+.lab{font-family:"Space Mono";font-weight:700;font-size:14px}
+.ph{width:390px;height:844px;border-radius:54px;overflow:hidden;position:relative;background:var(--paper);box-shadow:0 0 0 7px var(--blue),0 22px 44px -14px rgba(50,24,113,.45);margin-top:7px;isolation:isolate}
+/* grain over everything */
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:20;mix-blend-mode:multiply;opacity:.55;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.4  0 0 0 .32 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column}
+.sb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 30px 0 36px;font-family:"Space Mono";font-weight:700;font-size:15px;position:relative;z-index:3}
+.sb .ic{display:flex;gap:6px;align-items:center}
+.hi{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--blue);z-index:21}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+
+.wm{font-family:"Rubik Mono One";font-size:24px;letter-spacing:-.02em;color:var(--blue);text-shadow:-2.5px 1.5px 0 var(--pink)}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-family:"Rubik Mono One";font-size:15px;text-transform:uppercase;letter-spacing:.01em}
+.btn.p{background:var(--pink);color:var(--purple)}
+.btn.s{color:var(--blue);box-shadow:inset 0 0 0 2.5px var(--blue)}
+
+.tb{margin-top:auto;height:83px;flex:none;display:flex;justify-content:space-around;padding:8px 14px 0;border-top:2.5px solid var(--blue);background:var(--paper)}
+.tb a{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:"Space Mono";font-size:11px;font-weight:700;width:96px;color:var(--blue)}
+.tb a .u{padding:3px 16px}
+.tb a.on .u{background:var(--pink);color:var(--purple)}
+
+/* halftone helper */
+.ht{background-image:radial-gradient(circle,var(--blue) 0 1.6px,transparent 2px);background-size:7px 7px;mix-blend-mode:multiply}
+
+/* onboarding */
+.onb{padding:0 24px}
+.onb .art{position:relative;height:238px;margin:6px -24px 0}
+.onb .tag{font-family:"Space Mono";font-size:13.5px;margin-top:4px}
+.onb h2{font-family:"Rubik Mono One";font-weight:400;font-size:20px;line-height:1.18;text-transform:uppercase;margin-top:12px;text-shadow:-2px 1.5px 0 var(--pink)}
+.prom{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.prom li{display:grid;grid-template-columns:34px 1fr;gap:12px}
+.prom .b{width:34px;height:34px;display:grid;place-items:center;background:var(--pink);color:var(--purple)}
+.prom .b svg{width:19px;height:19px}
+.prom b{display:block;font-weight:800;font-size:16px}
+.prom span{font-size:14px;line-height:1.35;color:var(--blue-soft);font-weight:500}
+.onb .acts{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:42px}
+
+/* home */
+.home{padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;height:52px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--blue);color:var(--paper);display:grid;place-items:center;font-family:"Space Mono";font-weight:700;font-size:14px;position:relative}
+.av b{position:absolute;top:-5px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--pink);color:var(--purple);font-size:11px;display:grid;place-items:center}
+.plan{margin-top:12px;background:var(--blue);color:var(--paper);padding:14px 16px;position:relative;overflow:hidden}
+.plan .ht{position:absolute;right:-20px;top:-20px;width:150px;height:150px;border-radius:50%;background-image:radial-gradient(circle,var(--pink) 0 2px,transparent 2.4px);background-size:8px 8px;opacity:.9;mix-blend-mode:normal}
+.plan b{position:relative;display:block;font-family:"Space Mono";font-size:17px;font-weight:700}
+.plan span{position:relative;display:block;font-size:14px;margin-top:2px;font-weight:500}
+.lr{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1.5px solid var(--line);font-size:15px}
+.lr .tx{flex:1}
+.lr b{font-weight:800}
+.lr small{display:block;font-size:13px;color:var(--blue-soft);font-weight:500}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 6px}
+.sec h3{font-family:"Rubik Mono One";font-weight:400;font-size:14px;text-transform:uppercase;text-shadow:-1.5px 1px 0 var(--pink)}
+.sec span{font-family:"Space Mono";font-size:12.5px}
+.rk{display:grid;grid-template-columns:28px 1fr auto;align-items:center;height:34px;font-size:15px;font-weight:700;padding:0 8px}
+.rk .p,.rk .s{font-family:"Space Mono";font-size:13.5px}
+.rk.lead{background:var(--pink);color:var(--purple);font-weight:800}
+.mt{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;min-height:46px;border-bottom:1.5px solid var(--line)}
+.mt:last-child{border:0}
+.mt b{display:block;font-weight:700;font-size:14.5px}
+.mt small{font-family:"Space Mono";font-size:12px;color:var(--blue-soft)}
+.mt .sc{font-family:"Space Mono";font-weight:700;font-size:18px;text-align:right;line-height:1.1}
+.mt .sc em{display:block;font-style:normal;font-size:11.5px;font-weight:400}
+.mt.w .sc{background:var(--pink);color:var(--purple);padding:3px 8px}
+
+/* live */
+.live{background:var(--paper)}
+.lbar{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.lbar .ub{width:40px;height:40px;display:grid;place-items:center;box-shadow:inset 0 0 0 2.5px var(--blue)}
+.lbar .mid{display:flex;align-items:center;gap:10px;font-family:"Space Mono";font-weight:700;font-size:14px}
+.lbar .pill{font-family:"Rubik Mono One";font-size:12px;background:var(--blue);color:var(--paper);padding:4px 9px}
+.lbar .done{font-family:"Rubik Mono One";font-size:14px;text-transform:uppercase}
+.halves{flex:1;position:relative}
+.half{position:absolute;left:0;right:0;mix-blend-mode:multiply;overflow:hidden}
+.half.a{top:0;height:calc(50% + 22px);background:var(--pink);color:var(--purple)}
+.half.b{bottom:0;height:calc(50% + 22px);background:var(--blue);color:var(--paper)}
+.half .in{position:absolute;inset:0;padding:18px 22px}
+.half.b .in{padding-top:60px}
+.half .team{font-family:"Rubik Mono One";font-size:17px;text-transform:uppercase}
+.half .big{font-family:"Rubik Mono One";font-size:196px;line-height:1;letter-spacing:-.06em;margin:6px 0 0 -10px}
+.half.a .big{color:var(--purple);text-shadow:7px -4px 0 rgba(50,85,164,.55)}
+.half.b .big{color:var(--paper);text-shadow:-7px 4px 0 var(--pink)}
+.half .gm{font-family:"Space Mono";font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.half .gm i{width:12px;height:12px;background:currentColor}
+.half .gm i.o{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
+.half.a .ht{position:absolute;right:-30px;bottom:44px;width:240px;height:150px;opacity:.6;background-image:radial-gradient(circle,var(--blue) 0 2.2px,transparent 2.6px);background-size:9px 9px;-webkit-mask:linear-gradient(to top,#000,transparent);mask:linear-gradient(to top,#000,transparent)}
+.half .tip{position:absolute;right:20px;top:20px;font-family:"Space Mono";font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px}
+.half.b .tip{top:auto;bottom:42px}
+.srv{display:inline-flex;align-items:center;gap:7px;background:var(--paper);color:var(--blue);font-family:"Space Mono";font-weight:700;font-size:12.5px;padding:4px 10px 4px 5px;margin-left:10px;vertical-align:middle}
+.srv i{width:15px;height:15px;border-radius:50%;background:var(--pink)}
+.overlap{position:absolute;left:0;right:0;top:calc(50% - 22px);height:44px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--paper);font-family:"Space Mono";font-weight:700;font-size:13px;z-index:4}
+.overlap span{display:inline-flex;gap:6px;align-items:center}
+.live .hi{background:var(--paper)}
+
+/* poll */
+.nav{height:44px;flex:none;display:flex;align-items:center;padding:0 10px;position:relative}
+.nav .bk{display:flex;align-items:center;font-weight:700;font-size:17px}
+.nav .bk svg{width:26px;height:26px}
+.nav .ttl{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:17px;pointer-events:none}
+.poll{padding:0 20px;display:flex;flex-direction:column;flex:1}
+.poll h2{font-family:"Rubik Mono One";font-weight:400;font-size:25px;line-height:1.1;margin-top:14px;text-transform:uppercase;text-shadow:-2.5px 1.5px 0 var(--pink)}
+.poll .sub{font-size:15.5px;margin-top:8px;font-weight:500}
+.info{margin-top:16px;border-top:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue)}
+.info div{display:flex;align-items:center;gap:10px;height:42px;font-weight:700;font-size:15px}
+.info div+div{border-top:1.5px dashed var(--line)}
+.opts{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.op{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:13px 14px;box-shadow:inset 0 0 0 2px var(--blue)}
+.op .cb{width:26px;height:26px;box-shadow:inset 0 0 0 2.5px var(--blue);display:grid;place-items:center}
+.op .cb svg{width:20px;height:20px;stroke-width:3}
+.op b{display:block;font-family:"Space Mono";font-weight:700;font-size:15.5px}
+.op small{font-size:14px;font-weight:500}
+.op .ct{font-family:"Rubik Mono One";font-size:28px}
+.op.on{background:var(--pink);color:var(--purple);box-shadow:none}
+.op.on .cb{background:var(--purple);box-shadow:none;color:var(--pink)}
+.cant{margin-top:14px;font-size:14.5px;display:flex;align-items:center;gap:8px;font-weight:500}
+.cant b{font-weight:800}
+.poll .acts{margin-top:auto;padding-bottom:42px}
+
+/* competitie */
+.comp{padding:0 20px}
+.comp h2{font-family:"Rubik Mono One";font-weight:400;font-size:25px;line-height:1.1;text-transform:uppercase;margin-top:8px;text-shadow:-2.5px 1.5px 0 var(--pink)}
+.cm{font-family:"Space Mono";font-size:12.5px;margin-top:8px;display:flex;flex-wrap:wrap;gap:2px 12px}
+.cm b{background:var(--blue);color:var(--paper);padding:0 6px}
+.prz{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;border:2.5px solid var(--blue)}
+.prz div{padding:10px 12px}
+.prz div+div{border-left:2.5px solid var(--blue)}
+.prz small{font-family:"Space Mono";font-size:11.5px;display:block}
+.prz b{font-weight:800;font-size:15px}
+.prz .one{background:var(--pink);color:var(--purple)}
+.lot{grid-column:1/-1;border-left:0!important;border-top:2.5px solid var(--blue);font-size:13.5px;line-height:1.35;font-weight:500}
+.lot b{font-size:13.5px}
+.rr{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;min-height:52px;padding:0 8px;border-bottom:1.5px solid var(--line)}
+.rr .p{font-family:"Rubik Mono One";font-size:16px}
+.rr b{font-weight:800;font-size:15.5px;display:block}
+.rr small{font-family:"Space Mono";font-size:11.5px}
+.rr .pc{font-family:"Space Mono";font-weight:700;font-size:21px}
+.rr.lead{background:var(--pink);color:var(--purple);border:0}
+.pot{margin-top:12px;display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--blue);color:var(--paper)}
+.pot strong{font-family:"Space Mono";font-size:21px;font-weight:700}
+.pot .tx{flex:1;font-size:13.5px;line-height:1.3;font-weight:500}
+.pot .tx b{display:block;font-weight:800;font-size:14.5px}
+.sq{display:flex;gap:4px}
+.sq i{width:13px;height:13px;box-shadow:inset 0 0 0 2px var(--paper)}
+.sq i.y{background:var(--pink);box-shadow:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 16.5V21M7 4h10v5a5 5 0 0 1-10 0z M17 5.5h3V7a3 3 0 0 1-3 3 M7 5.5H4V7a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 14.5c2.2.2 3.6 1.7 4 4"/></symbol>
+  <symbol id="chl" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="chr" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="M12 3.5 3 8.5l9 5 9-5zM3 13l9 5 9-5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M4.5 5h15v11H10l-5.5 4z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="tap" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.8-2.4L4.5 15.5a1.6 1.6 0 0 1 2.4-2.1L9 15"/></symbol>
+  <symbol id="duo" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 19c.6-3 2.6-4.8 5-4.8s4.4 1.8 5 4.8M11 19c.6-3 2.6-4.8 5-4.8s4.4 1.8 5 4.8"/></symbol>
+  <symbol id="cup" viewBox="0 0 24 24"><path d="M5 4h11v6a5.5 5.5 0 0 1-11 0z"/><path d="M16 6h2a2.5 2.5 0 0 1 0 5h-2.3M7 21h7M10.5 15.5V21"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16.5V11M12 16.5V6M17 16.5v-4"/></symbol>
+  <symbol id="ticket" viewBox="0 0 24 24"><path d="M3.5 7h17v3a2 2 0 0 0 0 4v3h-17v-3a2 2 0 0 0 0-4z M14 7v10"/></symbol>
+  <symbol id="sig" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></symbol>
+  <symbol id="wifi" viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.6 10.6 0 0 0 8 .4 10.6 10.6 0 0 0 .5 3.4l1.2 1.3A9 9 0 0 1 8 2.2zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4a7.2 7.2 0 0 0-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4zM8 9.4c.5 0 1 .2 1.3.5L8 11.6 6.7 9.9c.3-.3.8-.5 1.3-.5z"/></symbol>
+  <symbol id="bat" viewBox="0 0 28 13"><rect x=".5" y=".5" width="24" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="20" height="8" rx="2"/><path d="M26 4.5v4c.8-.3 1.5-1 1.5-2s-.7-1.7-1.5-2z" opacity=".5"/></symbol>
+ </defs>
+</svg>
+
+
+<header class="hd">
+ <div class="n">16</div>
+ <h1>Risograph zine <small>quiet/bold <span class="dots"><b></b><b></b><b></b><b></b><b></b></span> 5</small></h1>
+ <p>Een zelfgedrukt clubblaadje in twee inkten: team roze, team blauw, en waar ze elkaar raken wordt het paars.</p>
+ <div class="meta">
+  <span class="chip"><i style="background:#FF48B0"></i>Fluo roze #FF48B0</span>
+  <span class="chip"><i style="background:#3255A4"></i>Medium blauw #3255A4</span>
+  <span class="chip"><i style="background:#321871"></i>Overdruk #321871</span>
+  <span class="chip"><i style="background:#F5F0E4"></i>Papier #F5F0E4</span>
+  <span>Rubik Mono One · Space Mono (data) · Karla</span>
+ </div>
+ <div class="meta"><span>Signatuur: tweekleurige overdruk met verschoven registratie en korrel; live zijn de teamhelften roze en blauw, hun overlap is paars en draagt de setstand.</span></div>
+</header>
+
+<div class="row">
+
+<!-- ONBOARDING -->
+<div class="cell"><div class="ph"><div class="scr onb">
+ <div class="sb">9:41<span class="ic"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="28" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+ <div style="margin-top:12px"><span class="wm">PAMIGO</span><div class="tag">Padel met je amigo's</div></div>
+ <svg class="art" viewBox="0 0 390 238" aria-hidden="true">
+  <g style="mix-blend-mode:multiply">
+   <rect x="40" y="30" width="200" height="180" fill="#FF48B0"/>
+  </g>
+  <g style="mix-blend-mode:multiply">
+   <rect x="150" y="12" width="200" height="180" fill="#3255A4"/>
+  </g>
+  <g fill="none" stroke="#F5F0E4" stroke-width="3">
+   <rect x="58" y="46" width="164" height="148"/><path d="M140 46v148M58 120h164"/>
+   <rect x="168" y="28" width="164" height="148"/><path d="M250 28v148M168 102h164"/>
+  </g>
+  <circle cx="300" cy="200" r="24" fill="#FF48B0" style="mix-blend-mode:multiply"/>
+  <path d="M283 186c7 6 7 22 0 28M317 186c-7 6-7 22 0 28" stroke="#3255A4" stroke-width="3" fill="none" style="mix-blend-mode:multiply"/>
+ </svg>
+ <h2>Samen op de baan. Samen voor de winst.</h2>
+ <ul class="prom">
+  <li><span class="b"><svg class="i"><use href="#duo"/></svg></span><div><b>Speel met je amigo's</b><span>Hou je sets bij en ontdek met wie je het sterkste team vormt</span></div></li>
+  <li><span class="b"><svg class="i"><use href="#cup"/></svg></span><div><b>Jullie competitie, jullie prijs</b><span>Start een competitie, nodig vrienden uit en speel voor een prijs die je samen kiest</span></div></li>
+  <li><span class="b"><svg class="i"><use href="#chart"/></svg></span><div><b>Zie je voortgang</b><span>Speeltijd, afstand en calorieën, en deel je avond</span></div></li>
+ </ul>
+ <div class="acts"><div class="btn p">Account maken</div><div class="btn s">Inloggen</div></div>
+ <div class="hi"></div>
+</div></div><div class="lab">Onboarding</div></div>
+
+<!-- HOME -->
+<div class="cell"><div class="ph"><div class="scr">
+ <div class="sb">9:41<span class="ic"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="28" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+ <div class="home">
+  <div class="top"><span class="wm">PAMIGO</span><span class="av">BD<b>1</b></span></div>
+  <div class="btn p" style="margin-top:6px"><svg class="i" style="fill:currentColor;stroke:none"><use href="#play"/></svg>Match starten</div>
+  <div class="plan"><span class="ht"></span><b>Za 17 okt, 20:00</b><span>Padel Steensel, baan 2</span></div>
+  <div class="lr"><svg class="i"><use href="#layers"/></svg><div class="tx"><b>Sessie starten</b><small>Meerdere matches op één avond</small></div><svg class="i"><use href="#chr"/></svg></div>
+  <div class="lr"><svg class="i"><use href="#bell"/></svg><div class="tx"><b>1 melding</b></div><svg class="i"><use href="#chr"/></svg></div>
+  <div class="sec"><h3>Steensel najaar</h3><span>nog 30 dagen</span></div>
+  <div class="rk lead"><span class="p">1</span><span>Martin</span><span class="s">6/7 sets</span></div>
+  <div class="rk"><span class="p">2</span><span>Bas</span><span class="s">4/7 sets</span></div>
+  <div class="rk"><span class="p">3</span><span>Jordy</span><span class="s">1/7 sets</span></div>
+  <div class="sec" style="margin-top:14px"><h3>Laatste matches</h3></div>
+  <div class="mt w"><div><b>Dinsdagavond Steensel</b><small>14 okt</small></div><div class="sc">2–1<em>gewonnen</em></div></div>
+  <div class="mt"><div><b>Padel met Martin, Jordy, Kees</b><small>12 okt</small></div><div class="sc">1–1<em>gelijk</em></div></div>
+  <div class="mt"><div><b>Padel met Martin, Jordy, Kees</b><small>6 okt</small></div><div class="sc">1–1<em>gelijk</em></div></div>
+ </div>
+ <nav class="tb"><a class="on"><span class="u"><svg class="i"><use href="#home"/></svg></span>Home</a><a><span class="u"><svg class="i"><use href="#trophy"/></svg></span>Competitie</a><a><span class="u"><svg class="i"><use href="#users"/></svg></span>Amigo's</a></nav>
+ <div class="hi"></div>
+</div></div><div class="lab">Home</div></div>
+
+<!-- LIVE -->
+<div class="cell"><div class="ph"><div class="scr live">
+ <div class="sb">9:41<span class="ic"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="28" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+ <div class="lbar"><span class="ub"><svg class="i"><use href="#undo"/></svg></span><span class="mid"><span class="pill">LIVE</span>34 min</span><span class="done">Klaar</span></div>
+ <div class="halves">
+  <div class="half a"><span class="ht"></span><div class="in">
+   <div class="team">Bas &amp; Martin</div>
+   <div class="big">30</div>
+   <div class="gm"><i></i><i></i><i class="o"></i>2 games</div>
+  </div><span class="tip"><svg class="i" style="width:15px;height:15px"><use href="#tap"/></svg>tik = punt</span></div>
+  <div class="half b"><div class="in">
+   <div class="team">Jordy &amp; Kees<span class="srv"><i></i>serveert</span></div>
+   <div class="big">15</div>
+   <div class="gm"><i></i><i class="o"></i><i class="o"></i>1 game</div>
+  </div><span class="tip"><svg class="i" style="width:15px;height:15px"><use href="#tap"/></svg>tik = punt</span></div>
+  <div class="overlap"><span>SET 1 &nbsp;6–0</span><span>/</span><span><svg class="i" style="width:15px;height:15px"><use href="#bolt"/></svg>GOLDEN POINT AAN</span></div>
+ </div>
+ <div class="hi"></div>
+</div></div><div class="lab">Live bijhouden</div></div>
+
+<!-- POLL -->
+<div class="cell"><div class="ph"><div class="scr">
+ <div class="sb">9:41<span class="ic"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="28" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+ <div class="nav"><span class="bk"><svg class="i"><use href="#chl"/></svg>Terug</span><span class="ttl">Steensel najaar</span></div>
+ <div class="poll">
+  <h2>Wanneer kun je?</h2>
+  <div class="sub">Vink elk moment aan dat je kunt.</div>
+  <div class="info"><div><svg class="i"><use href="#pin"/></svg>Padel Steensel, baan 2</div><div><svg class="i"><use href="#note"/></svg>Wie neemt ballen mee?</div></div>
+  <div class="opts">
+   <div class="op on"><span class="cb"><svg class="i"><use href="#check"/></svg></span><div><b>Za 17 okt, 20:00</b><small>Jij, Kees, Martin Jansen</small></div><span class="ct">3</span></div>
+   <div class="op"><span class="cb"></span><div><b>Di 20 okt, 19:30</b><small>Nog niemand</small></div><span class="ct">0</span></div>
+   <div class="op"><span class="cb"></span><div><b>Do 22 okt, 20:00</b><small>Martin Jansen</small></div><span class="ct">1</span></div>
+  </div>
+  <div class="cant"><svg class="i" style="width:18px;height:18px"><use href="#x"/></svg>Kan niet: <b>Jordy Peters</b></div>
+  <div class="acts"><div class="btn p">Opslaan</div></div>
+ </div>
+ <div class="hi"></div>
+</div></div><div class="lab">Datumprikker</div></div>
+
+<!-- COMPETITIE -->
+<div class="cell"><div class="ph"><div class="scr">
+ <div class="sb">9:41<span class="ic"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="28" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+ <div class="comp">
+  <h2>Steensel najaar</h2>
+  <div class="cm"><span>5 sep – 14 nov</span><span>Hoofd: jij</span><span>3 amigo's</span><b>nog 30 dagen</b></div>
+  <div class="sec" style="margin-top:16px"><h3>Hier speel je voor</h3></div>
+  <div class="prz">
+   <div class="one"><small>1e plek</small><b>Broodje bij Two B</b></div>
+   <div><small>2e plek</small><b>Biertje</b></div>
+   <div class="lot"><b>Loting: Padelballen, Grip.</b> Elke match is een lot. Jij hebt er nu 3.</div>
+  </div>
+  <div class="sec" style="margin-top:16px"><h3>Ranglijst</h3><span>% sets</span></div>
+  <div class="rr lead"><span class="p">1</span><div><b>Martin Jansen</b><small>7 sets, 6 gewonnen</small></div><span class="pc">86%</span></div>
+  <div class="rr"><span class="p">2</span><div><b>Bas de Vaan</b><small>7 sets, 4 gewonnen</small></div><span class="pc">57%</span></div>
+  <div class="rr"><span class="p">3</span><div><b>Jordy Peters</b><small>7 sets, 1 gewonnen</small></div><span class="pc">14%</span></div>
+  <div class="pot"><div class="tx"><b>Prijzenpot</b>1 van 3 betaald</div><strong>€ 9,00</strong><span class="mono" style="font-size:12px">p.p.</span><span class="sq"><i class="y"></i><i></i><i></i></span></div>
+ </div>
+ <nav class="tb"><a><span class="u"><svg class="i"><use href="#home"/></svg></span>Home</a><a class="on"><span class="u"><svg class="i"><use href="#trophy"/></svg></span>Competitie</a><a><span class="u"><svg class="i"><use href="#users"/></svg></span>Amigo's</a></nav>
+ <div class="hi"></div>
+</div></div><div class="lab">Competitie</div></div>
+
+</div>
+</body>
+</html>
