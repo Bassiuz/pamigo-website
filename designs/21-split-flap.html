@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>21 Split-flap · Pamigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0B0B0B; --board:#141414; --flap:#222; --flap2:#1A1A1A; --white:#F2F0EA; --grey:#9A978F; --line:#2A2A2A; --amber:#FFB000;
+  --o:'Oswald',Impact,sans-serif; --c:'Barlow Condensed',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:var(--amber);color:#000}
+body{background:#1C1C1B;color:var(--white);font-family:var(--c);padding:30px 30px 44px;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* flap cells: the signature */
+.fl{display:inline-flex;gap:2px;vertical-align:middle}
+.f{position:relative;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(#262626 0 50%,#1B1B1B 50% 100%);border-radius:3px;font-family:var(--o);font-weight:500;color:var(--white);line-height:1;box-shadow:0 1px 1px rgba(0,0,0,.6)}
+.f::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#050505}
+.f.sp{background:linear-gradient(#1D1D1D 0 50%,#171717 50% 100%)}
+.fs .f{width:15px;height:24px;font-size:15px}
+.fm .f{width:20px;height:30px;font-size:20px}
+.fh .f{width:18px;height:29px;font-size:19px}
+.fl.fl2 .f{width:24px;height:36px;font-size:25px}
+.fx .f{width:150px;height:214px;font-size:196px;font-weight:600;border-radius:8px;background:linear-gradient(#2A2A2A 0 50%,#1D1D1D 50% 100%)}
+.fx .f::after{height:3px;margin-top:-1px}
+.fx .f::before{content:'';position:absolute;top:calc(50% - 7px);width:6px;height:14px;background:#3A3A3A;border-radius:2px;left:-3px;box-shadow:149px 0 0 #3A3A3A}
+.fx{gap:8px}
+
+.lamp{width:10px;height:10px;border-radius:50%;background:#2E2E2E;flex:none;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.lamp.on{background:var(--amber);box-shadow:0 0 0 3px rgba(255,176,0,.18),0 1px 6px 1px rgba(255,176,0,.45)}
+
+.head{display:grid;grid-template-columns:auto 1fr;column-gap:36px;row-gap:8px;margin-bottom:28px;align-items:start}
+.head h1{grid-row:span 3}
+.head h1 small{display:block;font:600 14px var(--c);letter-spacing:.12em;text-transform:uppercase;margin-top:10px;color:var(--grey)}
+.head p{font-size:17px;line-height:1.4;max-width:92ch}
+.head .meta{font-size:14px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:8px}
+.chip i{width:16px;height:22px;border-radius:2px;display:inline-block;border:1px solid #444}
+
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.cell{width:390px}
+.label{margin-top:14px;font:600 15px var(--c);text-align:center;letter-spacing:.14em;text-transform:uppercase;color:var(--white)}
+
+.phone{width:390px;height:844px;position:relative;overflow:hidden;border-radius:46px;background:var(--black);box-shadow:0 0 0 1px #2C2C2C,0 20px 40px -18px rgba(0,0,0,.8);display:flex;flex-direction:column}
+.sb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:2px 26px 0 34px;font:600 15px/1 -apple-system,'SF Pro Text',system-ui,sans-serif}
+.sb .r{display:flex;gap:6px;align-items:center}
+.hi{position:absolute;left:50%;bottom:8px;width:134px;height:5px;border-radius:3px;background:var(--white);transform:translateX(-50%);z-index:9}
+.scroll{flex:1;padding:0 20px;overflow:hidden}
+
+.cap{font:600 13px var(--c);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:12px;font:700 18px var(--c);letter-spacing:.1em;text-transform:uppercase;width:100%}
+.btn.p{background:var(--white);color:#0B0B0B}
+.btn.s{border:1.5px solid #555;color:var(--white)}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px}
+
+.board{background:var(--board);border-radius:10px;padding:10px 12px;border:1px solid #1F1F1F}
+.brow{display:flex;align-items:center;gap:10px;padding:6px 0}
+.brow+.brow{border-top:1px solid var(--line)}
+.txt{font:600 17px var(--c);letter-spacing:.06em;text-transform:uppercase}
+.sub{font:500 15px var(--c);color:var(--grey);letter-spacing:.02em}
+
+.tabs{height:83px;flex:none;display:flex;justify-content:space-around;padding-top:9px;border-top:1px solid #222;background:var(--black)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 12px var(--c);letter-spacing:.1em;text-transform:uppercase;width:96px;color:var(--grey)}
+.tab.on{color:var(--white)}
+
+.rowi{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid var(--line)}
+.box{width:28px;height:28px;border-radius:6px;border:1.5px solid #6A6862;display:flex;align-items:center;justify-content:center;flex:none}
+.box.on{background:var(--white);border-color:var(--white);color:#0B0B0B}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="chl" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="chr" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20H15v-6H9v6H4z"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4"/><path d="M12 13v4M8.5 20h7"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.2a6.5 6.5 0 013.5 5.8"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5z"/><path d="M3 14l9 5 9-5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></symbol>
+  <symbol id="sig" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></symbol>
+  <symbol id="wifi" viewBox="0 0 16 12"><path d="M8 11.5l2.3-2.6a3.2 3.2 0 00-4.6 0z"/><path d="M3.6 6.6a6.2 6.2 0 018.8 0l1.4-1.6a8.4 8.4 0 00-11.6 0z"/><path d="M1.2 4a9.6 9.6 0 0113.6 0L16 2.6A11.4 11.4 0 000 2.6z"/></symbol>
+  <symbol id="bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="19" height="8" rx="2"/><path d="M25 4.5v4a2 2 0 000-4z" opacity=".5"/></symbol>
+</svg>
+
+<header class="head">
+  <h1><span class="fl fl2" aria-label="21 SPLIT-FLAP"><span class="f">2</span><span class="f">1</span><span class="f sp"></span><span class="f">S</span><span class="f">P</span><span class="f">L</span><span class="f">I</span><span class="f">T</span><span class="f">-</span><span class="f">F</span><span class="f">L</span><span class="f">A</span><span class="f">P</span></span><small>Luid: 5 van 5</small></h1>
+  <p>Het vertrekbord op het station: matzwarte klepjes, witte smalle kapitalen en een amberkleurig lampje bij de rij die nu telt. Scores, data en de ranglijst klapperen in losse tekencellen.</p>
+  <div class="meta">
+    <span class="chip"><i style="background:#0B0B0B"></i>Mat zwart #0B0B0B</span>
+    <span class="chip"><i style="background:#222222"></i>Klep #222222</span>
+    <span class="chip"><i style="background:#F2F0EA"></i>Wit #F2F0EA</span>
+    <span class="chip"><i style="background:#FFB000"></i>Amber lamp #FFB000</span>
+    <span><span style="font-family:var(--o)">OSWALD</span> · BARLOW CONDENSED</span>
+  </div>
+  <div class="meta" style="color:var(--grey)"><span>Signatuur: elke score, datum en rang in split-flap tekencellen; live is één reusachtig klepjespaar per team; amber lamp = wat nu telt</span></div>
+</header>
+
+<div class="row">
+
+<!-- 1 ONBOARDING -->
+<div class="cell">
+<div class="phone">
+  <div class="sb"><span>9:41</span><span class="r"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="27" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+  <div class="scroll" style="padding-top:14px">
+    <div><span class="fl fl2" aria-label="PAMIGO"><span class="f">P</span><span class="f">A</span><span class="f">M</span><span class="f">I</span><span class="f">G</span><span class="f">O</span></span></div>
+    <div class="cap" style="margin-top:8px">Padel met je amigo's</div>
+
+    <div class="board" style="margin-top:22px">
+      <div style="display:flex;justify-content:space-between" class="cap"><span>Vertrek</span><span>Baan</span></div>
+      <div class="brow" style="margin-top:4px"><span class="lamp on"></span><span class="fl fs" aria-label="20:00"><span class="f">2</span><span class="f">0</span><span class="f">:</span><span class="f">0</span><span class="f">0</span></span><span style="flex:1"><span class="fl fs" aria-label="STEENSEL"><span class="f">S</span><span class="f">T</span><span class="f">E</span><span class="f">E</span><span class="f">N</span><span class="f">S</span><span class="f">E</span><span class="f">L</span></span></span><span class="fl fs" aria-label="2"><span class="f">2</span></span></div>
+      <div class="brow"><span class="lamp"></span><span class="fl fs" aria-label="19:30"><span class="f">1</span><span class="f">9</span><span class="f">:</span><span class="f">3</span><span class="f">0</span></span><span style="flex:1"><span class="fl fs" aria-label="STEENSEL"><span class="f">S</span><span class="f">T</span><span class="f">E</span><span class="f">E</span><span class="f">N</span><span class="f">S</span><span class="f">E</span><span class="f">L</span></span></span><span class="fl fs" aria-label="1"><span class="f">1</span></span></div>
+      <div class="brow"><span class="lamp"></span><span class="fl fs" aria-label="21:00"><span class="f">2</span><span class="f">1</span><span class="f">:</span><span class="f">0</span><span class="f">0</span></span><span style="flex:1"><span class="fl fs" aria-label="EINDHOVEN"><span class="f">E</span><span class="f">I</span><span class="f">N</span><span class="f">D</span><span class="f">H</span><span class="f">O</span><span class="f">V</span><span class="f">E</span><span class="f">N</span></span></span><span class="fl fs" aria-label="4"><span class="f">4</span></span></div>
+    </div>
+
+    <div style="margin-top:24px;display:flex;flex-direction:column;gap:4px">
+      <div><span class="fl fh" aria-label="SAMEN OP DE BAAN."><span class="f">S</span><span class="f">A</span><span class="f">M</span><span class="f">E</span><span class="f">N</span><span class="f sp"></span><span class="f">O</span><span class="f">P</span><span class="f sp"></span><span class="f">D</span><span class="f">E</span><span class="f sp"></span><span class="f">B</span><span class="f">A</span><span class="f">A</span><span class="f">N</span><span class="f">.</span></span></div>
+      <div><span class="fl fh" aria-label="SAMEN VOOR"><span class="f">S</span><span class="f">A</span><span class="f">M</span><span class="f">E</span><span class="f">N</span><span class="f sp"></span><span class="f">V</span><span class="f">O</span><span class="f">O</span><span class="f">R</span></span></div>
+      <div><span class="fl fh" aria-label="DE WINST."><span class="f">D</span><span class="f">E</span><span class="f sp"></span><span class="f">W</span><span class="f">I</span><span class="f">N</span><span class="f">S</span><span class="f">T</span><span class="f">.</span></span></div>
+    </div>
+
+    <div style="margin-top:20px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:grid;grid-template-columns:24px 1fr;gap:12px"><svg class="i"><use href="#users"/></svg><div><div class="txt">Speel met je amigo's</div><div class="sub">Hou je sets bij en ontdek met wie je het sterkste team vormt</div></div></div>
+      <div style="display:grid;grid-template-columns:24px 1fr;gap:12px"><svg class="i"><use href="#trophy"/></svg><div><div class="txt">Jullie competitie, jullie prijs</div><div class="sub">Start een competitie, nodig vrienden uit en speel voor een prijs die je samen kiest</div></div></div>
+      <div style="display:grid;grid-template-columns:24px 1fr;gap:12px"><svg class="i"><use href="#chart"/></svg><div><div class="txt">Zie je voortgang</div><div class="sub">Speeltijd, afstand en calorieën, en deel je avond</div></div></div>
+    </div>
+  </div>
+  <div style="padding:8px 20px 42px;display:flex;flex-direction:column;gap:10px;flex:none">
+    <div class="btn p">Account maken</div>
+    <div class="btn s">Inloggen</div>
+  </div>
+  <div class="hi"></div>
+</div>
+<div class="label">Onboarding</div>
+</div>
+
+<!-- 2 HOME -->
+<div class="cell">
+<div class="phone">
+  <div class="sb"><span>9:41</span><span class="r"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="27" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+  <div class="scroll" style="padding-top:8px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><span class="fl fm" aria-label="PAMIGO"><span class="f">P</span><span class="f">A</span><span class="f">M</span><span class="f">I</span><span class="f">G</span><span class="f">O</span></span></div>
+      <div style="display:flex;align-items:center;gap:10px"><span class="txt" style="font-size:16px">Bas</span>
+        <div style="position:relative"><span class="fl fm" aria-label="BD"><span class="f">B</span><span class="f">D</span></span><span style="position:absolute;top:-10px;right:-11px;width:19px;height:19px;border-radius:50%;background:var(--white);color:#0B0B0B;font:700 12px var(--c);display:flex;align-items:center;justify-content:center;border:2px solid var(--black)">1</span></div>
+      </div>
+    </div>
+    <div class="btn p" style="margin-top:16px"><svg class="i" style="width:18px;height:18px;fill:currentColor;stroke:none"><use href="#play"/></svg>Match starten</div>
+
+    <div class="board" style="margin-top:12px;display:flex;align-items:center;gap:12px">
+      <div style="flex:1"><div class="cap" style="margin-bottom:6px">Gepland</div><span class="fl fs" aria-label="ZA 17 OKT 20:00"><span class="f">Z</span><span class="f">A</span><span class="f sp"></span><span class="f">1</span><span class="f">7</span><span class="f sp"></span><span class="f">O</span><span class="f">K</span><span class="f">T</span><span class="f sp"></span><span class="f">2</span><span class="f">0</span><span class="f">:</span><span class="f">0</span><span class="f">0</span></span><div class="sub" style="margin-top:5px;color:var(--white)">Padel Steensel, baan 2</div></div>
+      <svg class="i" style="color:var(--grey)"><use href="#chr"/></svg>
+    </div>
+
+    <div class="rowi" style="padding-top:10px"><svg class="i"><use href="#layers"/></svg><div style="flex:1"><div class="txt">Sessie starten</div><div class="sub">meerdere matches op één avond</div></div><svg class="i" style="color:var(--grey)"><use href="#chr"/></svg></div>
+    <div class="rowi"><svg class="i"><use href="#bell"/></svg><div style="flex:1" class="txt">1 melding</div><svg class="i" style="color:var(--grey)"><use href="#chr"/></svg></div>
+
+    <div class="sec"><span class="cap" style="color:var(--white)">Steensel najaar</span><span class="cap">nog 30 dagen</span></div>
+    <div class="board" style="padding:4px 12px">
+      <div class="brow"><span class="lamp on"></span><span class="fl fs" aria-label="1"><span class="f">1</span></span><span style="flex:1"><span class="fl fs" aria-label="MARTIN"><span class="f">M</span><span class="f">A</span><span class="f">R</span><span class="f">T</span><span class="f">I</span><span class="f">N</span></span></span><span class="fl fs" aria-label="6/7"><span class="f">6</span><span class="f">/</span><span class="f">7</span></span><span class="cap" style="width:30px">sets</span></div>
+      <div class="brow"><span class="lamp"></span><span class="fl fs" aria-label="2"><span class="f">2</span></span><span style="flex:1"><span class="fl fs" aria-label="BAS"><span class="f">B</span><span class="f">A</span><span class="f">S</span></span></span><span class="fl fs" aria-label="4/7"><span class="f">4</span><span class="f">/</span><span class="f">7</span></span><span class="cap" style="width:30px">sets</span></div>
+      <div class="brow"><span class="lamp"></span><span class="fl fs" aria-label="3"><span class="f">3</span></span><span style="flex:1"><span class="fl fs" aria-label="JORDY"><span class="f">J</span><span class="f">O</span><span class="f">R</span><span class="f">D</span><span class="f">Y</span></span></span><span class="fl fs" aria-label="1/7"><span class="f">1</span><span class="f">/</span><span class="f">7</span></span><span class="cap" style="width:30px">sets</span></div>
+    </div>
+
+    <div class="sec"><span class="cap" style="color:var(--white)">Laatste matches</span></div>
+    <div>
+      <div class="brow" style="padding:6px 0"><span style="flex:1"><span class="txt" style="font-size:16px;text-transform:none;letter-spacing:.02em;display:block">Dinsdagavond Steensel</span><span class="sub" style="font-size:14px">14 okt · gewonnen</span></span><span class="fl fs" aria-label="2-1"><span class="f">2</span><span class="f">-</span><span class="f">1</span></span></div>
+      <div class="brow" style="padding:6px 0"><span style="flex:1"><span class="txt" style="font-size:16px;text-transform:none;letter-spacing:.02em;display:block">Padel met Martin, Jordy, Kees</span><span class="sub" style="font-size:14px">12 okt · gelijk</span></span><span class="fl fs" aria-label="1-1"><span class="f">1</span><span class="f">-</span><span class="f">1</span></span></div>
+      <div class="brow" style="padding:6px 0"><span style="flex:1"><span class="txt" style="font-size:16px;text-transform:none;letter-spacing:.02em;display:block">Padel met Martin, Jordy, Kees</span><span class="sub" style="font-size:14px">6 okt · gelijk</span></span><span class="fl fs" aria-label="1-1"><span class="f">1</span><span class="f">-</span><span class="f">1</span></span></div>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab on"><svg class="i"><use href="#home"/></svg>Home</div>
+    <div class="tab"><svg class="i"><use href="#trophy"/></svg>Competitie</div>
+    <div class="tab"><svg class="i"><use href="#users"/></svg>Amigo's</div>
+  </div>
+  <div class="hi"></div>
+</div>
+<div class="label">Home</div>
+</div>
+
+<!-- 3 LIVE -->
+<div class="cell">
+<div class="phone">
+  <div class="sb"><span>9:41</span><span class="r"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="27" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+  <div style="height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex:none">
+    <div style="width:44px;height:44px;border-radius:50%;border:1.5px solid #444;display:flex;align-items:center;justify-content:center"><svg class="i" style="width:20px;height:20px"><use href="#undo"/></svg></div>
+    <div style="display:flex;align-items:center;gap:12px"><span class="txt" style="font-size:16px;letter-spacing:.14em">Live</span><span class="fl fs" aria-label="34"><span class="f">3</span><span class="f">4</span></span><span class="cap">min</span></div>
+    <div style="height:40px;padding:0 16px;border-radius:10px;background:var(--white);color:#0B0B0B;display:flex;align-items:center;font:700 16px var(--c);letter-spacing:.1em;text-transform:uppercase">Klaar</div>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;border-top:1px solid #1E1E1E;position:relative">
+    <div style="display:flex;width:318px;justify-content:space-between;align-items:center">
+      <span style="display:flex;align-items:center;gap:9px"><span class="lamp"></span><span class="txt" style="font-size:19px;letter-spacing:.1em">Bas &amp; Martin</span></span>
+      <span style="display:flex;align-items:center;gap:7px"><span class="cap">games</span><span class="fl fs" aria-label="2"><span class="f">2</span></span></span>
+    </div>
+    <span class="fl fx" aria-label="30"><span class="f">3</span><span class="f">0</span></span>
+  </div>
+
+  <div style="flex:none;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--board);border-top:1px solid #222;border-bottom:1px solid #222">
+    <span style="display:flex;align-items:center;gap:8px"><span class="cap">Set 1</span><span class="fl fs" aria-label="6-0"><span class="f">6</span><span class="f">-</span><span class="f">0</span></span></span>
+    <span style="display:flex;align-items:center;gap:8px"><span class="cap">Golden point</span><span class="fl fs" aria-label="AAN"><span class="f">A</span><span class="f">A</span><span class="f">N</span></span></span>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding-bottom:30px">
+    <div style="display:flex;width:318px;justify-content:space-between;align-items:center">
+      <span style="display:flex;align-items:center;gap:9px"><span class="lamp on"></span><span class="txt" style="font-size:19px;letter-spacing:.1em">Jordy &amp; Kees</span></span>
+      <span style="display:flex;align-items:center;gap:7px"><span class="cap">games</span><span class="fl fs" aria-label="1"><span class="f">1</span></span></span>
+    </div>
+    <span class="fl fx" aria-label="15"><span class="f">1</span><span class="f">5</span></span>
+    <div class="cap" style="color:var(--amber);letter-spacing:.2em;margin-top:2px">Serveert</div>
+  </div>
+  <div class="hi"></div>
+</div>
+<div class="label">Live bijhouden</div>
+</div>
+
+<!-- 4 DATUMPRIKKER -->
+<div class="cell">
+<div class="phone">
+  <div class="sb"><span>9:41</span><span class="r"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="27" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+  <div style="height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 8px;flex:none">
+    <svg class="i" style="width:28px;height:28px"><use href="#chl"/></svg>
+    <span class="txt" style="font-size:17px;letter-spacing:.1em">Steensel najaar</span><span style="width:28px"></span>
+  </div>
+  <div class="scroll" style="padding-top:12px">
+    <div style="font:600 34px/1.05 var(--o);text-transform:uppercase;letter-spacing:.01em">Wanneer kun je?</div>
+    <p class="sub" style="font-size:17px;margin-top:6px">Vink elk moment aan dat je kunt.</p>
+    <div style="display:flex;gap:11px;align-items:flex-start;margin:18px 0 16px">
+      <svg class="i"><use href="#pin"/></svg>
+      <div><div class="txt">Padel Steensel, baan 2</div><div class="sub">Wie neemt ballen mee?</div></div>
+    </div>
+
+    <div class="board" style="padding:4px 12px">
+      <div style="display:flex;justify-content:space-between;padding:8px 0 6px" class="cap"><span style="padding-left:38px">Moment</span><span>Kan</span></div>
+      <div class="brow" style="padding:12px 0;align-items:flex-start">
+        <div class="box on"><svg class="i" style="width:18px;height:18px;stroke-width:2.6"><use href="#check"/></svg></div>
+        <div style="flex:1"><span class="fl fs" aria-label="ZA 17 OKT 20:00"><span class="f">Z</span><span class="f">A</span><span class="f sp"></span><span class="f">1</span><span class="f">7</span><span class="f sp"></span><span class="f">O</span><span class="f">K</span><span class="f">T</span><span class="f sp"></span><span class="f">2</span><span class="f">0</span><span class="f">:</span><span class="f">0</span><span class="f">0</span></span><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="sub" style="color:var(--white)">Bas, Kees, Martin Jansen</span><span style="display:flex;align-items:center;gap:8px"><span class="lamp on"></span><span class="fl fm" aria-label="3"><span class="f">3</span></span></span></div></div>
+      </div>
+      <div class="brow" style="padding:12px 0;align-items:flex-start">
+        <div class="box"></div>
+        <div style="flex:1"><span class="fl fs" aria-label="DI 20 OKT 19:30"><span class="f">D</span><span class="f">I</span><span class="f sp"></span><span class="f">2</span><span class="f">0</span><span class="f sp"></span><span class="f">O</span><span class="f">K</span><span class="f">T</span><span class="f sp"></span><span class="f">1</span><span class="f">9</span><span class="f">:</span><span class="f">3</span><span class="f">0</span></span><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="sub" style="">nog niemand</span><span style="display:flex;align-items:center;gap:8px"><span class="lamp"></span><span class="fl fm" aria-label="0"><span class="f">0</span></span></span></div></div>
+      </div>
+      <div class="brow" style="padding:12px 0;align-items:flex-start">
+        <div class="box"></div>
+        <div style="flex:1"><span class="fl fs" aria-label="DO 22 OKT 20:00"><span class="f">D</span><span class="f">O</span><span class="f sp"></span><span class="f">2</span><span class="f">2</span><span class="f sp"></span><span class="f">O</span><span class="f">K</span><span class="f">T</span><span class="f sp"></span><span class="f">2</span><span class="f">0</span><span class="f">:</span><span class="f">0</span><span class="f">0</span></span><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="sub" style="color:var(--white)">Martin Jansen</span><span style="display:flex;align-items:center;gap:8px"><span class="lamp"></span><span class="fl fm" aria-label="1"><span class="f">1</span></span></span></div></div>
+      </div>
+    </div>
+    <div class="sub" style="margin-top:12px"><span class="cap">Kan niet</span>&nbsp;&nbsp;<span style="color:var(--white)">Jordy Peters</span></div>
+  </div>
+  <div style="padding:0 20px 42px;flex:none"><div class="btn p">Opslaan</div></div>
+  <div class="hi"></div>
+</div>
+<div class="label">Datumprikker</div>
+</div>
+
+<!-- 5 COMPETITIE -->
+<div class="cell">
+<div class="phone">
+  <div class="sb"><span>9:41</span><span class="r"><svg width="18" height="12" fill="currentColor"><use href="#sig"/></svg><svg width="16" height="12" fill="currentColor"><use href="#wifi"/></svg><svg width="27" height="13" fill="currentColor"><use href="#bat"/></svg></span></div>
+  <div class="scroll" style="padding-top:10px">
+    <div><span class="fl fm" aria-label="STEENSEL NAJAAR"><span class="f">S</span><span class="f">T</span><span class="f">E</span><span class="f">E</span><span class="f">N</span><span class="f">S</span><span class="f">E</span><span class="f">L</span><span class="f sp"></span><span class="f">N</span><span class="f">A</span><span class="f">J</span><span class="f">A</span><span class="f">A</span><span class="f">R</span></span></div>
+    <div class="sub" style="margin-top:8px;color:var(--white)">5 sep – 14 nov · Hoofd: jij · 3 amigo's</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span class="cap">Nog</span><span class="fl fs" aria-label="30"><span class="f">3</span><span class="f">0</span></span><span class="cap">dagen</span></div>
+
+    <div class="sec"><span class="cap" style="color:var(--white)">Ranglijst</span><span class="cap">gewonnen sets</span></div>
+    <div class="board" style="padding:2px 12px">
+      <div class="brow" style="padding:9px 0"><span class="lamp on"></span><span class="fl fs" aria-label="1"><span class="f">1</span></span><div style="flex:1"><div class="txt">Martin Jansen</div><div class="sub" style="font-size:14px">7 sets, 6 gewonnen</div></div><span class="fl fm" aria-label="86%"><span class="f">8</span><span class="f">6</span><span class="f">%</span></span></div>
+      <div class="brow" style="padding:9px 0"><span class="lamp"></span><span class="fl fs" aria-label="2"><span class="f">2</span></span><div style="flex:1"><div class="txt">Bas de Vaan</div><div class="sub" style="font-size:14px">7 sets, 4 gewonnen</div></div><span class="fl fm" aria-label="57%"><span class="f">5</span><span class="f">7</span><span class="f">%</span></span></div>
+      <div class="brow" style="padding:9px 0"><span class="lamp"></span><span class="fl fs" aria-label="3"><span class="f">3</span></span><div style="flex:1"><div class="txt">Jordy Peters</div><div class="sub" style="font-size:14px">7 sets, 1 gewonnen</div></div><span class="fl fm" aria-label="14%"><span class="f">1</span><span class="f">4</span><span class="f">%</span></span></div>
+    </div>
+
+    <div class="sec"><span class="cap" style="color:var(--white)">Hier speel je voor</span></div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;align-items:center;gap:10px"><span class="fl fs" aria-label="1"><span class="f">1</span></span><span class="txt" style="font-size:16px">Broodje bij Two B</span></div>
+      <div style="display:flex;align-items:center;gap:10px"><span class="fl fs" aria-label="2"><span class="f">2</span></span><span class="txt" style="font-size:16px">Biertje</span></div>
+    </div>
+    <div class="sub" style="margin-top:10px"><span style="color:var(--white)">Loting: Padelballen, Grip.</span> Elke match is een lot. Jij hebt er nu 3.</div>
+
+    <div class="rowi" style="margin-top:8px;border-bottom:0;border-top:1px solid var(--line)">
+      <div style="flex:1"><div class="cap">Prijzenpot</div><div class="txt" style="margin-top:2px">€ 9,00 p.p.</div></div>
+      <div style="text-align:right"><div style="display:flex;gap:2px;justify-content:flex-end"><span class="fl fs" aria-label="1/3"><span class="f">1</span><span class="f">/</span><span class="f">3</span></span></div><div class="sub" style="font-size:14px;margin-top:3px">betaald</div></div>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab"><svg class="i"><use href="#home"/></svg>Home</div>
+    <div class="tab on"><svg class="i"><use href="#trophy"/></svg>Competitie</div>
+    <div class="tab"><svg class="i"><use href="#users"/></svg>Amigo's</div>
+  </div>
+  <div class="hi"></div>
+</div>
+<div class="label">Competitie</div>
+</div>
+
+</div>
+</body>
+</html>

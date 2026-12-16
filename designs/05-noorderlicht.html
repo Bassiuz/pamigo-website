@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>05 Noorderlicht — Pamigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#E8EEF2; --mist:#F6F9FB; --frost:#D6E2EB; --slate:#2C3E50; --slate2:#53677A;
+  --glacier:#6FA8DC; --glacier-ice:#D3E5F5; --glacier-deep:#2A5F92;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:var(--glacier-ice);color:var(--slate)}
+body{background:#DDE5EB;font-family:Manrope,sans-serif;color:var(--slate);padding:28px 20px 40px;font-variant-numeric:tabular-nums}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* header */
+.hd{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;max-width:2030px;margin:0 auto 28px;background:var(--mist);border-radius:28px;padding:22px 30px}
+.hd .num{font-size:56px;font-weight:800;letter-spacing:-.04em;color:var(--glacier-deep);line-height:1}
+.hd h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.hd h1 small{font-size:14px;font-weight:600;color:var(--slate2);margin-left:12px;letter-spacing:0}
+.hd p{font-size:15px;line-height:1.5;color:var(--slate2);margin-top:4px;max-width:80ch}
+.hd p b{color:var(--slate);font-weight:700}
+.chips{display:flex;gap:8px}
+.chip{width:96px;border-radius:16px;overflow:hidden;background:#fff;font-size:12px;font-weight:600}
+.chip i{display:block;height:40px}
+.chip span{display:block;padding:6px 10px;color:var(--slate2)}
+
+.row{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;max-width:2030px;margin:0 auto}
+figure{display:flex;flex-direction:column;align-items:center;gap:14px}
+figcaption{font-size:14px;font-weight:700;color:var(--slate2)}
+.phone{width:390px;height:844px;border-radius:48px;background:var(--ground);position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 48px -20px rgba(44,62,80,.35),0 0 0 1px rgba(44,62,80,.08)}
+.sb{height:44px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 30px 0 36px;font-size:16px;font-weight:700}
+.sb .ic{display:flex;gap:6px;align-items:center}
+.sb svg{fill:currentColor}
+.hi{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--slate)}
+.body{flex:1;padding:4px 20px 0;display:flex;flex-direction:column;min-height:0}
+
+/* wordmark */
+.wm{display:flex;align-items:center;gap:8px;font-weight:800;font-size:24px;letter-spacing:-.03em}
+.wm .p{width:30px;height:30px;border-radius:50% 50% 50% 8px;background:var(--slate);position:relative}
+.wm .p::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--glacier);right:-2px;bottom:-2px;box-shadow:0 0 0 2.5px var(--ground)}
+
+.btn{height:54px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:10px;font:700 17px Manrope;border:0}
+.btn.pri{background:var(--slate);color:#fff}
+.btn.sec{background:var(--mist);color:var(--slate)}
+.card{background:var(--mist);border-radius:24px}
+.lbl{font-size:13px;font-weight:700;color:var(--slate2)}
+.h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+
+/* tab bar */
+.tab{flex:none;height:84px;padding:8px 24px 0;display:flex;justify-content:space-around;background:rgba(246,249,251,.9);border-top:1px solid var(--frost)}
+.tab a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--slate2);width:84px}
+.tab a.on{color:var(--glacier-deep)}
+
+/* onboarding */
+.ob .hero{height:214px;margin:10px -4px 0;border-radius:32px;background:linear-gradient(180deg,#F6F9FB 0%,#DCE8F1 100%);position:relative;overflow:hidden}
+.ob h1{font-size:31px;line-height:1.1;font-weight:800;letter-spacing:-.03em;margin:24px 0 18px;text-wrap:balance}
+.prom{display:flex;flex-direction:column;gap:14px}
+.prom div{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.prom .ico{width:40px;height:40px;border-radius:14px;background:var(--mist);display:grid;place-items:center;color:var(--glacier-deep)}
+.prom b{display:block;font-size:15px;font-weight:800}
+.prom span{font-size:13.5px;line-height:1.4;color:var(--slate2)}
+.ob .cta{margin-top:auto;padding:20px 0 42px;display:flex;flex-direction:column;gap:10px}
+
+/* home */
+.top{display:flex;justify-content:space-between;align-items:center;height:52px}
+.av{position:relative;width:42px;height:42px;border-radius:50%;background:var(--frost);display:grid;place-items:center;font-weight:800;font-size:14px}
+.av .bd{position:absolute;top:-3px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--glacier-deep);color:#fff;font-size:11px;display:grid;place-items:center;box-shadow:0 0 0 2.5px var(--ground)}
+.plan{padding:14px 16px;display:flex;gap:14px;align-items:center;margin-top:12px}
+.plan .d{width:50px;height:54px;border-radius:16px;background:var(--glacier-ice);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--glacier-deep)}
+.plan .d b{font-size:20px;line-height:1;font-weight:800}
+.plan .d small{font-size:11px;font-weight:700}
+.plan .t b{font-size:15px;display:block;font-weight:800}
+.plan .t span{font-size:13px;color:var(--slate2)}
+.list{margin-top:10px;padding:0 16px}
+.li{display:flex;align-items:center;gap:12px;height:50px;font-size:15px;font-weight:700}
+.li+.li{border-top:1px solid var(--frost)}
+.li .s{font-weight:500;color:var(--slate2);font-size:13px}
+.li .chev{margin-left:auto;color:var(--slate2);width:18px;height:18px}
+.comp{margin-top:10px;padding:14px 16px 16px}
+.comp .hdr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.bar{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:center;margin-top:7px}
+.bar .n{font-size:13px;font-weight:800;color:var(--slate2)}
+.bar .tr{height:30px;border-radius:15px;background:var(--ground);position:relative;overflow:hidden}
+.bar .fl{position:absolute;inset:0 auto 0 0;border-radius:15px;background:var(--frost)}
+.bar.lead .fl{background:var(--glacier)}
+.bar .tx{position:relative;display:flex;justify-content:space-between;align-items:center;height:30px;padding:0 12px;font-size:13.5px;font-weight:700}
+.bar .tx em{font-style:normal;font-weight:600;color:var(--slate2)}
+.bar.lead .tx em{color:var(--slate)}
+.ms{margin-top:16px}.ms .h2{margin-bottom:2px}
+.ms .mrow{display:grid;grid-template-columns:1fr auto;align-items:center;height:44px}
+.ms .mrow+.mrow{border-top:1px solid var(--frost)}
+.ms b{font-size:14.5px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms small{font-size:12.5px;color:var(--slate2)}
+.ms .sc{font-size:15px;font-weight:800;text-align:right}
+.ms .sc small{display:block;font-weight:600}
+
+/* live */
+.lv{background:var(--slate);color:#fff}
+.lv .sb{color:#fff}
+.lv .hi{background:#fff}
+.lbar{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex:none}
+.lbar .mid{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px}
+.lbar .dot{width:8px;height:8px;border-radius:50%;background:var(--glacier)}
+.lbar .mid span{font-weight:600;color:#B9C6D2}
+.rbtn{width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff}
+.done{height:40px;padding:0 18px;border-radius:20px;background:#fff;color:var(--slate);font-weight:800;font-size:15px;display:grid;place-items:center}
+.halves{flex:1;display:flex;flex-direction:column;gap:8px;padding:4px 10px 10px}
+.half{flex:1;border-radius:32px;position:relative;overflow:hidden;padding:20px 22px;display:flex;flex-direction:column}
+.half.a{background:#3A5068}
+.half.b{background:#E8EEF2;color:var(--slate)}
+.half .who{font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.half .games{font-size:13px;font-weight:700;opacity:.8}
+.half .pts{font-size:150px;font-weight:800;letter-spacing:-.06em;line-height:.9;margin-top:6px;position:relative;z-index:1}
+.serve{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px 0 8px;border-radius:14px;background:var(--glacier-ice);color:var(--glacier-deep);font-size:12.5px;font-weight:800}
+.serve svg{width:16px;height:16px}
+.stack{position:absolute;right:18px;bottom:18px;top:64px;width:64px;display:flex;flex-direction:column-reverse;gap:6px}
+.stack i{flex:1;border-radius:14px;background:rgba(255,255,255,.08)}
+.half.b .stack i{background:rgba(44,62,80,.07)}
+.half.a .stack i.f{background:#7F96AC}
+.half.b .stack i.f{background:var(--glacier)}
+.stack-lbl{font-size:12px;font-weight:700;opacity:.75;margin-top:auto}
+.lfoot{display:flex;justify-content:center;gap:8px;padding:0 0 34px;flex:none}
+.pill{height:30px;padding:0 14px;border-radius:15px;background:rgba(255,255,255,.1);font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;color:#DCE5EC}
+
+/* nav */
+.nav{height:48px;display:flex;align-items:center;gap:2px;font-size:17px;color:var(--glacier-deep);font-weight:600;flex:none;padding:0 10px}
+.nav b{position:absolute;left:0;right:0;text-align:center;color:var(--slate);font-weight:800;pointer-events:none}
+.dp h1{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:8px}
+.dp .sub{font-size:15px;color:var(--slate2);margin-top:4px}
+.meta{display:flex;flex-direction:column;gap:2px;margin-top:16px;padding:6px 16px}
+.meta div{display:flex;align-items:center;gap:10px;height:40px;font-size:14.5px;font-weight:600}
+.meta div+div{border-top:1px solid var(--frost)}
+.meta svg{color:var(--slate2);width:20px;height:20px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{display:grid;grid-template-columns:28px 1fr 64px;gap:14px;align-items:center;padding:14px 16px;border-radius:24px;background:var(--mist)}
+.cb{width:28px;height:28px;border-radius:9px;border:2px solid #9AABBA;display:grid;place-items:center}
+.opt.on .cb{background:var(--slate);border-color:var(--slate);color:#fff}
+.cb svg{width:18px;height:18px;stroke-width:2.6}
+.opt b{font-size:16px;font-weight:800;display:block}
+.opt span{font-size:13px;color:var(--slate2)}
+.vbar{height:52px;display:flex;align-items:flex-end;gap:4px;justify-content:flex-end}
+.vbar i{width:11px;border-radius:6px;background:var(--frost);height:12px}
+.vbar i.f{height:44px;background:var(--slate2)}
+.opt.on .vbar i.f{background:var(--glacier)}
+.vbar em{font-style:normal;font-size:20px;font-weight:800;margin-right:6px;align-self:center}
+.cant{font-size:14px;color:var(--slate2);margin-top:14px;padding:0 4px}
+.cant b{color:var(--slate)}
+.dp .cta{margin-top:auto;padding-bottom:42px}
+
+/* competitie */
+.cp h1{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.cp .m{font-size:13.5px;color:var(--slate2);margin-top:3px}
+.cp .m b{color:var(--slate)}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;height:250px;margin-top:10px}
+.pod .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.pod .nm{font-size:14px;font-weight:800;margin-bottom:6px}
+.pod .col{width:100%;border-radius:22px 22px 14px 14px;background:var(--mist);display:flex;flex-direction:column;align-items:center;padding-top:12px;min-height:58px}
+.pod .lead .col{background:var(--glacier)}
+.pod .col b{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.pod .col small{font-size:11.5px;font-weight:700;color:var(--slate2)}
+.pod .lead .col small{color:var(--slate)}
+.pod .rk{font-size:11.5px;font-weight:800;color:var(--slate2);margin-top:6px}
+.prize{margin-top:18px;padding:14px 16px}
+.prize .pr{display:flex;gap:10px;margin-top:8px}
+.prize .pr div{flex:1;border-radius:16px;background:var(--ground);padding:10px 12px}
+.prize .pr small{font-size:11.5px;font-weight:800;color:var(--slate2);display:block}
+.prize .pr b{font-size:14px;font-weight:800}
+.lot{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--slate2);line-height:1.35}
+.lot b{color:var(--slate)}
+.lot .tk{width:40px;height:40px;border-radius:14px;background:var(--glacier-ice);color:var(--glacier-deep);display:grid;place-items:center;flex:none;font-weight:800;font-size:17px}
+.pot{margin-top:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.pot b{font-size:15px;font-weight:800}
+.pot small{font-size:12.5px;color:var(--slate2);display:block}
+.pp{display:flex;gap:4px}
+.pp i{width:28px;height:10px;border-radius:5px;background:var(--frost)}
+.pp i.f{background:var(--slate)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="chl" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="chr" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5a3 3 0 0 0 3.5 4"/><path d="M16 6h3.5a3 3 0 0 1-3.5 4"/><path d="M12 13v4"/><path d="M8 21h8"/><path d="M9.5 17h5v4"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.5 6c3 3.2 3 8.8 0 12"/><path d="M18.5 6c-3 3.2-3 8.8 0 12"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></symbol>
+  <symbol id="ticket" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/></symbol>
+  <symbol id="sig" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></symbol>
+  <symbol id="wifi" viewBox="0 0 16 12"><path d="M8 11.5L5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M2.9 6.3a7.3 7.3 0 0 1 10.2 0l-1.4 1.4a5.3 5.3 0 0 0-7.4 0z"/><path d="M.3 3.6a11 11 0 0 1 15.4 0l-1.4 1.4a9 9 0 0 0-12.6 0z"/></symbol>
+  <symbol id="bat" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4a2 2 0 0 0 0-4z" opacity=".4"/></symbol>
+</svg>
+
+<header class="hd">
+  <div class="num">05</div>
+  <div>
+    <h1>Noorderlicht <small>stil / luid 2 van 5 · Manrope 400–800</small></h1>
+    <p>Nordic mist: een koele, zachte app die nooit verheft, waar alleen de leider een gletsjerblauwe tint krijgt.
+    <br><b>Signature:</b> standen en punten als zachte gestapelde balken, een stil podium dat in de livescore als vier ijsblokken volloopt (15, 30, 40, game).</p>
+  </div>
+  <div class="chips">
+    <div class="chip"><i style="background:#E8EEF2;box-shadow:inset 0 -1px 0 #D6E2EB"></i><span>#E8EEF2</span></div>
+    <div class="chip"><i style="background:#2C3E50"></i><span>#2C3E50</span></div>
+    <div class="chip"><i style="background:#6FA8DC"></i><span>#6FA8DC</span></div>
+    <div class="chip"><i style="background:#2A5F92"></i><span>#2A5F92</span></div>
+  </div>
+</header>
+
+<main class="row">
+
+<!-- 1 Onboarding -->
+<figure>
+<div class="phone ob">
+  <div class="sb"><span>9:41</span><span class="ic"><svg width="18" height="12"><use href="#sig"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="12"><use href="#bat"/></svg></span></div>
+  <div class="body">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><div class="wm"><span class="p"></span>Pamigo</div><span class="lbl">Padel met je amigo's</span></div>
+    <div class="hero">
+      <svg viewBox="0 0 382 250" width="382" height="214" preserveAspectRatio="xMidYMax slice" fill="none">
+        <!-- soft aurora ribbons -->
+        <path d="M-10 70 C 80 20, 170 110, 260 50 S 380 40, 400 60" stroke="#C6DCEF" stroke-width="26" stroke-linecap="round"/>
+        <path d="M-10 100 C 90 60, 180 140, 280 90 S 380 80, 400 96" stroke="#DCE8F2" stroke-width="16" stroke-linecap="round"/>
+        <!-- court in perspective -->
+        <path d="M86 236 L136 128 L246 128 L296 236 Z" fill="#F6F9FB" stroke="#2C3E50" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M112 182 L270 182" stroke="#2C3E50" stroke-width="3"/>
+        <path d="M191 128 V236" stroke="#2C3E50" stroke-width="1.5" opacity=".5"/>
+        <path d="M125 152 H257" stroke="#2C3E50" stroke-width="1.5" opacity=".5"/>
+        <path d="M100 210 H282" stroke="#2C3E50" stroke-width="1.5" opacity=".5"/>
+        <rect x="112" y="166" width="158" height="16" fill="#2C3E50" opacity=".12"/>
+        <circle cx="226" cy="150" r="8" fill="#6FA8DC"/>
+      </svg>
+    </div>
+    <h1>Samen op de baan. Samen voor de winst.</h1>
+    <div class="prom">
+      <div><span class="ico"><svg class="i"><use href="#users"/></svg></span><p><b>Speel met je amigo's</b><span>Hou je sets bij en ontdek met wie je het sterkste team vormt.</span></p></div>
+      <div><span class="ico"><svg class="i"><use href="#trophy"/></svg></span><p><b>Jullie competitie, jullie prijs</b><span>Start een competitie, nodig vrienden uit en speel voor een prijs die je samen kiest.</span></p></div>
+      <div><span class="ico"><svg class="i"><use href="#chart"/></svg></span><p><b>Zie je voortgang</b><span>Speeltijd, afstand en calorieën, en deel je avond.</span></p></div>
+    </div>
+    <div class="cta"><button class="btn pri">Account maken</button><button class="btn sec">Inloggen</button></div>
+  </div>
+  <div class="hi"></div>
+</div>
+<figcaption>Onboarding</figcaption>
+</figure>
+
+<!-- 2 Home -->
+<figure>
+<div class="phone">
+  <div class="sb"><span>9:41</span><span class="ic"><svg width="18" height="12"><use href="#sig"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="12"><use href="#bat"/></svg></span></div>
+  <div class="body">
+    <div class="top"><div class="wm"><span class="p"></span>Pamigo</div><div class="av">BD<span class="bd">1</span></div></div>
+    <button class="btn pri" style="margin-top:8px"><svg class="i" style="width:20px;height:20px"><use href="#play"/></svg>Match starten</button>
+    <div class="card plan">
+      <div class="d"><small>za</small><b>17</b><small>okt</small></div>
+      <div class="t"><b>Za 17 okt, 20:00</b><span>Padel Steensel, baan 2 · uit de poll</span></div>
+    </div>
+    <div class="card list">
+      <div class="li"><svg class="i"><use href="#layers"/></svg><div>Sessie starten<div class="s">meerdere matches op één avond</div></div><svg class="i chev"><use href="#chr"/></svg></div>
+      <div class="li"><svg class="i"><use href="#bell"/></svg>1 melding<svg class="i chev"><use href="#chr"/></svg></div>
+    </div>
+    <div class="card comp">
+      <div class="hdr"><span class="h2">Steensel najaar</span><span class="lbl">nog 30 dagen</span></div>
+      <div class="bar lead"><span class="n">1</span><div class="tr"><i class="fl" style="width:86%"></i><div class="tx">Martin<em>6/7 sets</em></div></div></div>
+      <div class="bar"><span class="n">2</span><div class="tr"><i class="fl" style="width:57%"></i><div class="tx">Bas<em>4/7 sets</em></div></div></div>
+      <div class="bar"><span class="n">3</span><div class="tr"><i class="fl" style="width:14%"></i><div class="tx">Jordy<em>1/7 sets</em></div></div></div>
+    </div>
+    <div class="ms">
+      <div class="h2" style="font-size:16px">Laatste matches</div>
+      <div class="mrow"><div><b>Dinsdagavond Steensel</b><small>14 okt</small></div><div class="sc">2–1<small>gewonnen</small></div></div>
+      <div class="mrow"><div><b>Padel met Martin, Jordy, Kees</b><small>12 okt</small></div><div class="sc">1–1<small>gelijk</small></div></div>
+      <div class="mrow"><div><b>Padel met Martin, Jordy, Kees</b><small>6 okt</small></div><div class="sc">1–1<small>gelijk</small></div></div>
+    </div>
+  </div>
+  <nav class="tab"><a class="on"><svg class="i"><use href="#home"/></svg>Home</a><a><svg class="i"><use href="#trophy"/></svg>Competitie</a><a><svg class="i"><use href="#users"/></svg>Amigo's</a></nav>
+  <div class="hi"></div>
+</div>
+<figcaption>Home</figcaption>
+</figure>
+
+<!-- 3 Live -->
+<figure>
+<div class="phone lv">
+  <div class="sb"><span>9:41</span><span class="ic"><svg width="18" height="12"><use href="#sig"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="12"><use href="#bat"/></svg></span></div>
+  <div class="lbar">
+    <span class="rbtn"><svg class="i"><use href="#undo"/></svg></span>
+    <span class="mid"><i class="dot"></i>Live <span>· 34 min</span></span>
+    <span class="done">Klaar</span>
+  </div>
+  <div class="halves">
+    <div class="half a">
+      <div class="who">Bas &amp; Martin <span class="games">2 games</span></div>
+      <div class="pts">30</div>
+      <div class="stack"><i class="f"></i><i class="f"></i><i></i><i></i></div>
+      <div class="stack-lbl">Tik om een punt te geven</div>
+    </div>
+    <div class="half b">
+      <div class="who">Jordy &amp; Kees <span class="games">1 game</span></div>
+      <div style="margin-top:10px"><span class="serve"><svg class="i"><use href="#ball"/></svg>serveert</span></div>
+      <div class="pts">15</div>
+      <div class="stack" style="top:64px"><i class="f"></i><i></i><i></i><i></i></div>
+      <div class="stack-lbl">Tik om een punt te geven</div>
+    </div>
+  </div>
+  <div class="lfoot"><span class="pill">Set 1 · 6–0</span><span class="pill">Golden point aan</span></div>
+  <div class="hi"></div>
+</div>
+<figcaption>Live bijhouden</figcaption>
+</figure>
+
+<!-- 4 Datumprikker -->
+<figure>
+<div class="phone dp">
+  <div class="sb"><span>9:41</span><span class="ic"><svg width="18" height="12"><use href="#sig"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="12"><use href="#bat"/></svg></span></div>
+  <div class="nav" style="position:relative"><svg class="i"><use href="#chl"/></svg>Terug<b>Steensel najaar</b></div>
+  <div class="body">
+    <h1>Wanneer kun je?</h1>
+    <p class="sub">Vink elk moment aan dat je kunt.</p>
+    <div class="card meta">
+      <div><svg class="i"><use href="#pin"/></svg>Padel Steensel, baan 2</div>
+      <div><svg class="i"><use href="#note"/></svg>Wie neemt ballen mee?</div>
+    </div>
+    <div class="opts">
+      <div class="opt on"><span class="cb"><svg class="i"><use href="#check"/></svg></span><div><b>Za 17 okt, 20:00</b><span>Jij, Kees, Martin Jansen</span></div><div class="vbar"><em>3</em><i class="f"></i><i class="f"></i><i class="f"></i></div></div>
+      <div class="opt"><span class="cb"></span><div><b>Di 20 okt, 19:30</b><span>Nog niemand</span></div><div class="vbar"><em>0</em><i></i><i></i><i></i></div></div>
+      <div class="opt"><span class="cb"></span><div><b>Do 22 okt, 20:00</b><span>Martin Jansen</span></div><div class="vbar"><em>1</em><i class="f"></i><i></i><i></i></div></div>
+    </div>
+    <p class="cant">Kan niet: <b>Jordy Peters</b></p>
+    <div class="cta"><button class="btn pri" style="width:100%">Opslaan</button></div>
+  </div>
+  <div class="hi"></div>
+</div>
+<figcaption>Datumprikker</figcaption>
+</figure>
+
+<!-- 5 Competitie -->
+<figure>
+<div class="phone cp">
+  <div class="sb"><span>9:41</span><span class="ic"><svg width="18" height="12"><use href="#sig"/></svg><svg width="16" height="12"><use href="#wifi"/></svg><svg width="27" height="12"><use href="#bat"/></svg></span></div>
+  <div class="body">
+    <h1>Steensel najaar</h1>
+    <p class="m">5 sep – 14 nov · Hoofd: <b>jij</b> · 3 amigo's · <b>nog 30 dagen</b></p>
+    <div class="h2" style="font-size:16px;margin-top:22px">Ranglijst</div>
+    <div class="pod">
+      <div class="c"><span class="nm">Bas de Vaan</span><div class="col" style="height:57%"><b>57%</b><small>4 van 7 sets</small></div><span class="rk">2</span></div>
+      <div class="c lead"><span class="nm">Martin Jansen</span><div class="col" style="height:86%"><b>86%</b><small>6 van 7 sets</small></div><span class="rk">1</span></div>
+      <div class="c"><span class="nm">Jordy Peters</span><div class="col" style="height:30%"><b>14%</b><small>1 van 7 sets</small></div><span class="rk">3</span></div>
+    </div>
+    <div class="card prize">
+      <span class="h2" style="font-size:16px">Hier speel je voor</span>
+      <div class="pr"><div><small>1</small><b>Broodje bij Two B</b></div><div><small>2</small><b>Biertje</b></div></div>
+      <div class="lot"><span class="tk">3</span><p><b>Loting: Padelballen, Grip</b><br>Elke match is een lot. Jij hebt er nu 3.</p></div>
+    </div>
+    <div class="card pot"><div><b>Prijzenpot € 9,00 p.p.</b><small>1 van 3 betaald</small></div><div class="pp"><i class="f"></i><i></i><i></i></div></div>
+  </div>
+  <nav class="tab"><a><svg class="i"><use href="#home"/></svg>Home</a><a class="on"><svg class="i"><use href="#trophy"/></svg>Competitie</a><a><svg class="i"><use href="#users"/></svg>Amigo's</a></nav>
+  <div class="hi"></div>
+</div>
+<figcaption>Competitie</figcaption>
+</figure>
+
+</main>
+</body>
+</html>

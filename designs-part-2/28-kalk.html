@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><title>28 Kalk — Pamigo ronde 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{min-width:2100px}
+.tn{font-variant-numeric:tabular-nums}
+.band{padding:18px 27px 26px}
+.rl{max-width:2046px;margin:0 auto 12px;display:flex;align-items:baseline;gap:14px}
+.phones{display:flex;gap:24px;justify-content:center;max-width:2046px;margin:0 auto}
+figure{display:flex;flex-direction:column;align-items:center;gap:10px}
+.phone{width:390px;height:844px;border-radius:48px;overflow:hidden;position:relative;display:flex;flex-direction:column;isolation:isolate}
+.sb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 34px;font:600 15px/1 -apple-system,"SF Pro Text","Inter",sans-serif;position:relative;z-index:6;letter-spacing:0}
+.sbi{display:flex;gap:6px;align-items:center}
+.hi{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;z-index:9}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo{display:block}
+
+body{font-family:"Inter Tight",sans-serif;background:#EEF2F5}
+.L{--band:#EEF2F5;--bg:#DCE4EB;--ink:#142233;--mut:#4C5C6E;--ln:#FFFFFF;--dot:#3DCB82;--pri:#142233;--onpri:#FFFFFF;background:var(--band)}
+.D{--band:#08111C;--bg:#13243A;--ink:#EEF2F7;--mut:#9DAEC2;--ln:rgba(238,242,247,.34);--dot:#5DD891;--pri:#EEF2F7;--onpri:#13243A;background:var(--band)}
+.rl{font:400 14.5px "Inter Tight";color:var(--mut)}
+.rl b{font:600 22px "Inter Tight";color:var(--ink);letter-spacing:-.02em;margin-right:4px}
+figcaption{font:400 14px "Inter Tight";color:var(--mut)}
+.phone{background:var(--bg);color:var(--ink);box-shadow:0 18px 40px -24px rgba(20,34,51,.45)}
+.D .phone{box-shadow:0 0 0 1px rgba(238,242,247,.07)}
+.sb{color:var(--ink)} .hi{background:var(--ink)}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 26px;position:relative}
+.mut{color:var(--mut)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--dot);flex:none}
+/* court line divider with a T */
+.cl{height:3px;background:var(--ln);position:relative;margin:0 -26px}
+.cl.t::after{content:"";position:absolute;left:50%;top:0;width:3px;height:22px;margin-left:-1.5px;background:var(--ln)}
+.cl.in{margin:0}
+.wm{font:600 30px/1 "Inter Tight";letter-spacing:-.045em;align-self:flex-start;display:inline-block}
+.wm .ii{position:relative}
+.hrow .wm{align-self:center}
+.wm i{position:absolute;left:50%;top:.06em;width:.22em;height:.22em;margin-left:-.11em;border-radius:50%;background:var(--dot)}
+.btn{height:54px;border-radius:27px;display:flex;align-items:center;justify-content:center;font:500 16.5px "Inter Tight";flex:none}
+.btn.pri{background:var(--pri);color:var(--onpri)}
+.btn.sec{border:3px solid var(--ln);border-radius:4px;color:var(--ink)}
+.tab{position:absolute;left:0;right:0;bottom:0;height:84px;border-top:3px solid var(--ln);display:flex;justify-content:space-around;padding-top:10px;background:var(--bg);z-index:4}
+.tab a{display:flex;flex-direction:column;align-items:center;gap:4px;font:400 11.5px "Inter Tight";color:var(--mut);width:90px}
+.tab a.on{color:var(--ink);font-weight:600}
+.tab .i{width:22px;height:22px;stroke-width:1.5}
+/* s1 */
+.s1 .wm{margin-top:30px;font-size:34px}
+.tag{font:300 16px "Inter Tight";color:var(--mut);margin-top:6px}
+.s1 h1{font:600 38px/1.02 "Inter Tight";letter-spacing:-.045em;margin-top:34px}
+.halfcourt{margin:26px -26px 0;height:120px;position:relative}
+.prom{margin-top:16px;display:grid;gap:14px}
+.prom b{font:600 15.5px "Inter Tight";display:block}
+.prom span{font:400 13.5px/1.35 "Inter Tight";color:var(--mut)}
+.s1 .acts{margin:auto 0 40px;display:grid;gap:10px}
+/* s2 */
+.hrow{height:64px;display:flex;align-items:center;justify-content:space-between}
+.av{width:40px;height:40px;border-radius:50%;border:3px solid var(--ln);display:flex;align-items:center;justify-content:center;font:600 13px "Inter Tight";position:relative}
+.av b{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:9px;background:var(--ink);color:var(--bg);font:600 11px/18px "Inter Tight";text-align:center}
+.s2 .btn{margin-top:6px}
+.plan{padding:20px 0 18px}
+.plan .d{font:600 26px/1.05 "Inter Tight";letter-spacing:-.035em}
+.plan .p{font:400 14px "Inter Tight";color:var(--mut);margin-top:3px}
+.lr{display:flex;justify-content:space-between;align-items:center;height:50px;font:400 15px "Inter Tight"}
+.lr small{display:block;font-size:12.5px;color:var(--mut)}
+.lr .i{width:18px;height:18px;color:var(--mut)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 6px}
+.sh h3{font:600 17px "Inter Tight";letter-spacing:-.02em}
+.sh small{font-size:13px;color:var(--mut)}
+.rk{display:grid;grid-template-columns:22px 1fr auto;height:30px;align-items:center;font-size:15px}
+.rk .n{color:var(--mut)}
+.rk .nm{display:flex;align-items:center;gap:9px}
+.rk .v{font-variant-numeric:tabular-nums}
+.mt{display:grid;grid-template-columns:1fr auto;height:42px;align-items:center}
+.mt b{font:400 14.5px/1.2 "Inter Tight";display:block}
+.mt small{font-size:12px;color:var(--mut)}
+.mt .s{text-align:right;font:600 17px/1 "Inter Tight"}
+.mt .s small{display:block;font-weight:400;font-size:11.5px;margin-top:2px}
+/* s3 */
+.s3 .scr{padding:0}
+.ltop{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex:none}
+.ltop .c{display:flex;gap:8px;align-items:center;font:600 15px "Inter Tight"}
+.ltop .c i{width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.ltop .c span{font-weight:400;color:var(--mut)}
+.ltop .k{font:600 15px "Inter Tight"}
+.half{flex:1;position:relative;padding:22px 26px 0;display:flex;flex-direction:column}
+.half .nm{display:flex;justify-content:space-between;align-items:baseline;font:600 19px "Inter Tight";letter-spacing:-.02em}
+.half .nm small{font:400 14px "Inter Tight";color:var(--mut)}
+.half .big{font:300 214px/.9 "Inter Tight";letter-spacing:-.07em;font-variant-numeric:tabular-nums;margin-top:auto;margin-bottom:auto}
+.net{flex:none;height:3px;background:var(--ln);position:relative}
+.net::before{content:"";position:absolute;left:0;right:0;top:-5px;height:13px;background:repeating-linear-gradient(90deg,var(--ln) 0 2px,transparent 2px 9px);opacity:.55}
+.half .svc{position:absolute;left:0;right:0;height:3px;background:var(--ln)}
+.half .ctr{position:absolute;left:50%;width:3px;margin-left:-1.5px;background:var(--ln)}
+.half .big,.half .nm{position:relative;z-index:1}
+.serve{position:absolute;right:26px;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:8px;font:500 13px "Inter Tight";z-index:2}
+.serve .dot{width:56px;height:56px}
+.lfoot{flex:none;height:72px;border-top:3px solid var(--ln);display:flex;justify-content:space-between;padding:16px 26px 0;font:400 13.5px "Inter Tight";color:var(--mut)}
+.lfoot b{color:var(--ink);font-weight:600}
+/* s4 */
+.nav{height:50px;display:flex;align-items:center;gap:4px;margin-left:-10px;font:500 16px "Inter Tight";flex:none}
+.nav .i{width:24px;height:24px;stroke-width:1.6}
+h1.t{font:600 36px/1.05 "Inter Tight";letter-spacing:-.045em;margin-top:18px}
+.sub{font:300 15.5px "Inter Tight";color:var(--mut);margin-top:6px}
+.info{margin:20px 0 20px;display:grid;gap:8px;font-size:14.5px}
+.info span{display:flex;gap:10px;align-items:center}
+.info .i{width:18px;height:18px;stroke-width:1.5;color:var(--mut)}
+.opt{display:grid;grid-template-columns:30px 1fr auto;gap:14px;align-items:center;height:80px}
+.opt b{font:600 18px "Inter Tight";letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.opt small{font-size:13px;color:var(--mut)}
+.opt .cnt{font:300 30px "Inter Tight";font-variant-numeric:tabular-nums}
+.cb{width:28px;height:28px;border:3px solid var(--ln);border-radius:3px;display:flex;align-items:center;justify-content:center}
+.cb.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cb .i{width:18px;height:18px;stroke-width:2.4}
+.cant{margin-top:16px;font-size:13.5px;color:var(--mut)}
+.cant b{color:var(--ink);font-weight:500}
+.s4 .btn{margin:auto 0 40px}
+/* s5 */
+.meta{font:400 13.5px "Inter Tight";color:var(--mut);margin-top:8px}
+.meta b{color:var(--ink);font-weight:600}
+.pz{display:grid;grid-template-columns:22px 1fr;font-size:15px;height:28px;align-items:center}
+.pz .n{color:var(--mut)}
+.lot{font-size:13.5px;color:var(--mut);line-height:1.4;margin-top:6px}
+.lot b{color:var(--ink);font-weight:600}
+.rr{display:grid;grid-template-columns:22px 1fr auto;align-items:center;height:60px}
+.rr .n{color:var(--mut)}
+.rr b{font:500 15.5px "Inter Tight";display:flex;align-items:center;gap:9px}
+.rr small{font-size:12px;color:var(--mut)}
+.rr .p{font:300 28px "Inter Tight";font-variant-numeric:tabular-nums}
+.pot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.pot h3{font:600 17px "Inter Tight"}
+.pot .e{font:600 24px "Inter Tight";letter-spacing:-.03em}
+.pot .e small{font:400 13px "Inter Tight";color:var(--mut)}
+.pbar{height:3px;background:var(--ln);margin-top:10px;position:relative}
+.pbar i{position:absolute;left:0;top:-1px;height:5px;width:33.3%;background:var(--ink)}
+.bt{font-size:13px;color:var(--mut);margin-top:8px}
+/* header */
+.dh{background:#DCE4EB;color:#142233;padding:24px 40px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:8px 44px;align-items:end;border-bottom:3px solid #fff;position:relative}
+.dh h1{font:600 42px/1 "Inter Tight";letter-spacing:-.045em}
+.dh h1 span{font-weight:300;color:#4C5C6E;margin-right:12px}
+.dh h1 i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3DCB82;margin-left:6px}
+.dh .th{font:300 18.5px/1.35 "Inter Tight";max-width:720px}
+.dh .sc{font:400 14px "Inter Tight";color:#4C5C6E}
+.dh .sc b{font:600 28px "Inter Tight";color:#142233}
+.dh .m{grid-column:1/-1;display:flex;gap:22px;flex-wrap:wrap;font:400 13.5px "Inter Tight";color:#4C5C6E;align-items:center;padding-top:12px;border-top:3px solid #fff;margin:6px -40px 0;padding-left:40px;padding-right:40px}
+.dh .m em{font-style:normal;color:#142233;font-weight:600}
+.chip{display:inline-flex;gap:7px;align-items:center}
+.chip i{width:16px;height:16px;border-radius:8px;box-shadow:0 0 0 1px rgba(20,34,51,.25)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<mask id="pHoles" maskUnits="userSpaceOnUse" x="-20" y="100" width="260" height="320">
+<rect x="-20" y="100" width="260" height="320" fill="#fff"/><g fill="#000">
+<circle cx="24.6" cy="175.9" r="8"/><circle cx="62.1" cy="163.3" r="8"/><circle cx="49.6" cy="188.4" r="8"/><circle cx="37.1" cy="213.4" r="8"/><circle cx="24.6" cy="238.5" r="8"/><circle cx="99.7" cy="150.8" r="8"/><circle cx="87.2" cy="175.9" r="8"/><circle cx="74.7" cy="200.9" r="8"/><circle cx="62.1" cy="226.0" r="8"/><circle cx="49.6" cy="251.0" r="8"/><circle cx="124.7" cy="163.3" r="8"/><circle cx="112.2" cy="188.4" r="8"/><circle cx="99.7" cy="213.4" r="8"/><circle cx="87.2" cy="238.5" r="8"/><circle cx="74.7" cy="263.5" r="8"/><circle cx="149.8" cy="175.9" r="8"/><circle cx="137.3" cy="200.9" r="8"/><circle cx="124.7" cy="226.0" r="8"/><circle cx="112.2" cy="251.0" r="8"/><circle cx="99.7" cy="276.0" r="8"/><circle cx="162.3" cy="213.4" r="8"/><circle cx="149.8" cy="238.5" r="8"/><circle cx="137.3" cy="263.5" r="8"/>
+<path d="M30 266 L30 294 L58 280 Z" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+<rect x="-10" y="352" width="76" height="7"/><rect x="-10" y="373" width="76" height="7"/></g></mask>
+<symbol id="pamigo" viewBox="28 122 1204 394">
+<g transform="translate(34 0)"><g mask="url(#pHoles)">
+<path d="M0 185 C0 150 30 130 85 130 C150 130 190 165 190 212 C190 262 140 290 92 302 C72 307 56 312 56 325 L0 325 Z" style="fill:var(--lg-p)"/>
+<rect x="0" y="150" width="56" height="250" rx="28" style="fill:var(--lg-p)"/>
+<rect x="0" y="318" width="56" height="16" style="fill:var(--lg-grip)"/></g></g>
+<g fill="none" stroke-width="56" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--lg-ink)">
+<circle cx="320" cy="310" r="62"/><path d="M382 248 V372"/>
+<path d="M474 248 V372 M474 300 A50 50 0 0 1 574 300 V372 M574 300 A50 50 0 0 1 674 300 V372"/>
+<path d="M766 248 V372"/><circle cx="920" cy="310" r="62"/><path d="M982 248 V420 A62 62 0 0 1 920 482 H880"/>
+<circle cx="1136" cy="310" r="62"/></g>
+<circle cx="766" cy="160" r="32" style="fill:var(--lg-dot)"/></symbol></defs></svg>
+<header class="dh">
+<h1><span>28</span>Kalk<i></i></h1>
+<p class="th">Zondagochtend op een lege baan: geen kaarten, geen kaders. De witte baanlijnen zijn de enige vorm, en één groene bal reist mee naar wat telt.</p>
+<p class="sc">quiet/bold <b>2</b> / 5</p>
+<div class="m"><em>Licht</em><span class="chip"><i style="background:#DCE4EB"></i>#DCE4EB baan</span><span class="chip"><i style="background:#fff"></i>#FFFFFF lijn</span><span class="chip"><i style="background:#142233"></i>#142233</span><span class="chip"><i style="background:#3DCB82"></i>#3DCB82 bal</span>
+<em style="margin-left:14px">Donker</em><span class="chip"><i style="background:#13243A"></i>#13243A baan</span><span class="chip"><i style="background:#EEF2F7"></i>#EEF2F7</span><span class="chip"><i style="background:#9DAEC2"></i>#9DAEC2</span><span class="chip"><i style="background:#5DD891"></i>#5DD891 bal</span>
+<span style="margin-left:auto">Inter Tight 300–600 · <em>Signatuur:</em> scheidingslijnen zijn baanlijnen (met de T van de servicelijn), de bal reist mee</span></div></header>
+<section class="band L"><div class="rl"><b>Licht</b> lichte baan blauwgrijs #DCE4EB</div><div class="phones"><figure><div class="phone s1 "><div class="sb"><span>9:41</span><span class="sbi"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx=".8" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx=".8" fill="currentColor"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7c1-.9 2.2-1.4 3.6-1.4zm0 3.3c.5 0 1 .2 1.3.5L8 10.7 6.7 9.4c.3-.3.8-.5 1.3-.5z" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><path d="M24 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div><div class="scr"><span class="wm">pam<span class="ii">ı<i></i></span>go</span><p class="tag">Padel met je amigo's</p>
+<h1>Samen op de baan. Samen voor de winst.</h1>
+<div class="halfcourt"><svg viewBox="0 0 390 120" width="390" height="120" aria-hidden="true"><g style="stroke:var(--ln)" stroke-width="3" fill="none"><path d="M0 4H390M0 84H390M195 4V84"/></g><circle cx="262" cy="44" r="7" style="fill:var(--dot)"/></svg></div>
+<div class="prom"><div><b>Speel met je amigo's</b><span>Hou je sets bij en ontdek met wie je het sterkste team vormt.</span></div>
+<div><b>Jullie competitie, jullie prijs</b><span>Start een competitie, nodig vrienden uit en speel voor een prijs die je samen kiest.</span></div>
+<div><b>Zie je voortgang</b><span>Speeltijd, afstand en calorieën, en deel je avond.</span></div></div>
+<div class="acts"><a class="btn pri">Account maken</a><a class="btn sec">Inloggen</a></div></div><div class="hi"></div></div><figcaption>Onboarding</figcaption></figure><figure><div class="phone s2 "><div class="sb"><span>9:41</span><span class="sbi"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx=".8" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx=".8" fill="currentColor"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7c1-.9 2.2-1.4 3.6-1.4zm0 3.3c.5 0 1 .2 1.3.5L8 10.7 6.7 9.4c.3-.3.8-.5 1.3-.5z" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><path d="M24 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div><div class="scr"><div class="hrow"><span class="wm">pam<span class="ii">ı<i></i></span>go</span><span class="av">BD<b>1</b></span></div>
+<a class="btn pri">Match starten</a>
+<div class="plan"><div class="d">Za 17 okt, 20:00</div><div class="p">Padel Steensel, baan 2 · uit de prikker</div></div>
+<div class="cl t"></div>
+<div class="lr" style="margin-top:12px"><span>Sessie starten<small>Meerdere matches op één avond</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></div>
+<div class="lr"><span>1 melding</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></div>
+<div class="cl"></div>
+<div class="sh"><h3>Steensel najaar</h3><small>nog 30 dagen</small></div>
+<div class="rk"><span class="n">1</span><span class="nm">Martin<i class="dot"></i></span><span class="v">6/7 sets</span></div>
+<div class="rk"><span class="n">2</span><span class="nm">Bas</span><span class="v">4/7 sets</span></div>
+<div class="rk"><span class="n">3</span><span class="nm">Jordy</span><span class="v">1/7 sets</span></div>
+<div class="sh" style="margin-top:14px"><h3>Laatste matches</h3></div>
+<div class="mt"><span><b>Dinsdagavond Steensel</b><small>14 okt</small></span><span class="s">2–1<small>gewonnen</small></span></div>
+<div class="mt"><span><b>Padel met Martin, Jordy, Kees</b><small>12 okt</small></span><span class="s">1–1<small>gelijk</small></span></div>
+<div class="mt"><span><b>Padel met Martin, Jordy, Kees</b><small>6 okt</small></span><span class="s">1–1<small>gelijk</small></span></div>
+<nav class="tab"><a class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Home</a><a class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6M10 17h4"/></svg>Competitie</a><a class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.6.6 2.6 2.1 3 4.4"/></svg>Amigo's</a></nav></div><div class="hi"></div></div><figcaption>Home</figcaption></figure><figure><div class="phone s3 "><div class="sb"><span>9:41</span><span class="sbi"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx=".8" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx=".8" fill="currentColor"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7c1-.9 2.2-1.4 3.6-1.4zm0 3.3c.5 0 1 .2 1.3.5L8 10.7 6.7 9.4c.3-.3.8-.5 1.3-.5z" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><path d="M24 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div><div class="scr"><div class="ltop"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-2"/></svg><span class="c"><i></i>Live <span>34 min</span></span><span class="k">Klaar</span></div>
+<div class="cl" style="margin:0"></div>
+<div class="half"><div class="nm">Bas &amp; Martin<small>2 games</small></div><div class="big">30</div></div>
+<div class="net"></div>
+<div class="half"><div class="ctr" style="top:0;height:84px"></div><div class="svc" style="top:84px"></div><div class="nm" style="margin-top:84px">Jordy &amp; Kees<small>1 game</small></div><div class="big">15</div><span class="serve"><i class="dot"></i>Serveert</span></div>
+<div class="lfoot"><span>Vorige set <b>6–0</b></span><span>Golden point <b>aan</b></span></div></div><div class="hi"></div></div><figcaption>Live bijhouden</figcaption></figure><figure><div class="phone s4 "><div class="sb"><span>9:41</span><span class="sbi"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx=".8" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx=".8" fill="currentColor"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7c1-.9 2.2-1.4 3.6-1.4zm0 3.3c.5 0 1 .2 1.3.5L8 10.7 6.7 9.4c.3-.3.8-.5 1.3-.5z" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><path d="M24 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div><div class="scr"><div class="nav"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>Steensel najaar</div>
+<h1 class="t">Wanneer kun je?</h1><p class="sub">Vink elk moment aan dat je kunt.</p>
+<div class="info"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>Padel Steensel, baan 2</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l4 4v12H6z"/><path d="M14.5 4v4.5H19M9 13h6M9 16.5h4"/></svg>Wie neemt ballen mee?</span></div>
+<div class="cl t"></div>
+<div class="opt" style="margin-top:6px"><span class="cb on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4 4 9-9"/></svg></span><span><b>Za 17 okt, 20:00<i class="dot"></i></b><small>Jij, Kees, Martin Jansen</small></span><span class="cnt">3</span></div>
+<div class="cl in"></div>
+<div class="opt"><span class="cb"></span><span><b>Di 20 okt, 19:30</b><small>Nog niemand</small></span><span class="cnt">0</span></div>
+<div class="cl in"></div>
+<div class="opt"><span class="cb"></span><span><b>Do 22 okt, 20:00</b><small>Martin Jansen</small></span><span class="cnt">1</span></div>
+<div class="cl in"></div>
+<p class="cant">Kan niet: <b>Jordy Peters</b></p>
+<a class="btn pri">Opslaan</a></div><div class="hi"></div></div><figcaption>Datumprikker</figcaption></figure><figure><div class="phone s5 "><div class="sb"><span>9:41</span><span class="sbi"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx=".8" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx=".8" fill="currentColor"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7c1-.9 2.2-1.4 3.6-1.4zm0 3.3c.5 0 1 .2 1.3.5L8 10.7 6.7 9.4c.3-.3.8-.5 1.3-.5z" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><path d="M24 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div><div class="scr"><h1 class="t" style="margin-top:26px">Steensel najaar</h1>
+<p class="meta">5 sep – 14 nov · Hoofd: <b>jij</b> · 3 amigo's · nog 30 dagen</p>
+<div class="sh" style="margin-top:22px"><h3>Hier speel je voor</h3></div>
+<div class="pz"><span class="n">1</span>Broodje bij Two B</div><div class="pz"><span class="n">2</span>Biertje</div>
+<p class="lot"><b>Loting:</b> Padelballen, Grip. Elke match is een lot. Jij hebt er nu 3.</p>
+<div class="cl t" style="margin-top:18px"></div>
+<div class="sh" style="margin-top:24px"><h3>Ranglijst</h3></div>
+<div class="rr"><span class="n">1</span><span><b>Martin Jansen<i class="dot"></i></b><small>7 sets, 6 gewonnen</small></span><span class="p">86%</span></div>
+<div class="cl in"></div>
+<div class="rr"><span class="n">2</span><span><b>Bas de Vaan</b><small>7 sets, 4 gewonnen</small></span><span class="p">57%</span></div>
+<div class="cl in"></div>
+<div class="rr"><span class="n">3</span><span><b>Jordy Peters</b><small>7 sets, 1 gewonnen</small></span><span class="p">14%</span></div>
+<div class="pot"><h3>Prijzenpot</h3><span class="e">€ 9,00 <small>p.p.</small></span></div>
+<div class="pbar"><i></i></div><p class="bt">1 van 3 betaald</p>
+<nav class="tab"><a class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Home</a><a class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6M10 17h4"/></svg>Competitie</a><a class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.6.6 2.6 2.1 3 4.4"/></svg>Amigo's</a></nav></div><div class="hi"></div></div><figcaption>Competitie</figcaption></figure></div></section>
+<section class="band D"><div class="rl"><b>Donker</b> donkere baan navy #13243A</div><div class="phones"><figure><div class="phone s1 "><div class="sb"><span>9:41</span><span class="sbi"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx=".8" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx=".8" fill="currentColor"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7c1-.9 2.2-1.4 3.6-1.4zm0 3.3c.5 0 1 .2 1.3.5L8 10.7 6.7 9.4c.3-.3.8-.5 1.3-.5z" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><path d="M24 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div><div class="scr"><span class="wm">pam<span class="ii">ı<i></i></span>go</span><p class="tag">Padel met je amigo's</p>
+<h1>Samen op de baan. Samen voor de winst.</h1>
+<div class="halfcourt"><svg viewBox="0 0 390 120" width="390" height="120" aria-hidden="true"><g style="stroke:var(--ln)" stroke-width="3" fill="none"><path d="M0 4H390M0 84H390M195 4V84"/></g><circle cx="262" cy="44" r="7" style="fill:var(--dot)"/></svg></div>
+<div class="prom"><div><b>Speel met je amigo's</b><span>Hou je sets bij en ontdek met wie je het sterkste team vormt.</span></div>
+<div><b>Jullie competitie, jullie prijs</b><span>Start een competitie, nodig vrienden uit en speel voor een prijs die je samen kiest.</span></div>
+<div><b>Zie je voortgang</b><span>Speeltijd, afstand en calorieën, en deel je avond.</span></div></div>
+<div class="acts"><a class="btn pri">Account maken</a><a class="btn sec">Inloggen</a></div></div><div class="hi"></div></div><figcaption>Onboarding</figcaption></figure><figure><div class="phone s2 "><div class="sb"><span>9:41</span><span class="sbi"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx=".8" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx=".8" fill="currentColor"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7c1-.9 2.2-1.4 3.6-1.4zm0 3.3c.5 0 1 .2 1.3.5L8 10.7 6.7 9.4c.3-.3.8-.5 1.3-.5z" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><path d="M24 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div><div class="scr"><div class="hrow"><span class="wm">pam<span class="ii">ı<i></i></span>go</span><span class="av">BD<b>1</b></span></div>
+<a class="btn pri">Match starten</a>
+<div class="plan"><div class="d">Za 17 okt, 20:00</div><div class="p">Padel Steensel, baan 2 · uit de prikker</div></div>
+<div class="cl t"></div>
+<div class="lr" style="margin-top:12px"><span>Sessie starten<small>Meerdere matches op één avond</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></div>
+<div class="lr"><span>1 melding</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></div>
+<div class="cl"></div>
+<div class="sh"><h3>Steensel najaar</h3><small>nog 30 dagen</small></div>
+<div class="rk"><span class="n">1</span><span class="nm">Martin<i class="dot"></i></span><span class="v">6/7 sets</span></div>
+<div class="rk"><span class="n">2</span><span class="nm">Bas</span><span class="v">4/7 sets</span></div>
+<div class="rk"><span class="n">3</span><span class="nm">Jordy</span><span class="v">1/7 sets</span></div>
+<div class="sh" style="margin-top:14px"><h3>Laatste matches</h3></div>
+<div class="mt"><span><b>Dinsdagavond Steensel</b><small>14 okt</small></span><span class="s">2–1<small>gewonnen</small></span></div>
+<div class="mt"><span><b>Padel met Martin, Jordy, Kees</b><small>12 okt</small></span><span class="s">1–1<small>gelijk</small></span></div>
+<div class="mt"><span><b>Padel met Martin, Jordy, Kees</b><small>6 okt</small></span><span class="s">1–1<small>gelijk</small></span></div>
+<nav class="tab"><a class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Home</a><a class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6M10 17h4"/></svg>Competitie</a><a class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.6.6 2.6 2.1 3 4.4"/></svg>Amigo's</a></nav></div><div class="hi"></div></div><figcaption>Home</figcaption></figure><figure><div class="phone s3 "><div class="sb"><span>9:41</span><span class="sbi"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx=".8" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx=".8" fill="currentColor"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7c1-.9 2.2-1.4 3.6-1.4zm0 3.3c.5 0 1 .2 1.3.5L8 10.7 6.7 9.4c.3-.3.8-.5 1.3-.5z" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><path d="M24 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div><div class="scr"><div class="ltop"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 0 10h-2"/></svg><span class="c"><i></i>Live <span>34 min</span></span><span class="k">Klaar</span></div>
+<div class="cl" style="margin:0"></div>
+<div class="half"><div class="nm">Bas &amp; Martin<small>2 games</small></div><div class="big">30</div></div>
+<div class="net"></div>
+<div class="half"><div class="ctr" style="top:0;height:84px"></div><div class="svc" style="top:84px"></div><div class="nm" style="margin-top:84px">Jordy &amp; Kees<small>1 game</small></div><div class="big">15</div><span class="serve"><i class="dot"></i>Serveert</span></div>
+<div class="lfoot"><span>Vorige set <b>6–0</b></span><span>Golden point <b>aan</b></span></div></div><div class="hi"></div></div><figcaption>Live bijhouden</figcaption></figure><figure><div class="phone s4 "><div class="sb"><span>9:41</span><span class="sbi"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx=".8" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx=".8" fill="currentColor"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7c1-.9 2.2-1.4 3.6-1.4zm0 3.3c.5 0 1 .2 1.3.5L8 10.7 6.7 9.4c.3-.3.8-.5 1.3-.5z" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><path d="M24 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div><div class="scr"><div class="nav"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>Steensel najaar</div>
+<h1 class="t">Wanneer kun je?</h1><p class="sub">Vink elk moment aan dat je kunt.</p>
+<div class="info"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>Padel Steensel, baan 2</span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l4 4v12H6z"/><path d="M14.5 4v4.5H19M9 13h6M9 16.5h4"/></svg>Wie neemt ballen mee?</span></div>
+<div class="cl t"></div>
+<div class="opt" style="margin-top:6px"><span class="cb on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4 4 9-9"/></svg></span><span><b>Za 17 okt, 20:00<i class="dot"></i></b><small>Jij, Kees, Martin Jansen</small></span><span class="cnt">3</span></div>
+<div class="cl in"></div>
+<div class="opt"><span class="cb"></span><span><b>Di 20 okt, 19:30</b><small>Nog niemand</small></span><span class="cnt">0</span></div>
+<div class="cl in"></div>
+<div class="opt"><span class="cb"></span><span><b>Do 22 okt, 20:00</b><small>Martin Jansen</small></span><span class="cnt">1</span></div>
+<div class="cl in"></div>
+<p class="cant">Kan niet: <b>Jordy Peters</b></p>
+<a class="btn pri">Opslaan</a></div><div class="hi"></div></div><figcaption>Datumprikker</figcaption></figure><figure><div class="phone s5 "><div class="sb"><span>9:41</span><span class="sbi"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx=".8" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx=".8" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx=".8" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx=".8" fill="currentColor"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.8 1.9L4.4 7c1-.9 2.2-1.4 3.6-1.4zm0 3.3c.5 0 1 .2 1.3.5L8 10.7 6.7 9.4c.3-.3.8-.5 1.3-.5z" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><path d="M24 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg></span></div><div class="scr"><h1 class="t" style="margin-top:26px">Steensel najaar</h1>
+<p class="meta">5 sep – 14 nov · Hoofd: <b>jij</b> · 3 amigo's · nog 30 dagen</p>
+<div class="sh" style="margin-top:22px"><h3>Hier speel je voor</h3></div>
+<div class="pz"><span class="n">1</span>Broodje bij Two B</div><div class="pz"><span class="n">2</span>Biertje</div>
+<p class="lot"><b>Loting:</b> Padelballen, Grip. Elke match is een lot. Jij hebt er nu 3.</p>
+<div class="cl t" style="margin-top:18px"></div>
+<div class="sh" style="margin-top:24px"><h3>Ranglijst</h3></div>
+<div class="rr"><span class="n">1</span><span><b>Martin Jansen<i class="dot"></i></b><small>7 sets, 6 gewonnen</small></span><span class="p">86%</span></div>
+<div class="cl in"></div>
+<div class="rr"><span class="n">2</span><span><b>Bas de Vaan</b><small>7 sets, 4 gewonnen</small></span><span class="p">57%</span></div>
+<div class="cl in"></div>
+<div class="rr"><span class="n">3</span><span><b>Jordy Peters</b><small>7 sets, 1 gewonnen</small></span><span class="p">14%</span></div>
+<div class="pot"><h3>Prijzenpot</h3><span class="e">€ 9,00 <small>p.p.</small></span></div>
+<div class="pbar"><i></i></div><p class="bt">1 van 3 betaald</p>
+<nav class="tab"><a class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>Home</a><a class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6M10 17h4"/></svg>Competitie</a><a class=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.6.6 2.6 2.1 3 4.4"/></svg>Amigo's</a></nav></div><div class="hi"></div></div><figcaption>Competitie</figcaption></figure></div></section>
+</body></html>

@@ -1,0 +1,537 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Pamigo funnels · every journey through the app</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg">
+<style>
+@font-face { font-family:Inter; font-weight:100 900; font-display:swap; src:url('fonts/Inter-latin.woff2') format('woff2') }
+@font-face { font-family:'Space Grotesk'; font-weight:300 700; font-display:swap; src:url('fonts/SpaceGrotesk-latin.woff2') format('woff2') }
+:root { --silver:#E4E6E8; --navy:#0B2A4F; --green:#5DD891; --greenT:#126B3C; --carbon:#151515; --white:#EEF1F4;
+  --slate:#4A5869; --rule:#B9C0C8; --rule2:#9AA4B0; --shot:260px }
+* { box-sizing:border-box; margin:0; padding:0 }
+html { scroll-behavior:smooth; scroll-padding-top:64px }
+body { font:400 16px/1.5 Inter, sans-serif; color:var(--navy); background-color:var(--silver); -webkit-font-smoothing:antialiased;
+  background-image:repeating-linear-gradient(45deg,rgba(11,42,79,.02) 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 2px,transparent 2px 6px) }
+::selection { background:var(--green); color:var(--navy) }
+a { color:inherit }
+:focus-visible { outline:2px solid var(--navy); outline-offset:3px }
+h1, h2, h3, .eyebrow, .bar a, .node b, .tag { font-family:'Space Grotesk', sans-serif; text-transform:uppercase }
+.wrap { max-width:1240px; margin:0 auto; padding:0 24px }
+
+.bar { position:sticky; top:0; z-index:5; background:var(--navy); color:var(--white) }
+.bar .wrap { display:flex; gap:22px; align-items:center; height:48px; overflow-x:auto; scrollbar-width:none; white-space:nowrap }
+.bar img { height:22px; flex:none }
+.bar a { font-size:12px; font-weight:600; letter-spacing:.12em; text-decoration:none; opacity:.78 }
+.bar a:hover { opacity:1 }
+
+header { padding-block:72px 40px }
+.eyebrow { font-size:12px; font-weight:600; letter-spacing:.16em; color:var(--slate) }
+h1 { font-size:clamp(44px, 9vw, 104px); line-height:.92; font-weight:700; letter-spacing:-.01em; margin:0 0 22px }
+header p { max-width:62ch; font-size:18px; color:var(--slate) }
+.facts { display:flex; flex-wrap:wrap; margin-top:34px; border-top:1px solid var(--rule2); border-bottom:1px solid var(--rule2) }
+.facts div { padding:14px 28px 12px 0; margin-right:28px; border-right:1px solid var(--rule) }
+.facts div:last-child { border:0 }
+.facts b { display:block; font:700 34px/1 'Space Grotesk', sans-serif }
+.facts span { font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--slate) }
+
+/* the map: one column per stage, read left to right */
+.map { padding-block:26px 70px }
+.map h2, .stage-head h2, .all-cm h2 { font-size:15px; letter-spacing:.14em; font-weight:700; padding-bottom:10px; border-bottom:1px solid var(--rule2) }
+.cols { display:grid; grid-template-columns:repeat(7, minmax(150px, 1fr)); gap:0 26px; margin-top:22px; overflow-x:auto; padding-bottom:8px }
+.col { position:relative; min-width:150px }
+.col > span { display:block; min-height:34px; font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--slate) }
+.col:not(:last-child)::after { content:''; position:absolute; right:-19px; top:52px; width:10px; height:10px;
+  border-top:2px solid var(--navy); border-right:2px solid var(--navy); transform:rotate(45deg) }
+.node { display:block; text-decoration:none; padding:11px 0 10px; border-top:1px solid var(--rule) }
+.node:first-of-type { border-top:2px solid var(--navy) }
+.node i { font:600 11px/1 'Space Grotesk', sans-serif; font-style:normal; letter-spacing:.1em; color:var(--slate) }
+.node b { display:block; font-size:15px; line-height:1.15; font-weight:700; margin:4px 0 3px }
+.node small { font-size:12px; color:var(--slate) }
+.node:hover b { text-decoration:underline; text-underline-offset:3px }
+.legend { margin-top:22px; font-size:14px; color:var(--slate); display:flex; flex-wrap:wrap; gap:8px 26px }
+.legend span::before { content:''; display:inline-block; width:26px; margin-right:8px; vertical-align:middle; border-top:2px solid var(--navy) }
+.legend span.b::before { border-top-style:dashed; border-color:var(--rule2) }
+
+.stage-head { padding-block:54px 0 }
+.stage-head p { margin-top:10px; color:var(--slate) }
+.funnel { padding-block:44px 26px }
+.funnel h3 { font-size:clamp(30px, 5vw, 52px); line-height:1; font-weight:700; margin:8px 0 18px }
+.meta { display:grid; grid-template-columns:repeat(2, minmax(0, 46ch)); gap:8px 40px; margin-bottom:26px }
+.meta dt { font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--slate) }
+.meta dd { font-size:16px }
+
+/* the flow: steps side by side, joined by a line with an arrowhead */
+.flow { display:flex; align-items:flex-start; gap:44px; overflow-x:auto; padding:6px 24px 26px; scroll-snap-type:x proximity;
+  margin:0 -24px; scrollbar-color:var(--rule2) transparent }
+.step { flex:none; width:var(--shot); scroll-snap-align:start; scroll-margin-left:24px; position:relative; list-style:none }
+.step:not(:last-child)::before { content:''; position:absolute; left:100%; top:15px; width:44px; border-top:2px solid var(--navy) }
+.step:not(:last-child)::after { content:''; position:absolute; left:calc(100% + 34px); top:11px; width:8px; height:8px;
+  border-top:2px solid var(--navy); border-right:2px solid var(--navy); transform:rotate(45deg) }
+.step.branch + .step::before, .step.branch::before { border-top-style:dashed }
+.num { display:flex; align-items:center; gap:10px; height:32px }
+.num b { flex:none; width:32px; height:32px; border-radius:50%; background:var(--navy); color:var(--white);
+  font:700 14px/32px 'Space Grotesk', sans-serif; text-align:center }
+.branch .num b { background:transparent; color:var(--navy); border:2px dashed var(--rule2); line-height:28px }
+.tag { font-size:11px; font-weight:600; letter-spacing:.14em; color:var(--slate) }
+.step h4 { font:700 19px/1.15 'Space Grotesk', sans-serif; margin:12px 0 10px; min-height:44px }
+.step dl { font-size:14px; line-height:1.45; min-height:190px }
+.step dt { font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--slate); margin-top:8px }
+.shot { display:block; margin-top:14px; border:1px solid var(--rule2); border-radius:22px; overflow:hidden; background:var(--silver);
+  box-shadow:0 1px 0 #fff inset, 0 14px 30px -18px rgba(11,42,79,.45) }
+.shot img { display:block; width:100%; height:auto }
+.next { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding-top:18px; border-top:1px solid var(--rule) }
+.next a { font:600 13px/1 'Space Grotesk', sans-serif; letter-spacing:.1em; text-transform:uppercase; text-decoration:none;
+  padding:11px 14px; border:1px solid var(--navy); border-radius:6px }
+.next a:hover { background:var(--navy); color:var(--white) }
+/* comments: one box under every step and every journey, kept in this browser */
+.cm { margin-top:14px; font-size:14px }
+.cm ul, #cm-all { list-style:none }
+.cm li, #cm-all li { padding:10px 0; border-top:1px solid var(--rule) }
+.cm li p, #cm-all li p { white-space:pre-wrap; overflow-wrap:anywhere }
+.cm li { border-left:3px solid var(--green); padding-left:10px; border-top:0; margin-bottom:8px }
+.cm-del { font:600 11px/1 'Space Grotesk', sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--slate);
+  background:none; border:0; padding:8px 0 2px; cursor:pointer; text-decoration:underline; text-underline-offset:3px }
+.cm-del:hover { color:var(--navy) }
+.cm summary { cursor:pointer; padding:10px 0; border-top:1px solid var(--rule); color:var(--slate);
+  font:600 12px/1 'Space Grotesk', sans-serif; letter-spacing:.12em; text-transform:uppercase }
+.cm summary:hover, .cm details[open] summary { color:var(--navy) }
+.cm textarea { display:block; width:100%; min-height:88px; resize:vertical; font:400 16px/1.4 Inter, sans-serif; color:var(--navy);
+  padding:10px; border:1px solid var(--rule2); border-radius:6px; background:var(--white) }
+.cm-add, #cm-copy { font:600 13px/1 'Space Grotesk', sans-serif; letter-spacing:.1em; text-transform:uppercase; cursor:pointer;
+  padding:12px 16px; margin-top:8px; border:1px solid var(--navy); border-radius:6px; background:var(--navy); color:var(--white) }
+#cm-copy:disabled { opacity:.4; cursor:default }
+.funnel > [data-c] { max-width:60ch; margin:-10px 0 26px }
+.all-cm { padding-block:54px 60px }
+.all-cm > p { margin:10px 0 18px; color:var(--slate); max-width:70ch }
+#cm-all { max-width:80ch; margin-bottom:14px }
+#cm-all a { display:block; font:600 12px/1.3 'Space Grotesk', sans-serif; letter-spacing:.1em; text-transform:uppercase; margin-bottom:4px }
+footer { margin-top:60px; padding-block:34px 60px; border-top:1px solid var(--rule2); font-size:14px; color:var(--slate) }
+footer p { max-width:70ch; margin-bottom:8px }
+
+@media (max-width:720px) {
+  header { padding-block:44px 28px }
+  .meta { grid-template-columns:1fr }
+  .cols { grid-template-columns:1fr; gap:26px 0 }
+  .col::after { display:none }
+  .col > span { min-height:0; margin-bottom:8px }
+  :root { --shot:min(76vw, 300px) }
+  .flow { gap:36px }
+  .step:not(:last-child)::before { width:36px }
+  .step:not(:last-child)::after { left:calc(100% + 26px) }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+</style>
+<nav class="bar" aria-label="Stages"><div class="wrap"><img src="assets/logo-white.svg" alt="Pamigo">
+<a href="#stage-new">New player</a>
+<a href="#stage-first">First match</a>
+<a href="#stage-amigos">Getting amigos in</a>
+<a href="#stage-comp">Competition</a>
+<a href="#stage-weekly">Every week</a>
+<a href="#stage-pro">Experienced player</a>
+<a href="#stage-org">Organiser</a>
+<a href="#comments" id="cm-nav">Comments</a></div></nav>
+<header class="wrap"><h1>Funnels</h1>
+<p>Every journey a player can take through Pamigo, from the first open to running a club competition. Each step shows the screen as the player sees it, what they do there and what the app does back.</p>
+<div class="facts"><div><b>7</b><span>Stages</span></div><div><b>18</b><span>Journeys</span></div><div><b>106</b><span>Steps</span></div></div></header>
+<section class="map wrap" aria-labelledby="map-h"><h2 id="map-h">The map</h2><div class="cols">
+<div class="col"><span>New player</span>
+<a class="node" href="#sign-up"><i>01</i><b>Create an account</b><small>7 steps</small></a>
+<a class="node" href="#tour"><i>02</i><b>The tour</b><small>9 steps</small></a>
+<a class="node" href="#empty-home"><i>03</i><b>The first look around</b><small>3 steps</small></a>
+</div>
+<div class="col"><span>First match</span>
+<a class="node" href="#first-match"><i>04</i><b>Log the first match</b><small>7 steps</small></a>
+<a class="node" href="#live"><i>05</i><b>Keep score live</b><small>5 steps</small></a>
+</div>
+<div class="col"><span>Getting amigos in</span>
+<a class="node" href="#guest-claim"><i>06</i><b>A guest becomes an amigo</b><small>5 steps</small></a>
+<a class="node" href="#join-competition"><i>07</i><b>Join a competition</b><small>6 steps</small></a>
+<a class="node" href="#invite-amigos"><i>08</i><b>Invite amigos to your competition</b><small>3 steps</small></a>
+</div>
+<div class="col"><span>Competition</span>
+<a class="node" href="#create-competition"><i>09</i><b>Start a competition</b><small>5 steps</small></a>
+<a class="node" href="#competition-life"><i>10</i><b>Follow a competition to the prize</b><small>6 steps</small></a>
+</div>
+<div class="col"><span>Every week</span>
+<a class="node" href="#confirm"><i>11</i><b>Confirm or dispute a result</b><small>7 steps</small></a>
+<a class="node" href="#session"><i>12</i><b>A session: one evening, many matches</b><small>8 steps</small></a>
+<a class="node" href="#suggest"><i>13</i><b>Suggest a correction</b><small>5 steps</small></a>
+<a class="node" href="#poll"><i>14</i><b>Pick a date</b><small>12 steps</small></a>
+</div>
+<div class="col"><span>Experienced player</span>
+<a class="node" href="#share"><i>15</i><b>Share a match</b><small>4 steps</small></a>
+<a class="node" href="#stats"><i>16</i><b>Read your own game</b><small>5 steps</small></a>
+<a class="node" href="#settings"><i>17</i><b>Make the app your own</b><small>5 steps</small></a>
+</div>
+<div class="col"><span>Organiser</span>
+<a class="node" href="#partner"><i>18</i><b>Run competitions for a club or a company</b><small>4 steps</small></a>
+</div>
+</div><div class="legend"><span>Main path</span><span class="b">Side path or error</span></div></section>
+<div class="stage-head wrap" id="stage-new"><h2>New player</h2><p>From the first open to a Home screen that is still empty.</p></div>
+<section class="funnel wrap" id="sign-up" aria-labelledby="h-sign-up">
+<div class="eyebrow">Journey 01 · New player</div><h3 id="h-sign-up">Create an account</h3>
+<dl class="meta"><div><dt>Who</dt><dd>Someone who just installed Pamigo or opened pamigo.nl/app.</dd></div><div><dt>Ends with</dt><dd>An account with a name, ready for the tour.</dd></div></dl>
+<div data-c="sign-up" data-j="01 Create an account" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="sign-up--screen_welcome" data-c="sign-up/screen_welcome" data-j="01 Create an account" data-l="Step 1 · Welcome"><div class="num"><b>1</b></div><h4>Welcome</h4><dl><dt>The player</dt><dd>Reads the three promises and taps ACCOUNT AANMAKEN. A returning player taps INLOGGEN.</dd><dt>The app</dt><dd>Shows what Pamigo is for: play with your amigos, your own competition and prize, see your progress.</dd></dl><a class="shot" href="shots/screen_welcome.webp" target="_blank" rel="noopener"><img src="shots/screen_welcome.webp" width="390" height="744" loading="lazy" alt="Screen: Welcome"></a></li>
+<li class="step" id="sign-up--funnel_signup_filled" data-c="sign-up/funnel_signup_filled" data-j="01 Create an account" data-l="Step 2 · E-mail and password"><div class="num"><b>2</b></div><h4>E-mail and password</h4><dl><dt>The player</dt><dd>Types an e-mail address and a password, or taps Doorgaan met Google. On an iPhone, Apple is offered too.</dd><dt>The app</dt><dd>Creates the account and goes straight on to the name.</dd></dl><a class="shot" href="shots/funnel_signup_filled.webp" target="_blank" rel="noopener"><img src="shots/funnel_signup_filled.webp" width="390" height="551" loading="lazy" alt="Screen: E-mail and password"></a></li>
+<li class="step branch" id="sign-up--screen_welcome_signup_empty" data-c="sign-up/screen_welcome_signup_empty" data-j="01 Create an account" data-l="Side path · Nothing filled in"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Nothing filled in</h4><dl><dt>The player</dt><dd>Taps ACCOUNT AANMAKEN with empty fields.</dd><dt>The app</dt><dd>Says &quot;Vul je e-mailadres in.&quot; under the buttons, in Dutch, before anything is sent.</dd></dl><a class="shot" href="shots/screen_welcome_signup_empty.webp" target="_blank" rel="noopener"><img src="shots/screen_welcome_signup_empty.webp" width="390" height="584" loading="lazy" alt="Screen: Nothing filled in"></a></li>
+<li class="step" id="sign-up--funnel_onboarding_name" data-c="sign-up/funnel_onboarding_name" data-j="01 Create an account" data-l="Step 3 · Step 1 of 2: your name"><div class="num"><b>3</b></div><h4>Step 1 of 2: your name</h4><dl><dt>The player</dt><dd>Types a first and last name and taps DOORGAAN.</dd><dt>The app</dt><dd>This is the name the amigos see in matches and in the ranking.</dd></dl><a class="shot" href="shots/funnel_onboarding_name.webp" target="_blank" rel="noopener"><img src="shots/funnel_onboarding_name.webp" width="390" height="382" loading="lazy" alt="Screen: Step 1 of 2: your name"></a></li>
+<li class="step branch" id="sign-up--screen_onboarding_name_missing" data-c="sign-up/screen_onboarding_name_missing" data-j="01 Create an account" data-l="Side path · Name missing"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Name missing</h4><dl><dt>The player</dt><dd>Taps DOORGAAN without a name.</dd><dt>The app</dt><dd>Asks for both first and last name and stays on the step.</dd></dl><a class="shot" href="shots/screen_onboarding_name_missing.webp" target="_blank" rel="noopener"><img src="shots/screen_onboarding_name_missing.webp" width="390" height="410" loading="lazy" alt="Screen: Name missing"></a></li>
+<li class="step" id="sign-up--funnel_onboarding_photo" data-c="sign-up/funnel_onboarding_photo" data-j="01 Create an account" data-l="Step 4 · Step 2 of 2: a photo"><div class="num"><b>4</b></div><h4>Step 2 of 2: a photo</h4><dl><dt>The player</dt><dd>Picks a photo, or skips it.</dd><dt>The app</dt><dd>Without a photo the player gets a round badge with their initials. Then the tour starts.</dd></dl><a class="shot" href="shots/funnel_onboarding_photo.webp" target="_blank" rel="noopener"><img src="shots/funnel_onboarding_photo.webp" width="390" height="427" loading="lazy" alt="Screen: Step 2 of 2: a photo"></a></li>
+<li class="step branch" id="sign-up--screen_welcome_apple" data-c="sign-up/screen_welcome_apple" data-j="01 Create an account" data-l="Side path · Coming back"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Coming back</h4><dl><dt>The player</dt><dd>Logs in with e-mail and password, Apple or Google. Forgot the password? There is a link for it.</dd><dt>The app</dt><dd>Opens Home where the player left off.</dd></dl><a class="shot" href="shots/screen_welcome_apple.webp" target="_blank" rel="noopener"><img src="shots/screen_welcome_apple.webp" width="390" height="655" loading="lazy" alt="Screen: Coming back"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#tour">02 The tour</a>
+</div>
+</section>
+<section class="funnel wrap" id="tour" aria-labelledby="h-tour">
+<div class="eyebrow">Journey 02 · New player</div><h3 id="h-tour">The tour</h3>
+<dl class="meta"><div><dt>Who</dt><dd>Every new player, right after the name and photo. It can be started again from the profile.</dd></div><div><dt>Ends with</dt><dd>The player knows the three tabs and where a match starts.</dd></div></dl>
+<div data-c="tour" data-j="02 The tour" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="tour--tour_match" data-c="tour/tour_match" data-j="02 The tour" data-l="Step 1 · 1 of 7: start a match"><div class="num"><b>1</b></div><h4>1 of 7: start a match</h4><dl><dt>The player</dt><dd>Reads and taps VOLGENDE, or OVERSLAAN to leave the tour.</dd><dt>The app</dt><dd>Lights up the one main button on Home. Whoever has no account yet only needs a name.</dd></dl><a class="shot" href="shots/tour_match.webp" target="_blank" rel="noopener"><img src="shots/tour_match.webp" width="390" height="844" loading="lazy" alt="Screen: 1 of 7: start a match"></a></li>
+<li class="step" id="tour--tour_home_comp" data-c="tour/tour_home_comp" data-j="02 The tour" data-l="Step 2 · 2 of 7: your competition"><div class="num"><b>2</b></div><h4>2 of 7: your competition</h4><dl><dt>The player</dt><dd>Taps VOLGENDE.</dd><dt>The app</dt><dd>Shows the top three and the player&#x27;s own place.</dd></dl><a class="shot" href="shots/tour_home_comp.webp" target="_blank" rel="noopener"><img src="shots/tour_home_comp.webp" width="390" height="844" loading="lazy" alt="Screen: 2 of 7: your competition"></a></li>
+<li class="step branch" id="tour--tour_no_comp_home" data-c="tour/tour_no_comp_home" data-j="02 The tour" data-l="Side path · 2 of 7, without a competition"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>2 of 7, without a competition</h4><dl><dt>The player</dt><dd>Taps VOLGENDE.</dd><dt>The app</dt><dd>A player who is in no competition sees &quot;Speel om een prijs&quot; instead: start one or join with a code.</dd></dl><a class="shot" href="shots/tour_no_comp_home.webp" target="_blank" rel="noopener"><img src="shots/tour_no_comp_home.webp" width="390" height="667" loading="lazy" alt="Screen: 2 of 7, without a competition"></a></li>
+<li class="step" id="tour--tour_home_matches" data-c="tour/tour_home_matches" data-j="02 The tour" data-l="Step 3 · 3 of 7: your latest matches"><div class="num"><b>3</b></div><h4>3 of 7: your latest matches</h4><dl><dt>The player</dt><dd>Taps VOLGENDE.</dd><dt>The app</dt><dd>Every match the player is in lands here. A tap opens the sets or the share card.</dd></dl><a class="shot" href="shots/tour_home_matches.webp" target="_blank" rel="noopener"><img src="shots/tour_home_matches.webp" width="390" height="844" loading="lazy" alt="Screen: 3 of 7: your latest matches"></a></li>
+<li class="step" id="tour--tour_comp" data-c="tour/tour_comp" data-j="02 The tour" data-l="Step 4 · 4 of 7: the competition tab"><div class="num"><b>4</b></div><h4>4 of 7: the competition tab</h4><dl><dt>The player</dt><dd>Taps VOLGENDE.</dd><dt>The app</dt><dd>Moves to the Competitie tab: period, prizes, the pot and the full ranking in one place.</dd></dl><a class="shot" href="shots/tour_comp.webp" target="_blank" rel="noopener"><img src="shots/tour_comp.webp" width="390" height="844" loading="lazy" alt="Screen: 4 of 7: the competition tab"></a></li>
+<li class="step branch" id="tour--tour_no_comp_join" data-c="tour/tour_no_comp_join" data-j="02 The tour" data-l="Side path · 4 of 7, without a competition"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>4 of 7, without a competition</h4><dl><dt>The player</dt><dd>Taps VOLGENDE.</dd><dt>The app</dt><dd>Shows the code field: got a code from an amigo, type it here. Starting one is right below.</dd></dl><a class="shot" href="shots/tour_no_comp_join.webp" target="_blank" rel="noopener"><img src="shots/tour_no_comp_join.webp" width="390" height="585" loading="lazy" alt="Screen: 4 of 7, without a competition"></a></li>
+<li class="step" id="tour--tour_poll" data-c="tour/tour_poll" data-j="02 The tour" data-l="Step 5 · 5 of 7: when do we play?"><div class="num"><b>5</b></div><h4>5 of 7: when do we play?</h4><dl><dt>The player</dt><dd>Taps VOLGENDE.</dd><dt>The app</dt><dd>Points at &quot;Prik een datum&quot;: pick a date together and share the link in the group chat.</dd></dl><a class="shot" href="shots/tour_poll.webp" target="_blank" rel="noopener"><img src="shots/tour_poll.webp" width="390" height="844" loading="lazy" alt="Screen: 5 of 7: when do we play?"></a></li>
+<li class="step" id="tour--tour_amigos" data-c="tour/tour_amigos" data-j="02 The tour" data-l="Step 6 · 6 of 7: invite amigos"><div class="num"><b>6</b></div><h4>6 of 7: invite amigos</h4><dl><dt>The player</dt><dd>Taps VOLGENDE.</dd><dt>The app</dt><dd>Moves to the Amigo&#x27;s tab: share the link or let someone scan the QR code.</dd></dl><a class="shot" href="shots/tour_amigos.webp" target="_blank" rel="noopener"><img src="shots/tour_amigos.webp" width="390" height="674" loading="lazy" alt="Screen: 6 of 7: invite amigos"></a></li>
+<li class="step" id="tour--tour_profile" data-c="tour/tour_profile" data-j="02 The tour" data-l="Step 7 · 7 of 7: your profile"><div class="num"><b>7</b></div><h4>7 of 7: your profile</h4><dl><dt>The player</dt><dd>Taps KLAAR.</dd><dt>The app</dt><dd>Notices, duels, statistics and this tour live behind the name at the top right.</dd></dl><a class="shot" href="shots/tour_profile.webp" target="_blank" rel="noopener"><img src="shots/tour_profile.webp" width="390" height="674" loading="lazy" alt="Screen: 7 of 7: your profile"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#empty-home">03 The first look around</a>
+</div>
+</section>
+<section class="funnel wrap" id="empty-home" aria-labelledby="h-empty-home">
+<div class="eyebrow">Journey 03 · New player</div><h3 id="h-empty-home">The first look around</h3>
+<dl class="meta"><div><dt>Who</dt><dd>A new player who is in no competition and has played no match.</dd></div><div><dt>Ends with</dt><dd>One of two things: a first match, or a competition.</dd></div></dl>
+<div data-c="empty-home" data-j="03 The first look around" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="empty-home--screen_shell_no_comp" data-c="empty-home/screen_shell_no_comp" data-j="03 The first look around" data-l="Step 1 · Home, still empty"><div class="num"><b>1</b></div><h4>Home, still empty</h4><dl><dt>The player</dt><dd>Chooses: MATCH STARTEN, a session for a whole evening, or COMPETITIE STARTEN OF MEEDOEN.</dd><dt>The app</dt><dd>Says there are no matches yet and what to tap once the four are on court.</dd></dl><a class="shot" href="shots/screen_shell_no_comp.webp" target="_blank" rel="noopener"><img src="shots/screen_shell_no_comp.webp" width="390" height="571" loading="lazy" alt="Screen: Home, still empty"></a></li>
+<li class="step" id="empty-home--screen_shell_no_comp_tab" data-c="empty-home/screen_shell_no_comp_tab" data-j="03 The first look around" data-l="Step 2 · Competitie tab"><div class="num"><b>2</b></div><h4>Competitie tab</h4><dl><dt>The player</dt><dd>Types a code, scans a QR code, or opens &quot;Nieuwe competitie&quot;.</dd><dt>The app</dt><dd>Without a competition this tab is the place to join or start one.</dd></dl><a class="shot" href="shots/screen_shell_no_comp_tab.webp" target="_blank" rel="noopener"><img src="shots/screen_shell_no_comp_tab.webp" width="390" height="553" loading="lazy" alt="Screen: Competitie tab"></a></li>
+<li class="step" id="empty-home--tour_walk_no_comp" data-c="empty-home/tour_walk_no_comp" data-j="03 The first look around" data-l="Step 3 · Amigo&#x27;s tab"><div class="num"><b>3</b></div><h4>Amigo&#x27;s tab</h4><dl><dt>The player</dt><dd>Taps COMPETITIE STARTEN or MATCH STARTEN.</dd><dt>The app</dt><dd>Explains the two ways amigos get in: a competition link, or a match with their name typed in.</dd></dl><a class="shot" href="shots/tour_walk_no_comp.webp" target="_blank" rel="noopener"><img src="shots/tour_walk_no_comp.webp" width="390" height="423" loading="lazy" alt="Screen: Amigo&#x27;s tab"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#first-match">04 Log the first match</a>
+<a href="#create-competition">09 Start a competition</a>
+<a href="#join-competition">07 Join a competition</a>
+</div>
+</section>
+<div class="stage-head wrap" id="stage-first"><h2>First match</h2><p>The first result goes in, with or without an account for the others.</p></div>
+<section class="funnel wrap" id="first-match" aria-labelledby="h-first-match">
+<div class="eyebrow">Journey 04 · First match</div><h3 id="h-first-match">Log the first match</h3>
+<dl class="meta"><div><dt>Who</dt><dd>A player on or next to the court, with three others who may not have Pamigo.</dd></div><div><dt>Ends with</dt><dd>A saved result, and the other three one tap away from joining.</dd></div></dl>
+<div data-c="first-match" data-j="04 Log the first match" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="first-match--screen_new_session" data-c="first-match/screen_new_session" data-j="04 Log the first match" data-l="Step 1 · Who is playing?"><div class="num"><b>1</b></div><h4>Who is playing?</h4><dl><dt>The player</dt><dd>Taps MATCH STARTEN on Home. The player is in seat one; amigos from earlier matches are one tap away.</dd><dt>The app</dt><dd>Four seats, two teams. The result only opens once the seats are filled.</dd></dl><a class="shot" href="shots/screen_new_session.webp" target="_blank" rel="noopener"><img src="shots/screen_new_session.webp" width="390" height="648" loading="lazy" alt="Screen: Who is playing?"></a></li>
+<li class="step" id="first-match--flow_new_match" data-c="first-match/flow_new_match" data-j="04 Log the first match" data-l="Step 2 · Names and sets"><div class="num"><b>2</b></div><h4>Names and sets</h4><dl><dt>The player</dt><dd>Types a name for anyone new (&quot;Kees (nieuw)&quot;) and taps the score of each set. One tap per set: 6-3.</dd><dt>The app</dt><dd>Swaps the teams per set if needed. New amigos get a link, mail or QR code after the match.</dd></dl><a class="shot" href="shots/flow_new_match.webp" target="_blank" rel="noopener"><img src="shots/flow_new_match.webp" width="390" height="1330" loading="lazy" alt="Screen: Names and sets"></a></li>
+<li class="step branch" id="first-match--screen_new_match_not_playing" data-c="first-match/screen_new_match_not_playing" data-j="04 Log the first match" data-l="Side path · Only keeping score"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Only keeping score</h4><dl><dt>The player</dt><dd>Turns on &quot;Ik speel niet mee&quot;.</dd><dt>The app</dt><dd>All four seats are free: the player logs a match for four others.</dd></dl><a class="shot" href="shots/screen_new_match_not_playing.webp" target="_blank" rel="noopener"><img src="shots/screen_new_match_not_playing.webp" width="390" height="728" loading="lazy" alt="Screen: Only keeping score"></a></li>
+<li class="step branch" id="first-match--screen_new_session_folds" data-c="first-match/screen_new_session_folds" data-j="04 Log the first match" data-l="Side path · Date, duration and condition"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Date, duration and condition</h4><dl><dt>The player</dt><dd>Opens the two folds if the defaults are wrong. Optional: a title, calories, metres and heart rate.</dd><dt>The app</dt><dd>Leaves condition empty and Pamigo estimates calories and metres from the duration, marked with ±.</dd></dl><a class="shot" href="shots/screen_new_session_folds.webp" target="_blank" rel="noopener"><img src="shots/screen_new_session_folds.webp" width="390" height="1000" loading="lazy" alt="Screen: Date, duration and condition"></a></li>
+<li class="step" id="first-match--screen_invite" data-c="first-match/screen_invite" data-j="04 Log the first match" data-l="Step 3 · Invite the new amigos"><div class="num"><b>3</b></div><h4>Invite the new amigos</h4><dl><dt>The player</dt><dd>Lets Kees scan the QR code, or shares the link. Then taps VERDER NAAR DELEN.</dd><dt>The app</dt><dd>One code per guest. With an account they confirm the result, see their stats and count in competitions.</dd></dl><a class="shot" href="shots/screen_invite.webp" target="_blank" rel="noopener"><img src="shots/screen_invite.webp" width="390" height="447" loading="lazy" alt="Screen: Invite the new amigos"></a></li>
+<li class="step" id="first-match--screen_share" data-c="first-match/screen_share" data-j="04 Log the first match" data-l="Step 4 · Share the match"><div class="num"><b>4</b></div><h4>Share the match</h4><dl><dt>The player</dt><dd>Picks a court photo, a highlight and what to show, then taps DELEN.</dd><dt>The app</dt><dd>Builds a story card. Calories and heart rate are private until the player shares them.</dd></dl><a class="shot" href="shots/screen_share.webp" target="_blank" rel="noopener"><img src="shots/screen_share.webp" width="390" height="1637" loading="lazy" alt="Screen: Share the match"></a></li>
+<li class="step" id="first-match--screen_sessions" data-c="first-match/screen_sessions" data-j="04 Log the first match" data-l="Step 5 · The match in the list"><div class="num"><b>5</b></div><h4>The match in the list</h4><dl><dt>The player</dt><dd>Opens &quot;Matches&quot; to see every match with its sets.</dd><dt>The app</dt><dd>Shows who still has to confirm and how long they have.</dd></dl><a class="shot" href="shots/screen_sessions.webp" target="_blank" rel="noopener"><img src="shots/screen_sessions.webp" width="390" height="995" loading="lazy" alt="Screen: The match in the list"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#guest-claim">06 A guest becomes an amigo</a>
+<a href="#confirm">11 Confirm or dispute a result</a>
+<a href="#live">05 Keep score live</a>
+</div>
+</section>
+<section class="funnel wrap" id="live" aria-labelledby="h-live">
+<div class="eyebrow">Journey 05 · First match</div><h3 id="h-live">Keep score live</h3>
+<dl class="meta"><div><dt>Who</dt><dd>A player who wants the score on the phone during the match, point by point.</dd></div><div><dt>Ends with</dt><dd>A match that writes itself: games and sets counted from taps.</dd></div></dl>
+<div data-c="live" data-j="05 Keep score live" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="live--flow_new_match" data-c="live/flow_new_match" data-j="05 Keep score live" data-l="Step 1 · Choose live"><div class="num"><b>1</b></div><h4>Choose live</h4><dl><dt>The player</dt><dd>Fills the four seats and taps LIVE BIJHOUDEN instead of typing sets.</dd><dt>The app</dt><dd>Live is the outline button; typing the result afterwards stays the main path.</dd></dl><a class="shot" href="shots/flow_new_match.webp" target="_blank" rel="noopener"><img src="shots/flow_new_match.webp" width="390" height="1330" loading="lazy" alt="Screen: Choose live"></a></li>
+<li class="step" id="live--screen_live_match_start" data-c="live/screen_live_match_start" data-j="05 Keep score live" data-l="Step 2 · Love all"><div class="num"><b>2</b></div><h4>Love all</h4><dl><dt>The player</dt><dd>Taps the half of the team that wins the point.</dd><dt>The app</dt><dd>Two halves, one per team. Golden point can be switched at the bottom.</dd></dl><a class="shot" href="shots/screen_live_match_start.webp" target="_blank" rel="noopener"><img src="shots/screen_live_match_start.webp" width="390" height="844" loading="lazy" alt="Screen: Love all"></a></li>
+<li class="step" id="live--screen_live_match" data-c="live/screen_live_match" data-j="05 Keep score live" data-l="Step 3 · During the match"><div class="num"><b>3</b></div><h4>During the match</h4><dl><dt>The player</dt><dd>Keeps tapping. The arrow at the top left takes back the last point.</dd><dt>The app</dt><dd>Counts points, games and sets. The green dot shows who serves; playing time runs along.</dd></dl><a class="shot" href="shots/screen_live_match.webp" target="_blank" rel="noopener"><img src="shots/screen_live_match.webp" width="390" height="844" loading="lazy" alt="Screen: During the match"></a></li>
+<li class="step" id="live--screen_home_live" data-c="live/screen_home_live" data-j="05 Keep score live" data-l="Step 4 · The others follow along"><div class="num"><b>4</b></div><h4>The others follow along</h4><dl><dt>The player</dt><dd>An amigo in the match opens Home.</dd><dt>The app</dt><dd>A live banner on Home shows the score while it is being played.</dd></dl><a class="shot" href="shots/screen_home_live.webp" target="_blank" rel="noopener"><img src="shots/screen_home_live.webp" width="390" height="844" loading="lazy" alt="Screen: The others follow along"></a></li>
+<li class="step" id="live--screen_sessions" data-c="live/screen_sessions" data-j="05 Keep score live" data-l="Step 5 · Done"><div class="num"><b>5</b></div><h4>Done</h4><dl><dt>The player</dt><dd>Taps KLAAR on the live screen.</dd><dt>The app</dt><dd>Saves the match with the sets as they stand and asks the others to confirm.</dd></dl><a class="shot" href="shots/screen_sessions.webp" target="_blank" rel="noopener"><img src="shots/screen_sessions.webp" width="390" height="995" loading="lazy" alt="Screen: Done"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#confirm">11 Confirm or dispute a result</a>
+<a href="#share">15 Share a match</a>
+</div>
+</section>
+<div class="stage-head wrap" id="stage-amigos"><h2>Getting amigos in</h2><p>How the other three end up in the app.</p></div>
+<section class="funnel wrap" id="guest-claim" aria-labelledby="h-guest-claim">
+<div class="eyebrow">Journey 06 · Getting amigos in</div><h3 id="h-guest-claim">A guest becomes an amigo</h3>
+<dl class="meta"><div><dt>Who</dt><dd>Someone whose name was typed into a match and who has no account yet.</dd></div><div><dt>Ends with</dt><dd>Their own account with the matches they already played in it.</dd></div></dl>
+<div data-c="guest-claim" data-j="06 A guest becomes an amigo" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="guest-claim--screen_invite" data-c="guest-claim/screen_invite" data-j="06 A guest becomes an amigo" data-l="Step 1 · The host shows the code"><div class="num"><b>1</b></div><h4>The host shows the code</h4><dl><dt>The player</dt><dd>The host opens the invite after saving and lets the guest scan it, or sends the link.</dd><dt>The app</dt><dd>Each guest seat has its own six-character code.</dd></dl><a class="shot" href="shots/screen_invite.webp" target="_blank" rel="noopener"><img src="shots/screen_invite.webp" width="390" height="447" loading="lazy" alt="Screen: The host shows the code"></a></li>
+<li class="step" id="guest-claim--funnel_signup_filled" data-c="guest-claim/funnel_signup_filled" data-j="06 A guest becomes an amigo" data-l="Step 2 · The guest signs up"><div class="num"><b>2</b></div><h4>The guest signs up</h4><dl><dt>The player</dt><dd>Opens the link and creates an account.</dd><dt>The app</dt><dd>Same sign-up as everyone else: e-mail, Google or Apple, then a name.</dd></dl><a class="shot" href="shots/funnel_signup_filled.webp" target="_blank" rel="noopener"><img src="shots/funnel_signup_filled.webp" width="390" height="551" loading="lazy" alt="Screen: The guest signs up"></a></li>
+<li class="step" id="guest-claim--screen_notices" data-c="guest-claim/screen_notices" data-j="06 A guest becomes an amigo" data-l="Step 3 · Link the invitation"><div class="num"><b>3</b></div><h4>Link the invitation</h4><dl><dt>The player</dt><dd>Opens Meldingen and taps &quot;Uitnodiging koppelen&quot;. A link or QR code skips this step.</dd><dt>The app</dt><dd>Asks: played along as a guest? Link that match to your account.</dd></dl><a class="shot" href="shots/screen_notices.webp" target="_blank" rel="noopener"><img src="shots/screen_notices.webp" width="390" height="525" loading="lazy" alt="Screen: Link the invitation"></a></li>
+<li class="step" id="guest-claim--funnel_claim_code" data-c="guest-claim/funnel_claim_code" data-j="06 A guest becomes an amigo" data-l="Step 4 · Type the code"><div class="num"><b>4</b></div><h4>Type the code</h4><dl><dt>The player</dt><dd>Types the six characters, or taps SCAN QR-CODE.</dd><dt>The app</dt><dd>Links the guest seat to the account.</dd></dl><a class="shot" href="shots/funnel_claim_code.webp" target="_blank" rel="noopener"><img src="shots/funnel_claim_code.webp" width="390" height="374" loading="lazy" alt="Screen: Type the code"></a></li>
+<li class="step" id="guest-claim--screen_shell_home" data-c="guest-claim/screen_shell_home" data-j="06 A guest becomes an amigo" data-l="Step 5 · The matches are theirs"><div class="num"><b>5</b></div><h4>The matches are theirs</h4><dl><dt>The player</dt><dd>Opens Home.</dd><dt>The app</dt><dd>The matches played as a guest now count: in the list, the statistics and the competition.</dd></dl><a class="shot" href="shots/screen_shell_home.webp" target="_blank" rel="noopener"><img src="shots/screen_shell_home.webp" width="390" height="830" loading="lazy" alt="Screen: The matches are theirs"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#confirm">11 Confirm or dispute a result</a>
+<a href="#join-competition">07 Join a competition</a>
+</div>
+</section>
+<section class="funnel wrap" id="join-competition" aria-labelledby="h-join-competition">
+<div class="eyebrow">Journey 07 · Getting amigos in</div><h3 id="h-join-competition">Join a competition</h3>
+<dl class="meta"><div><dt>Who</dt><dd>A player who got a link, a QR code or a six-character code from an amigo.</dd></div><div><dt>Ends with</dt><dd>In the competition and in the ranking.</dd></div></dl>
+<div data-c="join-competition" data-j="07 Join a competition" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="join-competition--screen_join_invite" data-c="join-competition/screen_join_invite" data-j="07 Join a competition" data-l="Step 1 · By link: &quot;Doe je mee?&quot;"><div class="num"><b>1</b></div><h4>By link: &quot;Doe je mee?&quot;</h4><dl><dt>The player</dt><dd>Opens the link from WhatsApp and taps MEEDOEN, or &quot;Nee, bedankt&quot;.</dd><dt>The app</dt><dd>Shows the competition before joining: name, period, how many amigos and the prize.</dd></dl><a class="shot" href="shots/screen_join_invite.webp" target="_blank" rel="noopener"><img src="shots/screen_join_invite.webp" width="390" height="354" loading="lazy" alt="Screen: By link: &quot;Doe je mee?&quot;"></a></li>
+<li class="step" id="join-competition--funnel_join_code" data-c="join-competition/funnel_join_code" data-j="07 Join a competition" data-l="Step 2 · By code"><div class="num"><b>2</b></div><h4>By code</h4><dl><dt>The player</dt><dd>Opens the Competitie tab, types the code and taps MEEDOEN. The camera scans a QR code.</dd><dt>The app</dt><dd>The button comes alive at six characters.</dd></dl><a class="shot" href="shots/funnel_join_code.webp" target="_blank" rel="noopener"><img src="shots/funnel_join_code.webp" width="390" height="479" loading="lazy" alt="Screen: By code"></a></li>
+<li class="step branch" id="join-competition--screen_competitions_join_error" data-c="join-competition/screen_competitions_join_error" data-j="07 Join a competition" data-l="Side path · Wrong code"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Wrong code</h4><dl><dt>The player</dt><dd>Types a code that does not exist.</dd><dt>The app</dt><dd>Says &quot;Meedoen lukte niet.&quot; right under the field.</dd></dl><a class="shot" href="shots/screen_competitions_join_error.webp" target="_blank" rel="noopener"><img src="shots/screen_competitions_join_error.webp" width="390" height="531" loading="lazy" alt="Screen: Wrong code"></a></li>
+<li class="step branch" id="join-competition--screen_join_invite_member" data-c="join-competition/screen_join_invite_member" data-j="07 Join a competition" data-l="Side path · Already in"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Already in</h4><dl><dt>The player</dt><dd>Opens a link for a competition they are in.</dd><dt>The app</dt><dd>Says &quot;Je doet al mee&quot; and offers OPEN COMPETITIE.</dd></dl><a class="shot" href="shots/screen_join_invite_member.webp" target="_blank" rel="noopener"><img src="shots/screen_join_invite_member.webp" width="390" height="316" loading="lazy" alt="Screen: Already in"></a></li>
+<li class="step branch" id="join-competition--screen_join_invite_unknown" data-c="join-competition/screen_join_invite_unknown" data-j="07 Join a competition" data-l="Side path · Link no longer valid"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Link no longer valid</h4><dl><dt>The player</dt><dd>Opens an old link.</dd><dt>The app</dt><dd>Explains the code belongs to no competition (any more) and to ask for a new link.</dd></dl><a class="shot" href="shots/screen_join_invite_unknown.webp" target="_blank" rel="noopener"><img src="shots/screen_join_invite_unknown.webp" width="390" height="266" loading="lazy" alt="Screen: Link no longer valid"></a></li>
+<li class="step" id="join-competition--screen_shell_comp" data-c="join-competition/screen_shell_comp" data-j="07 Join a competition" data-l="Step 3 · In the competition"><div class="num"><b>3</b></div><h4>In the competition</h4><dl><dt>The player</dt><dd>Lands on the Competitie tab.</dd><dt>The app</dt><dd>Period, prizes, the pot and the ranking. The player is in the list from the first match.</dd></dl><a class="shot" href="shots/screen_shell_comp.webp" target="_blank" rel="noopener"><img src="shots/screen_shell_comp.webp" width="390" height="1763" loading="lazy" alt="Screen: In the competition"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#competition-life">10 Follow a competition to the prize</a>
+<a href="#first-match">04 Log the first match</a>
+</div>
+</section>
+<section class="funnel wrap" id="invite-amigos" aria-labelledby="h-invite-amigos">
+<div class="eyebrow">Journey 08 · Getting amigos in</div><h3 id="h-invite-amigos">Invite amigos to your competition</h3>
+<dl class="meta"><div><dt>Who</dt><dd>A player in a competition who wants the rest of the group in.</dd></div><div><dt>Ends with</dt><dd>Everyone from the group chat in the ranking.</dd></div></dl>
+<div data-c="invite-amigos" data-j="08 Invite amigos to your competition" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="invite-amigos--screen_shell_amigos" data-c="invite-amigos/screen_shell_amigos" data-j="08 Invite amigos to your competition" data-l="Step 1 · Amigo&#x27;s tab"><div class="num"><b>1</b></div><h4>Amigo&#x27;s tab</h4><dl><dt>The player</dt><dd>Taps &quot;Deel uitnodiging&quot; for WhatsApp, or &quot;Nodig uit via QR-code&quot; at the table.</dd><dt>The app</dt><dd>Shows the competition code in large type and everyone who is in.</dd></dl><a class="shot" href="shots/screen_shell_amigos.webp" target="_blank" rel="noopener"><img src="shots/screen_shell_amigos.webp" width="390" height="702" loading="lazy" alt="Screen: Amigo&#x27;s tab"></a></li>
+<li class="step" id="invite-amigos--screen_join_invite" data-c="invite-amigos/screen_join_invite" data-j="08 Invite amigos to your competition" data-l="Step 2 · What the amigo sees"><div class="num"><b>2</b></div><h4>What the amigo sees</h4><dl><dt>The player</dt><dd>The amigo opens the link.</dd><dt>The app</dt><dd>&quot;Doe je mee?&quot; with the competition, the period and the prize.</dd></dl><a class="shot" href="shots/screen_join_invite.webp" target="_blank" rel="noopener"><img src="shots/screen_join_invite.webp" width="390" height="354" loading="lazy" alt="Screen: What the amigo sees"></a></li>
+<li class="step branch" id="invite-amigos--screen_competition_members" data-c="invite-amigos/screen_competition_members" data-j="08 Invite amigos to your competition" data-l="Side path · Manage the list"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Manage the list</h4><dl><dt>The player</dt><dd>The head of the competition adds an amigo by name or removes one with the bin.</dd><dt>The app</dt><dd>The head (&quot;Hoofd&quot;) is marked and cannot be removed.</dd></dl><a class="shot" href="shots/screen_competition_members.webp" target="_blank" rel="noopener"><img src="shots/screen_competition_members.webp" width="390" height="694" loading="lazy" alt="Screen: Manage the list"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#competition-life">10 Follow a competition to the prize</a>
+</div>
+</section>
+<div class="stage-head wrap" id="stage-comp"><h2>Competition</h2><p>Playing for a prize, from the first idea to the winner.</p></div>
+<section class="funnel wrap" id="create-competition" aria-labelledby="h-create-competition">
+<div class="eyebrow">Journey 09 · Competition</div><h3 id="h-create-competition">Start a competition</h3>
+<dl class="meta"><div><dt>Who</dt><dd>A player with a regular group who wants something to play for.</dd></div><div><dt>Ends with</dt><dd>A competition with a period and a prize, and a link to send round.</dd></div></dl>
+<div data-c="create-competition" data-j="09 Start a competition" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="create-competition--screen_shell_no_comp" data-c="create-competition/screen_shell_no_comp" data-j="09 Start a competition" data-l="Step 1 · From Home"><div class="num"><b>1</b></div><h4>From Home</h4><dl><dt>The player</dt><dd>Taps COMPETITIE STARTEN OF MEEDOEN.</dd><dt>The app</dt><dd>The block &quot;Speel om een prijs&quot; is there for as long as the player is in no competition.</dd></dl><a class="shot" href="shots/screen_shell_no_comp.webp" target="_blank" rel="noopener"><img src="shots/screen_shell_no_comp.webp" width="390" height="571" loading="lazy" alt="Screen: From Home"></a></li>
+<li class="step" id="create-competition--funnel_new_competition" data-c="create-competition/funnel_new_competition" data-j="09 Start a competition" data-l="Step 2 · Name, period and prize"><div class="num"><b>2</b></div><h4>Name, period and prize</h4><dl><dt>The player</dt><dd>Opens &quot;Nieuwe competitie&quot; and fills in a name, start and end, and the prize for number one. Optional: prizes for two and three, raffle prizes, a total amount, a minimum and maximum number of amigos and a logo.</dd><dt>The app</dt><dd>Raffle prizes go to players without a podium place; every match is a ticket.</dd></dl><a class="shot" href="shots/funnel_new_competition.webp" target="_blank" rel="noopener"><img src="shots/funnel_new_competition.webp" width="390" height="1181" loading="lazy" alt="Screen: Name, period and prize"></a></li>
+<li class="step" id="create-competition--screen_shell_amigos" data-c="create-competition/screen_shell_amigos" data-j="09 Start a competition" data-l="Step 3 · Invite the group"><div class="num"><b>3</b></div><h4>Invite the group</h4><dl><dt>The player</dt><dd>Shares the invitation in the group chat.</dd><dt>The app</dt><dd>The competition has its own code and QR code.</dd></dl><a class="shot" href="shots/screen_shell_amigos.webp" target="_blank" rel="noopener"><img src="shots/screen_shell_amigos.webp" width="390" height="702" loading="lazy" alt="Screen: Invite the group"></a></li>
+<li class="step" id="create-competition--screen_shell_comp" data-c="create-competition/screen_shell_comp" data-j="09 Start a competition" data-l="Step 4 · The competition page"><div class="num"><b>4</b></div><h4>The competition page</h4><dl><dt>The player</dt><dd>Reads the page top to bottom.</dd><dt>The app</dt><dd>Period and head, &quot;Prik een datum&quot;, the prizes, the raffle, the pot per person and the ranking.</dd></dl><a class="shot" href="shots/screen_shell_comp.webp" target="_blank" rel="noopener"><img src="shots/screen_shell_comp.webp" width="390" height="1763" loading="lazy" alt="Screen: The competition page"></a></li>
+<li class="step branch" id="create-competition--screen_competition_edit" data-c="create-competition/screen_competition_edit" data-j="09 Start a competition" data-l="Side path · Change it later"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Change it later</h4><dl><dt>The player</dt><dd>The head taps the pencil.</dd><dt>The app</dt><dd>Everything can be edited: name, dates, prizes, amount and group size. Shows the cost per person at the smallest and largest group.</dd></dl><a class="shot" href="shots/screen_competition_edit.webp" target="_blank" rel="noopener"><img src="shots/screen_competition_edit.webp" width="390" height="1300" loading="lazy" alt="Screen: Change it later"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#invite-amigos">08 Invite amigos to your competition</a>
+<a href="#competition-life">10 Follow a competition to the prize</a>
+<a href="#poll">14 Pick a date</a>
+</div>
+</section>
+<section class="funnel wrap" id="competition-life" aria-labelledby="h-competition-life">
+<div class="eyebrow">Journey 10 · Competition</div><h3 id="h-competition-life">Follow a competition to the prize</h3>
+<dl class="meta"><div><dt>Who</dt><dd>Every player in a competition, from the first match to the last day.</dd></div><div><dt>Ends with</dt><dd>A winner, a prize handed over and a reason to start the next one.</dd></div></dl>
+<div data-c="competition-life" data-j="10 Follow a competition to the prize" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="competition-life--screen_shell_home" data-c="competition-life/screen_shell_home" data-j="10 Follow a competition to the prize" data-l="Step 1 · Home during a competition"><div class="num"><b>1</b></div><h4>Home during a competition</h4><dl><dt>The player</dt><dd>Opens the app.</dd><dt>The app</dt><dd>Top three with sets won, days left, and the latest matches. &quot;Bekijk alles&quot; opens the competition.</dd></dl><a class="shot" href="shots/screen_shell_home.webp" target="_blank" rel="noopener"><img src="shots/screen_shell_home.webp" width="390" height="830" loading="lazy" alt="Screen: Home during a competition"></a></li>
+<li class="step" id="competition-life--screen_competition" data-c="competition-life/screen_competition" data-j="10 Follow a competition to the prize" data-l="Step 2 · The full page"><div class="num"><b>2</b></div><h4>The full page</h4><dl><dt>The player</dt><dd>Scrolls through the competition. Switches the ranking between month, quarter, half year, year and everything.</dd><dt>The app</dt><dd>The ranking counts sets won out of sets played; only the leader&#x27;s bar is green. The pot splits the prize amount over the group and shows who paid: the head taps an amigo to mark them paid, or sends a payment request.</dd></dl><a class="shot" href="shots/screen_competition.webp" target="_blank" rel="noopener"><img src="shots/screen_competition.webp" width="390" height="1882" loading="lazy" alt="Screen: The full page"></a></li>
+<li class="step" id="competition-life--prizes_running" data-c="competition-life/prizes_running" data-j="10 Follow a competition to the prize" data-l="Step 3 · What you play for"><div class="num"><b>3</b></div><h4>What you play for</h4><dl><dt>The player</dt><dd>Checks the prizes and their own raffle tickets.</dd><dt>The app</dt><dd>Prizes for number one and two, then the raffle: every match is a ticket, drawn after the last day.</dd></dl><a class="shot" href="shots/prizes_running.webp" target="_blank" rel="noopener"><img src="shots/prizes_running.webp" width="390" height="380" loading="lazy" alt="Screen: What you play for"></a></li>
+<li class="step branch" id="competition-life--screen_shell_two_comps" data-c="competition-life/screen_shell_two_comps" data-j="10 Follow a competition to the prize" data-l="Side path · In two competitions"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>In two competitions</h4><dl><dt>The player</dt><dd>Taps the other competition at the top.</dd><dt>The app</dt><dd>Home, Competitie and Amigo&#x27;s follow the competition that is picked.</dd></dl><a class="shot" href="shots/screen_shell_two_comps.webp" target="_blank" rel="noopener"><img src="shots/screen_shell_two_comps.webp" width="390" height="844" loading="lazy" alt="Screen: In two competitions"></a></li>
+<li class="step" id="competition-life--prizes_finished" data-c="competition-life/prizes_finished" data-j="10 Follow a competition to the prize" data-l="Step 4 · The end"><div class="num"><b>4</b></div><h4>The end</h4><dl><dt>The player</dt><dd>Opens the competition after the last day.</dd><dt>The app</dt><dd>Names the winner of each prize and draws the raffle.</dd></dl><a class="shot" href="shots/prizes_finished.webp" target="_blank" rel="noopener"><img src="shots/prizes_finished.webp" width="390" height="340" loading="lazy" alt="Screen: The end"></a></li>
+<li class="step" id="competition-life--screen_profile" data-c="competition-life/screen_profile" data-j="10 Follow a competition to the prize" data-l="Step 5 · The trophy"><div class="num"><b>5</b></div><h4>The trophy</h4><dl><dt>The player</dt><dd>Opens the profile.</dd><dt>The app</dt><dd>A won competition shows under Trofeeën and counts in &quot;Competities gewonnen&quot;.</dd></dl><a class="shot" href="shots/screen_profile.webp" target="_blank" rel="noopener"><img src="shots/screen_profile.webp" width="390" height="1332" loading="lazy" alt="Screen: The trophy"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#create-competition">09 Start a competition</a>
+<a href="#stats">16 Read your own game</a>
+</div>
+</section>
+<div class="stage-head wrap" id="stage-weekly"><h2>Every week</h2><p>What a player who is in does again and again.</p></div>
+<section class="funnel wrap" id="confirm" aria-labelledby="h-confirm">
+<div class="eyebrow">Journey 11 · Every week</div><h3 id="h-confirm">Confirm or dispute a result</h3>
+<dl class="meta"><div><dt>Who</dt><dd>Every player in a match that someone else entered.</dd></div><div><dt>Ends with</dt><dd>A result all four agree on. Only then does it count.</dd></div></dl>
+<div data-c="confirm" data-j="11 Confirm or dispute a result" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="confirm--screen_shell_home" data-c="confirm/screen_shell_home" data-j="11 Confirm or dispute a result" data-l="Step 1 · A notice on Home"><div class="num"><b>1</b></div><h4>A notice on Home</h4><dl><dt>The player</dt><dd>Sees &quot;1 melding. Er wacht iets op jou.&quot; and taps it.</dd><dt>The app</dt><dd>The green badge at the name counts the open notices.</dd></dl><a class="shot" href="shots/screen_shell_home.webp" target="_blank" rel="noopener"><img src="shots/screen_shell_home.webp" width="390" height="830" loading="lazy" alt="Screen: A notice on Home"></a></li>
+<li class="step" id="confirm--screen_notices" data-c="confirm/screen_notices" data-j="11 Confirm or dispute a result" data-l="Step 2 · Is the result right?"><div class="num"><b>2</b></div><h4>Is the result right?</h4><dl><dt>The player</dt><dd>Taps KLOPT, or KLOPT NIET.</dd><dt>The app</dt><dd>Shows the sets and who is still waited for. No reaction within three days counts as confirmed.</dd></dl><a class="shot" href="shots/screen_notices.webp" target="_blank" rel="noopener"><img src="shots/screen_notices.webp" width="390" height="525" loading="lazy" alt="Screen: Is the result right?"></a></li>
+<li class="step branch" id="confirm--dispute_dialog" data-c="confirm/dispute_dialog" data-j="11 Confirm or dispute a result" data-l="Side path · It is not right"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>It is not right</h4><dl><dt>The player</dt><dd>Types what is wrong (&quot;Het was 6-3&quot;), or leaves it empty, and taps KLOPT NIET.</dd><dt>The app</dt><dd>Tells whoever entered the match. Until it is fixed the match does not count.</dd></dl><a class="shot" href="shots/dispute_dialog.webp" target="_blank" rel="noopener"><img src="shots/dispute_dialog.webp" width="390" height="682" loading="lazy" alt="Screen: It is not right"></a></li>
+<li class="step branch" id="confirm--session_entry_disputed_by_me" data-c="confirm/session_entry_disputed_by_me" data-j="11 Confirm or dispute a result" data-l="Side path · Disputed"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Disputed</h4><dl><dt>The player</dt><dd>Sees their own remark on the match.</dd><dt>The app</dt><dd>Shows a flag: &quot;Jij zegt dat de uitslag niet klopt&quot;, with the reason.</dd></dl><a class="shot" href="shots/session_entry_disputed_by_me.webp" target="_blank" rel="noopener"><img src="shots/session_entry_disputed_by_me.webp" width="390" height="217" loading="lazy" alt="Screen: Disputed"></a></li>
+<li class="step branch" id="confirm--session_entries" data-c="confirm/session_entries" data-j="11 Confirm or dispute a result" data-l="Side path · What the creator sees"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>What the creator sees</h4><dl><dt>The player</dt><dd>Opens Matches and taps UITSLAG AANPASSEN on the flagged match.</dd><dt>The app</dt><dd>Shows &quot;Martin zegt dat de uitslag niet klopt&quot; with the reason under the match.</dd></dl><a class="shot" href="shots/session_entries.webp" target="_blank" rel="noopener"><img src="shots/session_entries.webp" width="390" height="1572" loading="lazy" alt="Screen: What the creator sees"></a></li>
+<li class="step branch" id="confirm--session_entry_edit" data-c="confirm/session_entry_edit" data-j="11 Confirm or dispute a result" data-l="Side path · Fix the result"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Fix the result</h4><dl><dt>The player</dt><dd>Changes the sets, the date or the title and taps OPSLAAN.</dd><dt>The app</dt><dd>Sends the corrected result round again to confirm.</dd></dl><a class="shot" href="shots/session_entry_edit.webp" target="_blank" rel="noopener"><img src="shots/session_entry_edit.webp" width="390" height="1575" loading="lazy" alt="Screen: Fix the result"></a></li>
+<li class="step" id="confirm--screen_sessions" data-c="confirm/screen_sessions" data-j="11 Confirm or dispute a result" data-l="Step 3 · Confirmed"><div class="num"><b>3</b></div><h4>Confirmed</h4><dl><dt>The player</dt><dd>Looks at the match list.</dd><dt>The app</dt><dd>Says &quot;Uitslag bevestigd&quot;. The match counts in the ranking and the statistics.</dd></dl><a class="shot" href="shots/screen_sessions.webp" target="_blank" rel="noopener"><img src="shots/screen_sessions.webp" width="390" height="995" loading="lazy" alt="Screen: Confirmed"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#share">15 Share a match</a>
+<a href="#competition-life">10 Follow a competition to the prize</a>
+</div>
+</section>
+<section class="funnel wrap" id="session" aria-labelledby="h-session">
+<div class="eyebrow">Journey 12 · Every week</div><h3 id="h-session">A session: one evening, many matches</h3>
+<dl class="meta"><div><dt>Who</dt><dd>A group of more than four that rotates on one or two courts.</dd></div><div><dt>Ends with</dt><dd>One standing for the evening, kept by everyone together.</dd></div></dl>
+<div data-c="session" data-j="12 A session: one evening, many matches" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="session--screen_shell_home" data-c="session/screen_shell_home" data-j="12 A session: one evening, many matches" data-l="Step 1 · Start a session"><div class="num"><b>1</b></div><h4>Start a session</h4><dl><dt>The player</dt><dd>Taps &quot;Sessie starten&quot; on Home.</dd><dt>The app</dt><dd>Opens a session with a join code. Several matches in one evening, kept by everyone.</dd></dl><a class="shot" href="shots/screen_shell_home.webp" target="_blank" rel="noopener"><img src="shots/screen_shell_home.webp" width="390" height="830" loading="lazy" alt="Screen: Start a session"></a></li>
+<li class="step" id="session--screen_evening_open" data-c="session/screen_evening_open" data-j="12 A session: one evening, many matches" data-l="Step 2 · The session is open"><div class="num"><b>2</b></div><h4>The session is open</h4><dl><dt>The player</dt><dd>Taps MATCH TOEVOEGEN after each match. Others scan the QR code under &quot;Doe mee&quot;.</dd><dt>The app</dt><dd>Lists the matches and keeps a standing of the evening. Matches only count once the session is closed.</dd></dl><a class="shot" href="shots/screen_evening_open.webp" target="_blank" rel="noopener"><img src="shots/screen_evening_open.webp" width="390" height="1400" loading="lazy" alt="Screen: The session is open"></a></li>
+<li class="step" id="session--screen_new_match_in_evening" data-c="session/screen_new_match_in_evening" data-j="12 A session: one evening, many matches" data-l="Step 3 · Add a match"><div class="num"><b>3</b></div><h4>Add a match</h4><dl><dt>The player</dt><dd>Picks four players and the sets.</dd><dt>The app</dt><dd>The switch &quot;In sessie&quot; is on; turn it off to log this match on its own.</dd></dl><a class="shot" href="shots/screen_new_match_in_evening.webp" target="_blank" rel="noopener"><img src="shots/screen_new_match_in_evening.webp" width="390" height="844" loading="lazy" alt="Screen: Add a match"></a></li>
+<li class="step" id="session--screen_home_evening" data-c="session/screen_home_evening" data-j="12 A session: one evening, many matches" data-l="Step 4 · On Home meanwhile"><div class="num"><b>4</b></div><h4>On Home meanwhile</h4><dl><dt>The player</dt><dd>Anyone in the session opens Home.</dd><dt>The app</dt><dd>Shows &quot;Sessie bezig&quot; with the number of matches and who is in.</dd></dl><a class="shot" href="shots/screen_home_evening.webp" target="_blank" rel="noopener"><img src="shots/screen_home_evening.webp" width="390" height="707" loading="lazy" alt="Screen: On Home meanwhile"></a></li>
+<li class="step branch" id="session--session_entry_move_to_evening" data-c="session/session_entry_move_to_evening" data-j="12 A session: one evening, many matches" data-l="Side path · A loose match after all"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>A loose match after all</h4><dl><dt>The player</dt><dd>Taps NAAR SESSIE on a match logged outside the session.</dd><dt>The app</dt><dd>Moves the match into the session.</dd></dl><a class="shot" href="shots/session_entry_move_to_evening.webp" target="_blank" rel="noopener"><img src="shots/session_entry_move_to_evening.webp" width="390" height="378" loading="lazy" alt="Screen: A loose match after all"></a></li>
+<li class="step" id="session--screen_evening_end" data-c="session/screen_evening_end" data-j="12 A session: one evening, many matches" data-l="Step 5 · Close the session"><div class="num"><b>5</b></div><h4>Close the session</h4><dl><dt>The player</dt><dd>Whoever started it closes the session.</dd><dt>The app</dt><dd>Final standing, all matches, and one code per guest for all their matches of the evening.</dd></dl><a class="shot" href="shots/screen_evening_end.webp" target="_blank" rel="noopener"><img src="shots/screen_evening_end.webp" width="390" height="1400" loading="lazy" alt="Screen: Close the session"></a></li>
+<li class="step" id="session--screen_evening_end_member" data-c="session/screen_evening_end_member" data-j="12 A session: one evening, many matches" data-l="Step 6 · What the others see"><div class="num"><b>6</b></div><h4>What the others see</h4><dl><dt>The player</dt><dd>Opens the closed session.</dd><dt>The app</dt><dd>The same standing, with &quot;Klopt er iets niet?&quot; and a code to join if the session is missing from their account.</dd></dl><a class="shot" href="shots/screen_evening_end_member.webp" target="_blank" rel="noopener"><img src="shots/screen_evening_end_member.webp" width="390" height="2000" loading="lazy" alt="Screen: What the others see"></a></li>
+<li class="step" id="session--screen_share_session" data-c="session/screen_share_session" data-j="12 A session: one evening, many matches" data-l="Step 7 · Share the evening"><div class="num"><b>7</b></div><h4>Share the evening</h4><dl><dt>The player</dt><dd>Picks HELE SESSIE on the share card.</dd><dt>The app</dt><dd>One card with every match and the sets per player.</dd></dl><a class="shot" href="shots/screen_share_session.webp" target="_blank" rel="noopener"><img src="shots/screen_share_session.webp" width="390" height="1226" loading="lazy" alt="Screen: Share the evening"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#suggest">13 Suggest a correction</a>
+<a href="#share">15 Share a match</a>
+</div>
+</section>
+<section class="funnel wrap" id="suggest" aria-labelledby="h-suggest">
+<div class="eyebrow">Journey 13 · Every week</div><h3 id="h-suggest">Suggest a correction</h3>
+<dl class="meta"><div><dt>Who</dt><dd>A player in a session who sees a wrong or missing match but did not enter it.</dd></div><div><dt>Ends with</dt><dd>The session is right, decided by the one who runs it.</dd></div></dl>
+<div data-c="suggest" data-j="13 Suggest a correction" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="suggest--screen_evening_open_member" data-c="suggest/screen_evening_open_member" data-j="13 Suggest a correction" data-l="Step 1 · Something is off"><div class="num"><b>1</b></div><h4>Something is off</h4><dl><dt>The player</dt><dd>Taps &quot;Klopt er iets niet?&quot; under the matches.</dd><dt>The app</dt><dd>Members can add matches but not change someone else&#x27;s.</dd></dl><a class="shot" href="shots/screen_evening_open_member.webp" target="_blank" rel="noopener"><img src="shots/screen_evening_open_member.webp" width="390" height="1400" loading="lazy" alt="Screen: Something is off"></a></li>
+<li class="step" id="suggest--suggest_sheet" data-c="suggest/suggest_sheet" data-j="13 Suggest a correction" data-l="Step 2 · What is it about?"><div class="num"><b>2</b></div><h4>What is it about?</h4><dl><dt>The player</dt><dd>Picks &quot;Match ontbreekt&quot;, or the match with the wrong score.</dd><dt>The app</dt><dd>Lists every match of the session with its sets.</dd></dl><a class="shot" href="shots/suggest_sheet.webp" target="_blank" rel="noopener"><img src="shots/suggest_sheet.webp" width="390" height="455" loading="lazy" alt="Screen: What is it about?"></a></li>
+<li class="step" id="suggest--screen_suggest_change" data-c="suggest/screen_suggest_change" data-j="13 Suggest a correction" data-l="Step 3 · A different result"><div class="num"><b>3</b></div><h4>A different result</h4><dl><dt>The player</dt><dd>Sets the players and sets as they were, adds a note and taps VOORSTEL VERSTUREN.</dd><dt>The app</dt><dd>Nothing changes yet. The creator gets the suggestion.</dd></dl><a class="shot" href="shots/screen_suggest_change.webp" target="_blank" rel="noopener"><img src="shots/screen_suggest_change.webp" width="390" height="1021" loading="lazy" alt="Screen: A different result"></a></li>
+<li class="step branch" id="suggest--screen_suggest_missing" data-c="suggest/screen_suggest_missing" data-j="13 Suggest a correction" data-l="Side path · A missing match"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>A missing match</h4><dl><dt>The player</dt><dd>Fills in the match nobody entered.</dd><dt>The app</dt><dd>Same form, sent as a suggestion.</dd></dl><a class="shot" href="shots/screen_suggest_missing.webp" target="_blank" rel="noopener"><img src="shots/screen_suggest_missing.webp" width="390" height="657" loading="lazy" alt="Screen: A missing match"></a></li>
+<li class="step" id="suggest--screen_notices_suggestions" data-c="suggest/screen_notices_suggestions" data-j="13 Suggest a correction" data-l="Step 4 · The creator decides"><div class="num"><b>4</b></div><h4>The creator decides</h4><dl><dt>The player</dt><dd>Compares &quot;Nu&quot; and &quot;Voorstel&quot;, reads the reason and taps OVERNEMEN or AFWIJZEN.</dd><dt>The app</dt><dd>Applies the suggestion to the session, or leaves it as it was.</dd></dl><a class="shot" href="shots/screen_notices_suggestions.webp" target="_blank" rel="noopener"><img src="shots/screen_notices_suggestions.webp" width="390" height="1178" loading="lazy" alt="Screen: The creator decides"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#session">12 A session: one evening, many matches</a>
+</div>
+</section>
+<section class="funnel wrap" id="poll" aria-labelledby="h-poll">
+<div class="eyebrow">Journey 14 · Every week</div><h3 id="h-poll">Pick a date</h3>
+<dl class="meta"><div><dt>Who</dt><dd>A group that has to agree on when to play next.</dd></div><div><dt>Ends with</dt><dd>A date in everyone&#x27;s calendar, without forty messages in the group chat.</dd></div></dl>
+<div data-c="poll" data-j="14 Pick a date" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="poll--screen_shell_comp" data-c="poll/screen_shell_comp" data-j="14 Pick a date" data-l="Step 1 · From the competition"><div class="num"><b>1</b></div><h4>From the competition</h4><dl><dt>The player</dt><dd>Taps &quot;Prik een datum&quot; on the Competitie tab.</dd><dt>The app</dt><dd>Asks who can play when, for the next session.</dd></dl><a class="shot" href="shots/screen_shell_comp.webp" target="_blank" rel="noopener"><img src="shots/screen_shell_comp.webp" width="390" height="1763" loading="lazy" alt="Screen: From the competition"></a></li>
+<li class="step" id="poll--screen_new_poll" data-c="poll/screen_new_poll" data-j="14 Pick a date" data-l="Step 2 · A new poll"><div class="num"><b>2</b></div><h4>A new poll</h4><dl><dt>The player</dt><dd>Taps DATUM TOEVOEGEN. Optional: a location and a remark.</dd><dt>The app</dt><dd>Starts empty.</dd></dl><a class="shot" href="shots/screen_new_poll.webp" target="_blank" rel="noopener"><img src="shots/screen_new_poll.webp" width="390" height="407" loading="lazy" alt="Screen: A new poll"></a></li>
+<li class="step" id="poll--screen_new_poll_filled" data-c="poll/screen_new_poll_filled" data-j="14 Pick a date" data-l="Step 3 · A few options"><div class="num"><b>3</b></div><h4>A few options</h4><dl><dt>The player</dt><dd>Adds two or three moments and taps START PRIKKER.</dd><dt>The app</dt><dd>Lists the options with a cross to remove each.</dd></dl><a class="shot" href="shots/screen_new_poll_filled.webp" target="_blank" rel="noopener"><img src="shots/screen_new_poll_filled.webp" width="390" height="511" loading="lazy" alt="Screen: A few options"></a></li>
+<li class="step branch" id="poll--screen_new_poll_after_end" data-c="poll/screen_new_poll_after_end" data-j="14 Pick a date" data-l="Side path · After the last day"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>After the last day</h4><dl><dt>The player</dt><dd>Adds a date after the end of the competition.</dd><dt>The app</dt><dd>Allows it, with a warning that a match on that date no longer counts.</dd></dl><a class="shot" href="shots/screen_new_poll_after_end.webp" target="_blank" rel="noopener"><img src="shots/screen_new_poll_after_end.webp" width="390" height="555" loading="lazy" alt="Screen: After the last day"></a></li>
+<li class="step" id="poll--screen_poll_creator" data-c="poll/screen_poll_creator" data-j="14 Pick a date" data-l="Step 4 · Share the link"><div class="num"><b>4</b></div><h4>Share the link</h4><dl><dt>The player</dt><dd>Ticks their own moments, saves, and taps &quot;Deel de link&quot;.</dd><dt>The app</dt><dd>Counts the answers per option. The creator can add a date or cancel the poll.</dd></dl><a class="shot" href="shots/screen_poll_creator.webp" target="_blank" rel="noopener"><img src="shots/screen_poll_creator.webp" width="390" height="685" loading="lazy" alt="Screen: Share the link"></a></li>
+<li class="step" id="poll--screen_notices_poll" data-c="poll/screen_notices_poll" data-j="14 Pick a date" data-l="Step 5 · The amigos get a notice"><div class="num"><b>5</b></div><h4>The amigos get a notice</h4><dl><dt>The player</dt><dd>Taps the notice &quot;Wanneer kun jij? Vul de prikker in.&quot;</dd><dt>The app</dt><dd>Sits at the top of Meldingen.</dd></dl><a class="shot" href="shots/screen_notices_poll.webp" target="_blank" rel="noopener"><img src="shots/screen_notices_poll.webp" width="390" height="605" loading="lazy" alt="Screen: The amigos get a notice"></a></li>
+<li class="step" id="poll--screen_poll_member" data-c="poll/screen_poll_member" data-j="14 Pick a date" data-l="Step 6 · Fill it in"><div class="num"><b>6</b></div><h4>Fill it in</h4><dl><dt>The player</dt><dd>Ticks every moment that works and taps BESCHIKBAARHEID OPSLAAN. Nothing works? Save without a tick.</dd><dt>The app</dt><dd>Shows who can when, and who cannot at all.</dd></dl><a class="shot" href="shots/screen_poll_member.webp" target="_blank" rel="noopener"><img src="shots/screen_poll_member.webp" width="390" height="561" loading="lazy" alt="Screen: Fill it in"></a></li>
+<li class="step branch" id="poll--screen_poll_public" data-c="poll/screen_poll_public" data-j="14 Pick a date" data-l="Side path · Without the app"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Without the app</h4><dl><dt>The player</dt><dd>Opens the link in a browser and types only a name.</dd><dt>The app</dt><dd>Anyone with the link can answer. An account is offered, not required.</dd></dl><a class="shot" href="shots/screen_poll_public.webp" target="_blank" rel="noopener"><img src="shots/screen_poll_public.webp" width="390" height="664" loading="lazy" alt="Screen: Without the app"></a></li>
+<li class="step branch" id="poll--screen_poll_public_name_taken" data-c="poll/screen_poll_public_name_taken" data-j="14 Pick a date" data-l="Side path · Name already used"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Name already used</h4><dl><dt>The player</dt><dd>Types a name that is in the poll already.</dd><dt>The app</dt><dd>Asks for another one, for example with a last name.</dd></dl><a class="shot" href="shots/screen_poll_public_name_taken.webp" target="_blank" rel="noopener"><img src="shots/screen_poll_public_name_taken.webp" width="390" height="713" loading="lazy" alt="Screen: Name already used"></a></li>
+<li class="step" id="poll--screen_poll_planned" data-c="poll/screen_poll_planned" data-j="14 Pick a date" data-l="Step 7 · The date is picked"><div class="num"><b>7</b></div><h4>The date is picked</h4><dl><dt>The player</dt><dd>The creator taps KIES on the best option.</dd><dt>The app</dt><dd>Shows the next session with place and players, and ZET IN AGENDA.</dd></dl><a class="shot" href="shots/screen_poll_planned.webp" target="_blank" rel="noopener"><img src="shots/screen_poll_planned.webp" width="390" height="372" loading="lazy" alt="Screen: The date is picked"></a></li>
+<li class="step" id="poll--screen_notices_poll_picked" data-c="poll/screen_notices_poll_picked" data-j="14 Pick a date" data-l="Step 8 · Everyone hears it"><div class="num"><b>8</b></div><h4>Everyone hears it</h4><dl><dt>The player</dt><dd>Opens Meldingen.</dd><dt>The app</dt><dd>The notice now says &quot;We spelen za 17 okt, 20:00&quot;.</dd></dl><a class="shot" href="shots/screen_notices_poll_picked.webp" target="_blank" rel="noopener"><img src="shots/screen_notices_poll_picked.webp" width="390" height="605" loading="lazy" alt="Screen: Everyone hears it"></a></li>
+<li class="step branch" id="poll--screen_poll_cancelled" data-c="poll/screen_poll_cancelled" data-j="14 Pick a date" data-l="Side path · Cancelled"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Cancelled</h4><dl><dt>The player</dt><dd>The creator cancels the poll.</dd><dt>The app</dt><dd>Keeps the answers readable and says the poll is cancelled.</dd></dl><a class="shot" href="shots/screen_poll_cancelled.webp" target="_blank" rel="noopener"><img src="shots/screen_poll_cancelled.webp" width="390" height="401" loading="lazy" alt="Screen: Cancelled"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#session">12 A session: one evening, many matches</a>
+<a href="#first-match">04 Log the first match</a>
+</div>
+</section>
+<div class="stage-head wrap" id="stage-pro"><h2>Experienced player</h2><p>What comes after a few weeks of matches.</p></div>
+<section class="funnel wrap" id="share" aria-labelledby="h-share">
+<div class="eyebrow">Journey 15 · Experienced player</div><h3 id="h-share">Share a match</h3>
+<dl class="meta"><div><dt>Who</dt><dd>A player who wants the result on Instagram or in the group chat.</dd></div><div><dt>Ends with</dt><dd>A story card that looks like Pamigo and brings the next amigo in.</dd></div></dl>
+<div data-c="share" data-j="15 Share a match" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="share--screen_sessions" data-c="share/screen_sessions" data-j="15 Share a match" data-l="Step 1 · From any match"><div class="num"><b>1</b></div><h4>From any match</h4><dl><dt>The player</dt><dd>Taps DEEL on a match, or &quot;Deel&quot; in the profile for the latest one.</dd><dt>The app</dt><dd>Every match has its own share link in the row.</dd></dl><a class="shot" href="shots/screen_sessions.webp" target="_blank" rel="noopener"><img src="shots/screen_sessions.webp" width="390" height="995" loading="lazy" alt="Screen: From any match"></a></li>
+<li class="step" id="share--screen_share" data-c="share/screen_share" data-j="15 Share a match" data-l="Step 2 · Build the card"><div class="num"><b>2</b></div><h4>Build the card</h4><dl><dt>The player</dt><dd>Picks indoor or outdoor court or an own photo, a highlight (&quot;Gewonnen van Martin&quot;), and what to show: playing time, distance, calories, heart rate, sets, result.</dd><dt>The app</dt><dd>Draws the card as the choices change.</dd></dl><a class="shot" href="shots/screen_share.webp" target="_blank" rel="noopener"><img src="shots/screen_share.webp" width="390" height="1637" loading="lazy" alt="Screen: Build the card"></a></li>
+<li class="step branch" id="share--screen_share_session" data-c="share/screen_share_session" data-j="15 Share a match" data-l="Side path · A whole session"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>A whole session</h4><dl><dt>The player</dt><dd>Picks HELE SESSIE instead of DEZE MATCH and taps DELEN.</dd><dt>The app</dt><dd>One card with every match of the evening and the sets per player.</dd></dl><a class="shot" href="shots/screen_share_session.webp" target="_blank" rel="noopener"><img src="shots/screen_share_session.webp" width="390" height="1226" loading="lazy" alt="Screen: A whole session"></a></li>
+<li class="step branch" id="share--screen_invite" data-c="share/screen_invite" data-j="15 Share a match" data-l="Side path · Bring someone in"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Bring someone in</h4><dl><dt>The player</dt><dd>Taps &quot;Kees uitnodigen&quot; under the card.</dd><dt>The app</dt><dd>Guests of this match can be invited by link, mail or QR code from here too.</dd></dl><a class="shot" href="shots/screen_invite.webp" target="_blank" rel="noopener"><img src="shots/screen_invite.webp" width="390" height="447" loading="lazy" alt="Screen: Bring someone in"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#guest-claim">06 A guest becomes an amigo</a>
+</div>
+</section>
+<section class="funnel wrap" id="stats" aria-labelledby="h-stats">
+<div class="eyebrow">Journey 16 · Experienced player</div><h3 id="h-stats">Read your own game</h3>
+<dl class="meta"><div><dt>Who</dt><dd>A player with a few weeks of matches who wants to know how it is going.</dd></div><div><dt>Ends with</dt><dd>An answer to &quot;with whom do I win, and am I getting fitter?&quot;</dd></div></dl>
+<div data-c="stats" data-j="16 Read your own game" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="stats--screen_profile" data-c="stats/screen_profile" data-j="16 Read your own game" data-l="Step 1 · The profile"><div class="num"><b>1</b></div><h4>The profile</h4><dl><dt>The player</dt><dd>Taps their name at the top right.</dd><dt>The app</dt><dd>Notices, competitions, duels and sharing, then trophies and six figures in one strip.</dd></dl><a class="shot" href="shots/screen_profile.webp" target="_blank" rel="noopener"><img src="shots/screen_profile.webp" width="390" height="1332" loading="lazy" alt="Screen: The profile"></a></li>
+<li class="step" id="stats--screen_duels" data-c="stats/screen_duels" data-j="16 Read your own game" data-l="Step 2 · Duels"><div class="num"><b>2</b></div><h4>Duels</h4><dl><dt>The player</dt><dd>Opens Duels.</dd><dt>The app</dt><dd>An all-time ranking over every match, then &quot;Samen met jou&quot; (best partners) and &quot;Jij tegen…&quot; (head to head).</dd></dl><a class="shot" href="shots/screen_duels.webp" target="_blank" rel="noopener"><img src="shots/screen_duels.webp" width="390" height="1096" loading="lazy" alt="Screen: Duels"></a></li>
+<li class="step" id="stats--screen_profile~2" data-c="stats/screen_profile~2" data-j="16 Read your own game" data-l="Step 3 · Turn on condition"><div class="num"><b>3</b></div><h4>Turn on condition</h4><dl><dt>The player</dt><dd>Flips the switch &quot;Conditie&quot;.</dd><dt>The app</dt><dd>From now on each match asks for calories, metres and heart rate, or estimates them.</dd></dl><a class="shot" href="shots/screen_profile.webp" target="_blank" rel="noopener"><img src="shots/screen_profile.webp" width="390" height="1332" loading="lazy" alt="Screen: Turn on condition"></a></li>
+<li class="step" id="stats--session_entries" data-c="stats/session_entries" data-j="16 Read your own game" data-l="Step 4 · Condition per match"><div class="num"><b>4</b></div><h4>Condition per match</h4><dl><dt>The player</dt><dd>Opens Matches.</dd><dt>The app</dt><dd>Each match shows kcal, metres and heart rate. A ± means estimated from the duration.</dd></dl><a class="shot" href="shots/session_entries.webp" target="_blank" rel="noopener"><img src="shots/session_entries.webp" width="390" height="1572" loading="lazy" alt="Screen: Condition per match"></a></li>
+<li class="step" id="stats--screen_condition" data-c="stats/screen_condition" data-j="16 Read your own game" data-l="Step 5 · Condition over time"><div class="num"><b>5</b></div><h4>Condition over time</h4><dl><dt>The player</dt><dd>Opens the Conditie block on Home.</dd><dt>The app</dt><dd>Totals, an average per week or month, and a line over time for playing time, kcal, metres and heart rate.</dd></dl><a class="shot" href="shots/screen_condition.webp" target="_blank" rel="noopener"><img src="shots/screen_condition.webp" width="390" height="820" loading="lazy" alt="Screen: Condition over time"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#share">15 Share a match</a>
+<a href="#settings">17 Make the app your own</a>
+</div>
+</section>
+<section class="funnel wrap" id="settings" aria-labelledby="h-settings">
+<div class="eyebrow">Journey 17 · Experienced player</div><h3 id="h-settings">Make the app your own</h3>
+<dl class="meta"><div><dt>Who</dt><dd>Any player, usually once.</dd></div><div><dt>Ends with</dt><dd>The right name, language and look on this phone.</dd></div></dl>
+<div data-c="settings" data-j="17 Make the app your own" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="settings--screen_profile" data-c="settings/screen_profile" data-j="17 Make the app your own" data-l="Step 1 · From the profile"><div class="num"><b>1</b></div><h4>From the profile</h4><dl><dt>The player</dt><dd>Scrolls to the bottom rows. NAAM WIJZIGEN is under the name.</dd><dt>The app</dt><dd>Tour, language, appearance, condition and log out.</dd></dl><a class="shot" href="shots/screen_profile.webp" target="_blank" rel="noopener"><img src="shots/screen_profile.webp" width="390" height="1332" loading="lazy" alt="Screen: From the profile"></a></li>
+<li class="step" id="settings--screen_language" data-c="settings/screen_language" data-j="17 Make the app your own" data-l="Step 2 · Language"><div class="num"><b>2</b></div><h4>Language</h4><dl><dt>The player</dt><dd>Picks Zoals je toestel, Nederlands or English.</dd><dt>The app</dt><dd>Stored on this phone only. &quot;Zoals je toestel&quot; is Dutch on a Dutch phone and English on every other.</dd></dl><a class="shot" href="shots/screen_language.webp" target="_blank" rel="noopener"><img src="shots/screen_language.webp" width="390" height="289" loading="lazy" alt="Screen: Language"></a></li>
+<li class="step" id="settings--screen_appearance" data-c="settings/screen_appearance" data-j="17 Make the app your own" data-l="Step 3 · Light or dark"><div class="num"><b>3</b></div><h4>Light or dark</h4><dl><dt>The player</dt><dd>Picks Zoals je toestel, Licht or Donker.</dd><dt>The app</dt><dd>Stored on this phone only.</dd></dl><a class="shot" href="shots/screen_appearance.webp" target="_blank" rel="noopener"><img src="shots/screen_appearance.webp" width="390" height="249" loading="lazy" alt="Screen: Light or dark"></a></li>
+<li class="step branch" id="settings--screen_appearance.dark" data-c="settings/screen_appearance.dark" data-j="17 Make the app your own" data-l="Side path · Dark"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Dark</h4><dl><dt>The player</dt><dd>Picks Donker.</dd><dt>The app</dt><dd>The whole app turns to the carbon palette at once.</dd></dl><a class="shot" href="shots/screen_appearance.dark.webp" target="_blank" rel="noopener"><img src="shots/screen_appearance.dark.webp" width="390" height="249" loading="lazy" alt="Screen: Dark"></a></li>
+<li class="step branch" id="settings--tour_match" data-c="settings/tour_match" data-j="17 Make the app your own" data-l="Side path · The tour again"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>The tour again</h4><dl><dt>The player</dt><dd>Taps &quot;Leg Pamigo aan mij uit&quot;.</dd><dt>The app</dt><dd>Goes back to Home and starts the tour at step one.</dd></dl><a class="shot" href="shots/tour_match.webp" target="_blank" rel="noopener"><img src="shots/tour_match.webp" width="390" height="844" loading="lazy" alt="Screen: The tour again"></a></li>
+</ol>
+</section>
+<div class="stage-head wrap" id="stage-org"><h2>Organiser</h2><p>A club or a company that runs competitions for others.</p></div>
+<section class="funnel wrap" id="partner" aria-labelledby="h-partner">
+<div class="eyebrow">Journey 18 · Organiser</div><h3 id="h-partner">Run competitions for a club or a company</h3>
+<dl class="meta"><div><dt>Who</dt><dd>Someone at a padel club or an employer who was made an administrator of a partner.</dd></div><div><dt>Ends with</dt><dd>Competitions in the partner&#x27;s name, and one page that shows how much people play.</dd></div></dl>
+<div data-c="partner" data-j="18 Run competitions for a club or a company" data-l="Whole journey"></div>
+<ol class="flow">
+<li class="step" id="partner--screen_partner_dashboard" data-c="partner/screen_partner_dashboard" data-j="18 Run competitions for a club or a company" data-l="Step 1 · The partner page"><div class="num"><b>1</b></div><h4>The partner page</h4><dl><dt>The player</dt><dd>Opens the dashboard of the club.</dd><dt>The app</dt><dd>Matches, players and competitions, then &quot;Samen in beweging&quot;: kcal, kilometres and hours played together.</dd></dl><a class="shot" href="shots/screen_partner_dashboard.webp" target="_blank" rel="noopener"><img src="shots/screen_partner_dashboard.webp" width="390" height="537" loading="lazy" alt="Screen: The partner page"></a></li>
+<li class="step" id="partner--screen_partner_edit" data-c="partner/screen_partner_edit" data-j="18 Run competitions for a club or a company" data-l="Step 2 · Name, logo and administrators"><div class="num"><b>2</b></div><h4>Name, logo and administrators</h4><dl><dt>The player</dt><dd>Taps the pencil. Changes the name or logo and adds an amigo as administrator.</dd><dt>The app</dt><dd>The logo applies to every competition of this partner.</dd></dl><a class="shot" href="shots/screen_partner_edit.webp" target="_blank" rel="noopener"><img src="shots/screen_partner_edit.webp" width="390" height="498" loading="lazy" alt="Screen: Name, logo and administrators"></a></li>
+<li class="step" id="partner--screen_partner_dashboard~2" data-c="partner/screen_partner_dashboard~2" data-j="18 Run competitions for a club or a company" data-l="Step 3 · A new competition"><div class="num"><b>3</b></div><h4>A new competition</h4><dl><dt>The player</dt><dd>Taps NIEUW under Competities.</dd><dt>The app</dt><dd>Creates a competition that belongs to the partner and carries its logo.</dd></dl><a class="shot" href="shots/screen_partner_dashboard.webp" target="_blank" rel="noopener"><img src="shots/screen_partner_dashboard.webp" width="390" height="537" loading="lazy" alt="Screen: A new competition"></a></li>
+<li class="step branch" id="partner--screen_admin_dashboard" data-c="partner/screen_admin_dashboard" data-j="18 Run competitions for a club or a company" data-l="Side path · Pamigo&#x27;s own overview"><div class="num"><b>↳</b><span class="tag">Side path</span></div><h4>Pamigo&#x27;s own overview</h4><dl><dt>The player</dt><dd>Pamigo staff open the admin dashboard.</dd><dt>The app</dt><dd>All amigos, matches, competitions and partners, a search on name, and maintenance.</dd></dl><a class="shot" href="shots/screen_admin_dashboard.webp" target="_blank" rel="noopener"><img src="shots/screen_admin_dashboard.webp" width="390" height="616" loading="lazy" alt="Screen: Pamigo&#x27;s own overview"></a></li>
+</ol>
+<div class="next"><span class="eyebrow">Goes on to</span>
+<a href="#create-competition">09 Start a competition</a>
+</div>
+</section>
+<section class="all-cm wrap" id="comments" aria-labelledby="cm-h"><h2 id="cm-h">Comments</h2><p>Open "Comment" under any journey or step to leave a note. Notes are kept in this browser only, so they survive a refresh but nobody else sees them until you copy them and send them over.</p><ul id="cm-all"></ul><button type="button" id="cm-copy">Copy all comments</button></section>
+<footer class="wrap"><p>The screens are rendered by the app's own tests with made-up players, in the light Carbon palette. They are in Dutch, the language the app ships in. Tap a screen to open it full size.</p><p>Apple and Google sign-in, the camera and the share sheet of the phone are not shown: those screens belong to the phone, not to Pamigo.</p><p><a href="../brand/">Brand book</a></p></footer>
+<script>
+(() => {
+  const KEY = 'pamigo-funnel-comments';
+  let all = [];
+  try { all = JSON.parse(localStorage.getItem(KEY)) || [] } catch (e) {}
+  const parts = [...document.querySelectorAll('[data-c]')];
+  const order = new Map(parts.map((p, i) => [p.dataset.c, i]));
+  const lists = new Map();
+  const allList = document.getElementById('cm-all'), copy = document.getElementById('cm-copy'), nav = document.getElementById('cm-nav');
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n };
+  // Comments on a step that no longer exists after a rebuild sort last, so they can still be read and deleted.
+  const sorted = () => [...all].sort((a, b) => (order.get(a.key) ?? 1e9) - (order.get(b.key) ?? 1e9) || a.at - b.at);
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(all)) } catch (e) {} render() };
+
+  function row(c, where) {
+    const li = el('li');
+    if (where) { const a = el('a', '', c.j + ' · ' + c.l); a.href = '#' + c.key.replace('/', '--'); li.append(a) }
+    const del = el('button', 'cm-del', 'Delete');
+    del.type = 'button';
+    del.onclick = () => { all = all.filter(o => o !== c); save() };
+    li.append(el('p', '', c.text), del);
+    return li;
+  }
+
+  function render() {
+    lists.forEach((ul, key) => ul.replaceChildren(...all.filter(c => c.key === key).map(c => row(c))));
+    allList.replaceChildren(...sorted().map(c => row(c, true)));
+    nav.textContent = all.length ? 'Comments (' + all.length + ')' : 'Comments';
+    copy.disabled = !all.length;
+  }
+
+  parts.forEach(p => {
+    const box = el('div', 'cm'), ul = el('ul'), d = el('details'), ta = el('textarea'), add = el('button', 'cm-add', 'Add comment');
+    add.type = 'button';
+    ta.setAttribute('aria-label', 'Comment on ' + p.dataset.j + ', ' + p.dataset.l);
+    add.onclick = () => {
+      const text = ta.value.trim();
+      if (!text) return;
+      all.push({ key: p.dataset.c, j: p.dataset.j, l: p.dataset.l, text, at: Date.now() });
+      ta.value = ''; d.open = false; save();
+    };
+    ta.onkeydown = e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) add.click() };
+    d.append(el('summary', '', 'Comment'), ta, add);
+    box.append(ul, d); p.append(box); lists.set(p.dataset.c, ul);
+  });
+
+  copy.onclick = async () => {
+    let out = 'Pamigo funnels: ' + all.length + (all.length === 1 ? ' comment' : ' comments') + '\n', j;
+    sorted().forEach(c => {
+      if (c.j !== j) { j = c.j; out += '\n' + j + '\n' }
+      const shot = c.key.split('/')[1];
+      out += '- ' + c.l + (shot ? ' (' + shot + ')' : '') + ': ' + c.text.replace(/\s*\n\s*/g, ' ') + '\n';
+    });
+    try { await navigator.clipboard.writeText(out) } catch (e) {
+      const ta = el('textarea'); ta.value = out; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    copy.textContent = 'Copied';
+    setTimeout(() => { copy.textContent = 'Copy all comments' }, 1600);
+  };
+  addEventListener('storage', e => { if (e.key === KEY) { try { all = JSON.parse(e.newValue) || [] } catch (x) { all = [] } render() } });
+  render();
+})();
+</script></html>
